@@ -1,13 +1,10 @@
 <%# Homepage — what Gleb sells, in order: consulting for companies, cohort
-    programs, mentoring, products. Then the method behind it (Humane Agentic
-    Design) and the proof (one real day, rendered by the React + ui-sdk island
-    in /homepage-app, built to /home-app/; everything inside #day-app is the
-    no-JS / SEO fallback). Products: source/_data/products.yml. Programs and
-    communities: source/_data/redesign.yml. %>
+    programs, mentoring, products, then the method behind it (Humane Agentic
+    Design). Products: source/_data/products.yml. Programs and communities:
+    source/_data/redesign.yml. (The "one real day" island in /homepage-app
+    is no longer shown here.) %>
 
 <% const d = (site.data && site.data.redesign) || {}; %>
-<% const day = (site.data && site.data.day) || { beats: [] }; %>
-<% const beats = (day.beats || []).filter(function (b) { return !b.draft; }); %>
 
 <!-- =================== NAV =================== -->
 <nav class="home-nav" aria-label="Main">
@@ -173,27 +170,6 @@
     </div>
   </div>
 </section>
-
-<!-- =================== THE DAY =================== -->
-<main id="day" class="day-section">
-  <div class="section-intro">
-    <h2 class="vf-bloom">How I build: one real day</h2>
-    <p>All of this comes out of a working day like this one: <strong><%= day.weekday %>, 15&nbsp;November&nbsp;2026</strong>, <%= day.place %>, taken from the logs with private details left out. <%= beats.length %> moments in 24 hours. Blue marks an agent working on its own; the rest is me, or the two of us together. Drag the clock, press play, or ask the agent on the right.</p>
-  </div>
-
-  <div id="day-app" data-fallback>
-    <ol class="day-fallback">
-      <% beats.forEach(function (b) { %>
-        <li>
-          <time datetime="<%= day.date %>T<%= b.at %>"><%= b.at %></time>
-          <strong><%= b.title %></strong>
-          <p><%= b.body %></p>
-        </li>
-      <% }); %>
-    </ol>
-  </div>
-  <script type="application/json" id="day-data"><%- JSON.stringify(day).replace(/</g, '\\u003c') %></script>
-</main>
 
 <!-- =================== AWAY FROM THE TERMINAL (photography + video) ===================
      Content: source/_data/media.yml. Each half renders only when it has items. -->
