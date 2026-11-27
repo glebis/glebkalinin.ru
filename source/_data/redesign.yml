@@ -119,17 +119,15 @@ timeline:
     note: "the infrastructure ships itself; the desk lights beat with a heart; the community engine begins to listen."
 
 labs:
-  - name: "Salience"
-    desc: "8 weeks building your own Personal OS — agents running on your data, memory, and context. Telegram agents, voice interfaces, data lakes, skills, MCP."
-    meta: "Cohort 1, March 2026 · live + async · 180+ active members"
-    link: "https://salience.glebkalinin.com"
+  # Program types shown on the homepage "Cohort programs" block. No dates
+  # here: each link goes to the program's own site with the next cohort.
   - name: "Claude Code Lab"
-    desc: "7 weeks using Claude Code as your AI workhorse: agents, MCP & skills, deployment, real products. Most participants aren't developers."
-    meta: "Next cohort April 2026 · Zoom, Mon & Wed · 100+ alumni"
+    desc: "Learn to build with Claude Code as your everyday AI workhorse: agents, skills, MCP and deployment, ending with a real product of your own. Made for people who don't write code for a living."
+    meta: "claude.salient.community"
     link: "https://claude.salient.community"
   - name: "Goal-Driven Design"
-    desc: "A cohort crash course in designing with AI — judgment first, tools second. Build work that is unmistakably yours."
-    meta: "Starts July 20 · 8–15 builders · with Yulia Katan"
+    desc: "A practice lab for designing with AI where judgment stays human. Bring a live product question; leave each session with a decision, the reason for it, and a next move. With Yulia Katan."
+    meta: "ai-design.salient.community"
     link: "https://ai-design.salient.community"
 
 communities:

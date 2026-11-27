@@ -43,18 +43,12 @@ products:
     description: Practical AI-assisted development. For PMs, designers, founders. Ship skills you can fork.
     icon: "⌨"
     link: /claude-code-lab/
-  - id: speculative
-    title: SPECULATIVE DESIGN
-    subtitle: Films · Experimental interfaces
-    description: What if AI knew everything? Exploring futures through film. Design fiction meets reality.
-    icon: "🎬"
-    link: /speculative/
 
 # Site info
 author: Gleb Kalinin
 location: Berlin, Germany
 tagline: Builder. Maker. AI Lab Facilitator.
-description: "I design and build AI-first products where agents do real work and people stay in charge. Berlin. Client work and labs."
+description: "I help companies and people work well with AI: consulting for companies, cohort programs, one-to-one mentoring and products. Berlin."
 
 # Analytics
 google_analytics: G-XXXXXXXXXX

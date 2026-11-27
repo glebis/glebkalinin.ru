@@ -277,3 +277,81 @@ html.light .page-home {
   .page-home .fx-card:hover, .page-home .community-card:hover { background: transparent; }
 }
 .page-home .product-card p.desc { flex: none; }
+
+/* ── offers (consulting, mentoring): intro left, what you get right ──── */
+.page-home .offer-split {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 6vw, 96px); align-items: start;
+}
+.page-home .offer-split .section-intro { margin-bottom: 0; }
+.page-home .offer-cta { display: inline-block; margin-top: 28px; min-width: 0; }
+.page-home .offer-list {
+  list-style: none; margin: 0; padding: clamp(56px, 8vw, 96px) 0 0;
+  display: grid; gap: 0;
+}
+.page-home .offer-list li { padding: 24px 0; border-top: 1px solid var(--line); }
+.page-home .offer-list li:last-child { border-bottom: 1px solid var(--line); }
+.page-home .offer-list h3 { font-size: 22px; line-height: 1.25; margin: 0 0 8px; text-wrap: balance; }
+.page-home .offer-list p { margin: 0; color: var(--muted); max-width: 60ch; }
+
+/* ── method: numbered steps beside where it comes from ─────────────── */
+.page-home .humane-grid {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 6vw, 96px); align-items: start;
+}
+.page-home .humane-steps { list-style: none; counter-reset: step; margin: 0; padding: 0; }
+.page-home .humane-steps li {
+  counter-increment: step;
+  display: grid; grid-template-columns: 3ch minmax(0, 1fr); column-gap: 16px;
+  padding: 22px 0; border-top: 1px solid var(--line);
+}
+.page-home .humane-steps li:last-child { border-bottom: 1px solid var(--line); }
+.page-home .humane-steps li::before {
+  content: counter(step, decimal-leading-zero);
+  grid-row: 1 / span 2; font-family: var(--font-mono); font-size: 14px;
+  color: var(--muted); padding-top: 4px;
+}
+.page-home .humane-steps h3 { font-size: 20px; line-height: 1.3; margin: 0 0 6px; }
+.page-home .humane-steps p { margin: 0; color: var(--muted); max-width: 58ch; }
+.page-home .humane-aside { display: grid; gap: 16px; position: sticky; top: 96px; }
+.page-home .humane-aside p { margin: 0; color: var(--muted); }
+.page-home .humane-aside a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.page-home .humane-quote { margin: 0 0 8px; padding: 0; border: 0; }
+.page-home .humane-quote p {
+  font-size: clamp(22px, 2.2vw, 28px); line-height: 1.25; color: var(--fg);
+  letter-spacing: -0.01em; text-wrap: balance;
+}
+.page-home .humane-section .install-cmds { margin: 8px 0 0; }
+.page-home .humane-links { font-size: 14px; }
+
+@media (max-width: 900px) {
+  .page-home .offer-split,
+  .page-home .humane-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .page-home .offer-list { padding-top: 0; }
+  .page-home .humane-aside { position: static; }
+}
+
+/* ── Russian front page (layout home-ru): Markdown body on home tokens ── */
+.page-home .ru-hero { min-height: 0; padding-bottom: clamp(32px, 5vw, 64px); }
+.page-home .ru-content { max-width: var(--wrap); }
+.page-home .ru-content h2 {
+  font-size: clamp(32px, 4.2vw, 56px); line-height: 1.02; letter-spacing: -0.04em;
+  margin: clamp(56px, 8vw, 96px) 0 24px; text-wrap: balance;
+}
+.page-home .ru-content h2:first-child { margin-top: 0; }
+.page-home .ru-content h3 { font-size: 22px; line-height: 1.25; margin: 0 0 8px; }
+.page-home .ru-content h3 a { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.page-home .ru-content p { max-width: 62ch; color: var(--muted); line-height: 1.65; margin: 0 0 16px; }
+.page-home .ru-content p a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.page-home .ru-programs {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1.5vw, 16px); margin: 32px 0 0;
+}
+.page-home .ru-programs > div { padding: 24px 0; border-top: 1px solid var(--line); }
+@media (max-width: 900px) { .page-home .ru-programs { grid-template-columns: minmax(0, 1fr); } }
+.page-home .ru-content h2 { font-family: 'Monaspace Xenon VF', 'Monaspace Xenon', monospace; font-weight: 700; }
+/* Anchor targets clear the sticky nav. */
+.page-home [id] { scroll-margin-top: 80px; }
+/* Sections take their side gutter from .home-container only, so every
+   block lines up with the nav and hero. */
+.page-home .labs-section { padding-left: 0; padding-right: 0; }

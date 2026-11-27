@@ -1,0 +1,46 @@
+<%# Russian front page: programs + bio, in the homepage's visual system.
+    Content lives in source/ru/index.md (front matter: lede; body: Markdown).
+    layout.ejs loads the homepage CSS because the page sets home_style: true. %>
+<nav class="home-nav" aria-label="Основная навигация">
+  <a href="/ru/" class="wordmark">Глеб Калинин</a>
+  <div class="nav-links">
+    <a href="#programs">программы</a>
+    <a href="#about">обо мне</a>
+    <a href="/ru/mentoring/">менторинг</a>
+    <a href="/" lang="en" hreflang="en">English</a>
+  </div>
+  <div class="nav-actions">
+    <a href="https://t.me/<%= theme.telegram %>" class="nav-cta">Написать</a>
+    <%- partial('_partial/theme-toggle') %>
+  </div>
+</nav>
+
+<header class="home-hero ru-hero">
+  <div class="hero-copy">
+    <h1 class="st-hero"><%= page.heading || page.title %></h1>
+    <% if (page.lede) { %><p><%= page.lede %></p><% } %>
+    <div class="hero-actions">
+      <a href="#programs" class="cta-primary">Программы ↓</a>
+      <a href="https://t.me/<%= theme.telegram %>" class="cta-ghost">Написать в Telegram</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="labs-section">
+  <div class="home-container ru-content">
+    <%- page.content %>
+  </div>
+</main>
+
+<footer id="contact" class="home-footer">
+  <div class="socials">
+    <a href="https://t.me/<%= theme.telegram %>">Telegram ↗</a>
+    <a href="https://t.me/toolusing">Tool Building Ape ↗</a>
+    <a href="https://t.me/experimentally">Опытным путём ↗</a>
+  </div>
+  <div class="legal">
+    <address class="legal-copyright">© <%= new Date().getFullYear() %> Gleb Kalinin · Berlin</address>
+    <a href="/" lang="en" hreflang="en">English</a>
+    <a href="/impressum/">Impressum</a>
+  </div>
+</footer>

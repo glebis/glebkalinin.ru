@@ -290,16 +290,29 @@ function initGraph() {
   }
 
   const tmpV=new THREE.Vector3();
+  // Where the hero text actually ends (text extents, not the 900px box).
+  const copyRange=document.createRange();
+  function copyRight(){
+    let r=0;
+    document.querySelectorAll('.hero-copy h1, .hero-copy p').forEach(el=>{
+      copyRange.selectNodeContents(el);
+      r=Math.max(r,copyRange.getBoundingClientRect().right);
+    });
+    return r;
+  }
   function updateLabels(projected,rotated,wMin,wRange,dMin,dRange){
     const w=canvas.clientWidth,h=canvas.clientHeight;
     const hw=w/2,hh=h/2;
     const cands=[];
+    // Right edge of the hero copy, in container coordinates. Labels are
+    // centred on sx, so add a margin for half a typical label.
+    const minX=Math.max(w*0.42, copyRight()-container.getBoundingClientRect().left+90);
     for(let i=0;i<nodeCount;i++){
       const p=projected[i];
       tmpV.set(p[0],p[1],p[2]).project(camera);
       const sx=(tmpV.x*hw)+hw,sy=(-tmpV.y*hh)+hh;
-      // Keep labels out of the faded left third, where the headline sits.
-      if(tmpV.z>1||tmpV.z<0||sx<w*0.42||sx>w-40||sy<24||sy>h-40)continue;
+      // Keep labels clear of the hero copy (headline + text) and the edges.
+      if(tmpV.z>1||tmpV.z<0||sx<minX||sx>w-40||sy<24||sy>h-40)continue;
       const depth=(p[2]-dMin)/dRange;
       const wt=degrees[i]*1.5+(1-depth)*3;
       const fs=clamp(11+degrees[i]*0.3,11,15);

@@ -2,18 +2,19 @@
 <html lang="<%= page.lang || 'en' %>" class="dark">
 <head>
   <%- partial('_partial/head') %>
-  <% if (is_home()) { %>
+  <% const homeStyle = is_home() || page.home_style; %>
+  <% if (homeStyle) { %>
     <link rel="stylesheet" href="/css/home.css">
     <link rel="stylesheet" href="/home-app/day.css">
     <link rel="stylesheet" href="/css/home-sdk.css">
   <% } %>
 </head>
-<body class="<%= is_home() ? 'page-home' : '' %>">
+<body class="<%= homeStyle ? 'page-home' : '' %>">
   <!-- Skip-to-content — first focusable element. Hidden until focused
        (WCAG 2.4.1 Bypass Blocks). Targets the homepage <main>; for other
        pages the first <main>/<article> becomes the target via the .skip-link
        href matching whatever follows it. -->
-  <a class="skip-link" href="<%= is_home() ? '#day' : '#main' %>">Skip to main content</a>
+  <a class="skip-link" href="<%= is_home() ? '#consulting' : '#main' %>">Skip to main content</a>
 
   <!-- Progress Bar -->
   <div class="progress-bar" id="progress-bar"></div>
@@ -21,7 +22,7 @@
   <!-- Header Controls. The homepage carries the theme toggle in its own nav
        and its contact links in the nav + footer, so the floating pill is
        for inner pages only (it covered the homepage nav at every width). -->
-  <% if (!is_home()) { %>
+  <% if (!homeStyle) { %>
   <header class="site-header">
     <div class="header-controls">
       <%- partial('_partial/theme-toggle') %>
@@ -47,7 +48,7 @@
 
   <%# Homepage inlines its own .home-footer in index.ejs; suppress the
       site-wide partial to avoid duplicate copyright + Telegram links. %>
-  <% if (!is_home()) { %>
+  <% if (!homeStyle) { %>
     <!-- Footer -->
     <%- partial('_partial/footer') %>
   <% } %>
