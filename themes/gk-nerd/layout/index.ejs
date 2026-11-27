@@ -84,6 +84,7 @@
           <div class="program-body">
             <% (lab.body || []).forEach(function(para) { %><p><%= para %></p><% }); %>
           </div>
+          <% if (lab.slides && lab.slides.length) { %><%- partial('_partial/program-deck', { lab: lab }) %><% } %>
         </article>
       <% }); %>
     </div>

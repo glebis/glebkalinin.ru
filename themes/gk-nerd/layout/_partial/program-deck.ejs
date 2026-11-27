@@ -1,0 +1,27 @@
+<%# A small horizontal deck of slides for one program: images, extracts from
+    the curriculum, terminal snippets and quotes. Data: labs[].slides in
+    source/_data/redesign.yml. Titles may carry <em>, so they print raw. %>
+<div class="program-deck deck-<%= lab.theme || 'plain' %>" role="region" aria-label="<%= lab.name %>: a few slides from the program" tabindex="0">
+  <% lab.slides.forEach(function(s, i) { %>
+  <figure class="slide slide--<%= s.type %>">
+    <% if (s.type === 'cover') { %>
+      <div class="slide-art" aria-hidden="true"><% (s.images || []).forEach(function(src) { %><img src="<%= src %>" alt="" loading="lazy" decoding="async"><% }); %></div>
+      <figcaption class="slide-title"><%- s.title %></figcaption>
+    <% } else if (s.type === 'statement') { %>
+      <figcaption class="slide-statement"><%- s.text %></figcaption>
+    <% } else if (s.type === 'terminal') { %>
+      <div class="slide-term">
+        <p class="term-prompt"><span aria-hidden="true">&gt;</span> <%= s.prompt %></p>
+        <% (s.lines || []).forEach(function(l) { %><p><%= l %></p><% }); %>
+      </div>
+    <% } else if (s.type === 'quote') { %>
+      <blockquote class="slide-quote"><p>&ldquo;<%= s.text %>&rdquo;</p></blockquote>
+      <figcaption class="slide-cite"><%= s.cite %></figcaption>
+    <% } else { %>
+      <figcaption class="slide-title"><%- s.title %></figcaption>
+      <ol class="slide-steps"><% (s.items || []).forEach(function(it) { %><li><%= it %></li><% }); %></ol>
+    <% } %>
+    <span class="slide-n" aria-hidden="true"><%= i + 1 %> / <%= lab.slides.length %></span>
+  </figure>
+  <% }); %>
+</div>

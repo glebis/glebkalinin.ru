@@ -125,18 +125,92 @@ labs:
   - name: "Goal-Driven AI"
     meta: "goal-driven-ai.salient.community"
     link: "https://goal-driven-ai.salient.community/"
+    theme: riso
+    slides:
+      - type: cover
+        title: "Make AI work on <em>your goals</em>"
+        images: ["/images/programs/riso-crescent.webp", "/images/programs/riso-red.webp"]
+      - type: steps
+        title: "Six Sundays, one practical journey"
+        items:
+          - "Choose a meaningful goal"
+          - "Build useful context"
+          - "Design repeatable workflows"
+          - "Prototype an agent or tool"
+          - "Improve reliability"
+          - "Demonstrate and iterate"
+      - type: sessions
+        title: "From the last cohort"
+        items:
+          - "Obsidian as external memory for agents"
+          - "Anonymising a PDF, from one task to a reusable skill"
+          - "Editing Reels from rehearsal footage"
+          - "Watching for open calls with deep research"
+      - type: cover
+        title: "Leave with a working solution, and the skills to improve it"
+        images: ["/images/programs/riso-red-triangle.webp", "/images/programs/riso-black-square.webp"]
     body:
       - "A six-week working group for people who want AI to become part of how they work, not another collection of demos. You bring a task you actually have: research that eats your week, notes you can never find when you need them, or a process you keep repeating by hand. By the end it has become a working solution, and you know how to improve it yourself."
       - "We meet once a week for two hours on a weekend morning, Berlin time, in English and in Russian-speaking groups. Most of the time goes to participants' own tasks, with short explanations when they help, and we compare approaches across tools and models instead of leaning on one vendor. The weeks move from choosing the goal and gathering the right context to a repeatable workflow, then a small agent or tool, then the checks that make it reliable, and they end with a demo of what works and an honest look at what doesn't. Between sessions there is a group chat, the recordings, and prompts and skills that help you plan your week and review your own conversations with an agent. You don't need to know how to program."
   - name: "Claude Code Lab"
     meta: "claude.salient.community"
     link: "https://claude.salient.community/"
+    theme: terminal
+    slides:
+      - type: terminal
+        prompt: "Analyze the last 100 user reviews and create a summary of key issues"
+        lines:
+          - "⏺ Reading reviews.csv, grouping by theme"
+          - "1. Slow loading (43% of mentions)"
+          - "2. Unintuitive onboarding (28%)"
+          - "3. No dark mode (19%)"
+          - "⏺ Write(user-feedback-summary.md)"
+      - type: terminal
+        prompt: "Create an interactive prototype of the new card feature"
+        lines:
+          - "⏺ Creating an HTML prototype with drag and drop"
+          - "✓ Done: open it in the browser, drag cards, filter by tag"
+      - type: steps
+        title: "Two sessions a week"
+        items:
+          - "Mondays: theory and case studies"
+          - "Wednesdays: two hours of live coding"
+          - "Between: short demo videos and recordings"
+          - "One quiet week in the middle"
+      - type: quote
+        text: "Before the lab, it was ChatGPT in a browser. Afterward, Claude Code every day, my own skill, automated tasks."
+        cite: "Alexey, Claude Code Lab 03"
+      - type: quote
+        text: "I stopped being afraid of big tasks."
+        cite: "Olga K., Claude Code Lab 05"
     body:
       - "Seven weeks with Claude Code, an AI agent that reads and writes files, runs commands, builds prototypes and works through data on your own computer. The lab is made for people who don't write code for a living, from product managers and analysts to designers, lawyers and founders, and most of them leave with a product of their own and a few automations they use every day."
       - "There are two live sessions a week. The first mixes theory with case studies, and the second is two hours of live coding where we solve real problems together. Every talk comes with a live demo and you are encouraged to work in Claude Code alongside us, while short demo videos come out between sessions and everything is recorded. One week in the middle has no sessions at all, because new habits need time in your own work."
   - name: "Goal-Driven Design"
     meta: "ai-design.salient.community"
     link: "https://ai-design.salient.community/"
+    theme: glow
+    slides:
+      - type: statement
+        text: "The look is downstream of the <em>goal</em>"
+      - type: steps
+        title: "Functionality is free, so everything looks the same"
+        items:
+          - "The same gradient hero"
+          - "The same rounded cards"
+          - "The same purple SaaS palette"
+          - "The same Inter on everything"
+      - type: steps
+        title: "Impact first, form follows"
+        items:
+          - "The goal"
+          - "The job"
+          - "The build"
+          - "The taste"
+          - "Ship"
+      - type: quote
+        text: "A 20-year printing business: payroll that took a full day now takes minutes, built with no code background at all."
+        cite: "Anna B., printing business owner"
     body:
       - "Now that AI can produce a working interface in minutes, everything starts to look the same. What sets a product apart is understanding what people need and the taste that makes it feel considered, and both of those stay human. This five-week lab teaches design with AI built around that judgment."
       - "The method moves in a fixed order: name the goal, find the job the product is hired to do, build it, apply taste, and ship. Along the way your taste turns into written rules any tool can follow, your brand becomes a design file that drives a real interface, and quality checks hold every draft to the bar you set. Each week has a theory session and a practice session, with about 40 percent of the time spent talking and 60 percent building, in a group of eight to fifteen people, small enough for real peer review. You finish with a shipped product at a live link and a pitch that matches it."

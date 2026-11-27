@@ -423,3 +423,67 @@ html.light .page-home {
 @media (max-width: 900px) {
   .page-home .program { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* ── program decks: a few slides you scroll sideways ─────────────────
+   Each program keeps its own site's look: riso paper, terminal, glow. */
+.page-home .program-deck {
+  grid-column: 1 / -1; min-width: 0;
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 340px);
+  gap: 12px; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; padding: 4px 0 12px; margin-top: 8px;
+  scrollbar-width: thin;
+}
+.page-home .program-deck:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+.page-home .slide {
+  position: relative; scroll-snap-align: start; margin: 0;
+  min-height: 300px; padding: 40px 20px 20px; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-start; gap: 12px;
+  font-size: 14px; line-height: 1.45;
+}
+.page-home .slide-n { position: absolute; top: 14px; right: 16px; font-size: 11px; opacity: .6; font-variant-numeric: tabular-nums; }
+.page-home .slide-title { font-size: 19px; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+.page-home .slide-title em, .page-home .slide-statement em { font-style: italic; }
+.page-home .slide-steps { margin: 0; padding: 0 0 0 1.4em; display: grid; gap: 4px; }
+.page-home .slide:has(.slide-quote), .page-home .slide:has(.slide-statement) { justify-content: flex-end; }
+.page-home .slide-quote { margin: 0; padding: 0; border: 0; }
+.page-home .slide-quote p { margin: 0; font-size: 17px; line-height: 1.35; }
+.page-home .slide-cite { font-size: 12px; opacity: .75; }
+.page-home .slide--cover { justify-content: flex-end; }
+.page-home .slide-art { position: absolute; inset: 16px 16px auto 16px; height: 55%; display: flex; justify-content: center; align-items: center; }
+.page-home .slide-art img { height: 100%; width: auto; mix-blend-mode: multiply; }
+.page-home .slide-art img + img { margin-left: -22%; }
+
+/* Goal-Driven AI: riso on warm paper, serif accent in red. */
+.page-home .deck-riso .slide { background: #f3f0e8; color: #141414; }
+.page-home .deck-riso .slide-title em { color: #c8312b; font-family: 'EB Garamond', Garamond, Georgia, serif; font-size: 1.15em; }
+.page-home .deck-riso .slide-steps li::marker { color: #c8312b; }
+.page-home .deck-riso .slide--sessions .slide-steps { list-style: none; padding: 0; }
+.page-home .deck-riso .slide--sessions .slide-steps li { border-top: 1px solid rgba(0,0,0,.12); padding-top: 4px; }
+
+/* Claude Code Lab: the terminal, warm orange on near black. */
+.page-home .deck-terminal .slide { background: #141414; color: #e8e2d6; font-family: 'Monaspace Xenon VF', 'Monaspace Xenon', ui-monospace, monospace; font-size: 12px; }
+.page-home .deck-terminal .slide-term { display: grid; gap: 6px; align-self: stretch; }
+.page-home .deck-terminal .slide-term p { margin: 0; }
+.page-home .deck-terminal .term-prompt { color: #fff; margin-bottom: 6px !important; }
+.page-home .deck-terminal .term-prompt span { color: #e0703a; }
+.page-home .deck-terminal .slide--terminal { justify-content: flex-start; }
+.page-home .deck-terminal .slide-steps li::marker { color: #e0703a; }
+.page-home .deck-terminal .slide-title { font-family: inherit; font-size: 16px; color: #e0703a; }
+.page-home .deck-terminal .slide-quote p { font-family: 'Geist', system-ui, sans-serif; }
+
+/* Goal-Driven Design: dark ink, one glowing word. */
+.page-home .deck-glow .slide { background: #0e1116; color: #c9ccd2; }
+.page-home .deck-glow .slide-statement {
+  font-family: 'Monaspace Xenon VF', 'Monaspace Xenon', monospace; font-weight: 700;
+  font-size: 30px; line-height: 1; text-transform: uppercase; letter-spacing: -0.02em; color: #3a3f48;
+}
+.page-home .deck-glow .slide-statement em { font-style: normal; color: #ffd36b; text-shadow: 0 0 18px rgba(255, 196, 64, .55); }
+.page-home .deck-glow .slide-title { color: #fff; }
+.page-home .deck-glow .slide-steps li::marker { color: #c3a6ff; }
+@media (max-width: 900px) {
+  .page-home .program-deck { grid-auto-columns: 78%; }
+}
+/* The long install command made the method aside wider than a phone. */
+.page-home .humane-aside, .page-home .humane-aside > * { min-width: 0; }
+.page-home .humane-section .install-cmd { max-width: 100%; overflow-x: auto; }
