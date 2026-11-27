@@ -39,7 +39,7 @@ products:
     link: /voice-claude/
   - id: claude-code-lab
     title: CLAUDE CODE LAB
-    subtitle: 6-week practical lab · 350+ alumni
+    subtitle: 6-week practical lab · 500+ alumni
     description: Practical AI-assisted development. For PMs, designers, founders. Ship skills you can fork.
     icon: "⌨"
     link: /claude-code-lab/
