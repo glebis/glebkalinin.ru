@@ -88,12 +88,48 @@
         </article>
       <% }); %>
     </div>
-    <blockquote class="quote">
-      <p>&ldquo;There&rsquo;s simply no boundary anymore of what you can&rsquo;t do.&rdquo;</p>
-      <cite>&mdash; Mikhail, lab participant</cite>
-    </blockquote>
+    <% if (d.quotes && d.quotes.length) { %>
+    <div class="quote-wall">
+      <h3 class="quote-wall-title">What participants say</h3>
+      <div class="quote-cols">
+        <% d.quotes.forEach(function(q) { %>
+        <figure class="pq">
+          <blockquote><p>&ldquo;<%= q.text %>&rdquo;</p></blockquote>
+          <figcaption><strong><%= q.name %></strong><% if (q.note) { %>, <%= q.note %><% } %></figcaption>
+        </figure>
+        <% }); %>
+      </div>
+    </div>
+    <% } %>
   </div>
 </section>
+
+<script>
+  /* Program slideshows: dots follow the slide in view; a dot click
+     scrolls its slide into place. Scrolling and swiping stay native. */
+  document.querySelectorAll('.program-show').forEach(function (show) {
+    var track = show.querySelector('.program-deck');
+    var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+    var dots = Array.prototype.slice.call(show.querySelectorAll('.deck-dot'));
+    function setActive(i) {
+      dots.forEach(function (d, j) {
+        d.classList.toggle('is-active', i === j);
+        if (i === j) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+    }
+    dots.forEach(function (d, i) {
+      d.addEventListener('click', function () {
+        track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+      });
+    });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) setActive(slides.indexOf(e.target)); });
+      }, { root: track, threshold: 0.6 });
+      slides.forEach(function (sl) { io.observe(sl); });
+    }
+  });
+</script>
 
 <!-- =================== MENTORING =================== -->
 <section id="mentoring" class="labs-section offer-section">

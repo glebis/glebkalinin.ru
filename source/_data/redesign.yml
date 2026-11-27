@@ -215,6 +215,48 @@ labs:
       - "Now that AI can produce a working interface in minutes, everything starts to look the same. What sets a product apart is understanding what people need and the taste that makes it feel considered, and both of those stay human. This five-week lab teaches design with AI built around that judgment."
       - "The method moves in a fixed order: name the goal, find the job the product is hired to do, build it, apply taste, and ship. Along the way your taste turns into written rules any tool can follow, your brand becomes a design file that drives a real interface, and quality checks hold every draft to the bar you set. Each week has a theory session and a practice session, with about 40 percent of the time spent talking and 60 percent building, in a group of eight to fifteen people, small enough for real peer review. You finish with a shipped product at a live link and a pitch that matches it."
 
+
+# Participant quotes under the cohort programs. Taken from the program
+# sites (claude.salient.community, ai-design.salient.community,
+# goal-driven-ai.salient.community); keep the wording as published there.
+quotes:
+  - text: "There's simply no boundary anymore of what you can't do."
+    name: "Mikhail"
+    note: "Claude Code Lab"
+  - text: "I still cannot quite believe it: my grown son says no one would believe his mother codes at 3 a.m. and sends him terminal commands."
+    name: "Anna B."
+    note: "runs a 20-year printing business, no code background"
+  - text: "Claude Code is somehow permanently in my context window now. All day, whenever I hit a task, I ask: can I do this with Claude Code?"
+    name: "Ulyana S."
+    note: "HR, built a scoring dashboard"
+  - text: "The huge positive that Claude Code brought back into my life is this state of flow, where you're constantly building something."
+    name: "Claude Code Lab participant"
+    note: "cohort 02"
+  - text: "It one-shot a working prototype we now show to clients and investors, and they go: wow, what is this, how cool does it look."
+    name: "Mikhail B."
+    note: "production studio"
+  - text: "I recommended the course to my colleagues. I never felt that vibe you get all over the internet from people selling AI courses."
+    name: "Anton K."
+    note: "Claude Code Lab"
+  - text: "I work in art and I'm far from technical work. With Claude Code, I launched my first website page. It turned out not to be scary at all."
+    name: "Yulia K."
+    note: "artist"
+  - text: "One day theory, the next day we just had to build something. Doing it as a group was definitely worth it."
+    name: "Anna K."
+    note: "Claude Code Lab"
+  - text: "One of the jury members told me she now wants to start vibe-coding too. A side effect I did not plan for."
+    name: "Darya K."
+    note: "founder, built a pitch jury portal"
+  - text: "What used to scare me and felt like a barrier has largely stopped being a barrier. With this tool, you no longer have to be afraid."
+    name: "Claude Code Lab participant"
+    note: "cohort 02"
+  - text: "The right keywords, from which the right tooling follows. I don't regret a single second of what I paid for."
+    name: "George Y."
+    note: "product design lead, 24 years in design"
+  - text: "The main feeling I am left with is that I can do more. I just do not yet know what, or how."
+    name: "Liubov O."
+    note: "built a Google Ads analyst agent"
+
 communities:
   - name: "Salient Community"
     size: "salient.community →"
