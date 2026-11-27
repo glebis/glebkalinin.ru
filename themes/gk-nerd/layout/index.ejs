@@ -72,14 +72,19 @@
     <div class="section-intro">
       <h2 class="vf-bloom">Cohort programs</h2>
       <p>Small groups that learn by building over several weeks: live sessions, practice on your own project between them, and a group that gives you honest feedback. Over 350 people have taken part since 2022, and most of them aren&rsquo;t developers. Week one: &ldquo;I can&rsquo;t code.&rdquo; Week four: shipping working products.</p>
+      <p>Every program follows the same approach, which I call Goal-Driven AI. We don&rsquo;t start from a catalogue of AI features. We start from a goal you actually have, decide where an agent can help and where your own judgment has to stay in charge, and take a small step you can check. Then we look at where it failed and take the next one. Tools change every month, so they stay interchangeable; the order of the work is what lasts.</p>
     </div>
-    <div class="grid-2">
+    <div class="program-list">
       <% (d.labs || []).forEach(function(lab) { %>
-        <a class="fx-card lab-card" href="<%= lab.link %>" target="_blank" rel="noopener">
-          <h3><%= lab.name %></h3>
-          <p class="desc"><%= lab.desc %></p>
-          <p class="meta"><%= lab.meta %> ↗</p>
-        </a>
+        <article class="program">
+          <header class="program-head">
+            <h3><a href="<%= lab.link %>" target="_blank" rel="noopener"><%= lab.name %></a></h3>
+            <p class="meta"><a href="<%= lab.link %>" target="_blank" rel="noopener"><%= lab.meta %> ↗</a></p>
+          </header>
+          <div class="program-body">
+            <% (lab.body || []).forEach(function(para) { %><p><%= para %></p><% }); %>
+          </div>
+        </article>
       <% }); %>
     </div>
     <blockquote class="quote">
@@ -176,14 +181,15 @@
 <section id="about" class="labs-section about-section">
   <div class="home-container about-split">
     <figure class="about-photo">
-      <img src="/images/202301-glebkalinin.jpg" alt="Gleb Kalinin, black-and-white portrait in glasses and a dark sweater" width="800" height="814" loading="lazy" decoding="async">
+      <img src="/images/2026-gleb-kalinin-portrait.jpg" alt="Gleb Kalinin, colour portrait in black glasses and a mauve T-shirt against a dark background" width="1080" height="810" loading="lazy" decoding="async">
+      <figcaption class="about-social"><a href="https://www.linkedin.com/in/glebkalinin/" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="https://github.com/glebis" target="_blank" rel="noopener">GitHub ↗</a></figcaption>
     </figure>
     <div class="about-text">
       <h2 class="vf-bloom">About me</h2>
       <p>I&rsquo;m Gleb Kalinin. I live in Berlin, build products with AI agents and use them every day myself. I work with companies, run cohort programs and mentor people one to one.</p>
       <p>I&rsquo;ve worked on internet products since 2001. I was Chief Product Officer at OZON.travel, led content at Ostrovok, designed new services for Russian Post at Tsentsiper, and co-founded a neighbourhood network, Lokolo. I&rsquo;ve worked independently since 2020, with startups and companies on AI and mental health products.</p>
       <p>Alongside product and technology, I&rsquo;ve spent years in psychology, coaching, mindfulness practice and photography. That is why, with AI, I start from the person: what they should be able to do, and where the decision should stay theirs.</p>
-      <p class="about-links"><a href="/bio/">Artist bio</a> · <a href="https://www.linkedin.com/in/glebkalinin/" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="https://github.com/glebis" target="_blank" rel="noopener">GitHub ↗</a></p>
+      <p class="about-links"><a href="/bio/">Artist bio</a></p>
     </div>
   </div>
 </section>

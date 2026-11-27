@@ -389,7 +389,7 @@ html.light .page-home {
   padding-top: clamp(56px, 8vw, 96px);
 }
 .page-home .about-photo { margin: 0; }
-.page-home .about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 800 / 814; object-fit: cover; background: var(--bg-secondary); }
+.page-home .about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--bg-secondary); }
 .page-home .about-text h2 { margin: 0 0 24px; }
 .page-home .about-text p { max-width: 62ch; color: var(--muted); line-height: 1.65; margin: 0 0 16px; }
 .page-home .about-links { font-size: 14px; }
@@ -400,3 +400,26 @@ html.light .page-home {
 }
 .page-home .ru-content .about-split { margin-top: clamp(56px, 8vw, 96px); }
 .page-home .ru-content .about-text h2 { margin-top: 0; }
+
+/* Links sit right under the portrait. */
+.page-home .about-social { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+.page-home .about-social a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── cohort programs: name on the left, narrative on the right ──────── */
+.page-home .section-intro p + p { margin-top: 16px; }
+.page-home .program-list { display: grid; margin: 32px 0 0; }
+.page-home .program {
+  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(16px, 6vw, 96px); padding: 32px 0; border-top: 1px solid var(--line);
+}
+.page-home .program:last-child { border-bottom: 1px solid var(--line); }
+.page-home .program-head h3 { font-size: 24px; line-height: 1.2; margin: 0 0 8px; }
+.page-home .program-head h3 a { color: var(--fg); text-decoration: none; }
+.page-home .program-head h3 a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.page-home .program-head .meta { margin: 0; font-size: 14px; }
+.page-home .program-head .meta a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.page-home .program-body p { margin: 0 0 16px; max-width: 62ch; color: var(--muted); line-height: 1.65; }
+.page-home .program-body p:last-child { margin-bottom: 0; }
+@media (max-width: 900px) {
+  .page-home .program { grid-template-columns: minmax(0, 1fr); }
+}
