@@ -508,3 +508,4 @@ html.light .page-home {
 .page-home .pq blockquote p { margin: 0; font-size: 18px; line-height: 1.4; color: var(--fg); text-wrap: pretty; }
 .page-home .pq figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
 .page-home .pq figcaption strong { font-weight: 600; color: var(--fg); }
+.page-home .about-text p a { font: inherit; color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
