@@ -25,7 +25,9 @@ description: "Программы Глеба Калинина: Claude Code Lab и
 </div>
 </section>
 
-<section id="about" aria-labelledby="about-heading">
+<section id="about" aria-labelledby="about-heading" class="about-split">
+<figure class="about-photo"><img src="/images/202301-glebkalinin.jpg" alt="Глеб Калинин, чёрно-белый портрет в очках и тёмном свитере" width="800" height="814" loading="lazy" decoding="async"></figure>
+<div class="about-text">
 <h2 id="about-heading">Обо мне</h2>
 
 <p>Я живу в Берлине, создаю продукты с ИИ-агентами и каждый день пользуюсь ими сам. Работаю с компаниями, веду программы и <a href="/ru/mentoring/">менторинг</a>.</p>
@@ -35,4 +37,5 @@ description: "Программы Глеба Калинина: Claude Code Lab и
 <p>Помимо продуктов и технологий, много лет занимаюсь психологией, коучингом и практиками осознанности, а ещё фотографией. Поэтому в работе с ИИ меня в первую очередь интересует человек: что он должен уметь сделать и где решение должно оставаться за ним.</p>
 
 <p>Мои каналы: <a href="https://t.me/toolusing">Tool Building Ape</a> — про ИИ и инструменты, «<a href="https://t.me/experimentally">Опытным путём</a>» — про психологию и практику.</p>
+</div>
 </section>
