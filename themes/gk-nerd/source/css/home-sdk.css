@@ -473,14 +473,14 @@ html.light .page-home {
 .page-home .deck-riso .slide--sessions .slide-steps li { border-top: 1px solid rgba(0,0,0,.12); padding-top: 4px; }
 
 /* Claude Code Lab: the terminal, warm orange on near black. */
-.page-home .deck-terminal .slide { background: #141414; color: #e8e2d6; font-family: 'Monaspace Xenon VF', 'Monaspace Xenon', ui-monospace, monospace; font-size: clamp(12px, 1.5vw, 15px); }
+.page-home .deck-terminal .slide { background: #141414; color: #e8e2d6; }
 .page-home .deck-terminal .slide-term { display: grid; gap: 6px; align-self: stretch; }
 .page-home .deck-terminal .slide-term p { margin: 0; }
 .page-home .deck-terminal .term-prompt { color: #fff; margin-bottom: 6px !important; }
 .page-home .deck-terminal .term-prompt span { color: #e0703a; }
 .page-home .deck-terminal .slide--terminal { justify-content: flex-start; }
 .page-home .deck-terminal .slide-steps li::marker { color: #e0703a; }
-.page-home .deck-terminal .slide-title { font-family: inherit; font-size: 16px; color: #e0703a; }
+.page-home .deck-terminal .slide-title { font-family: 'Monaspace Xenon VF', 'Monaspace Xenon', ui-monospace, monospace; color: #e0703a; }
 .page-home .deck-terminal .slide-quote p { font-family: 'Geist', system-ui, sans-serif; }
 
 /* Goal-Driven Design: dark ink, one glowing word. */
