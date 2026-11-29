@@ -2,8 +2,8 @@
 /* Renders the Open Graph cards for / and /ru/ into source/images/og/.
    Run from the repo root:
      NODE_PATH=$(npm root -g) node tools/og/render.js
-   Needs Playwright (global is fine) and Monaspace v1.2+ installed locally
-   (the CDN webfonts lack Cyrillic; see template.html). Set CHROME_PATH to use an installed Chrome instead of
+   Needs Playwright (global is fine) and network access for the Latin
+   webfonts (see template.html). Set CHROME_PATH to use an installed Chrome instead of
    Playwright's bundled Chromium. Edit CARDS to change the text. */
 const fs = require('fs');
 const path = require('path');
@@ -31,7 +31,11 @@ const outDir = path.join(root, 'source/images/og');
       .replace(/{{lang}}/g, c.lang).replace(/{{size}}/g, c.size)
       .replace(/{{name}}/g, esc(c.name)).replace(/{{headline}}/g, esc(c.headline))
       .replace(/{{path}}/g, esc(c.path));
-    await page.setContent(html, { waitUntil: 'networkidle' });
+    // Rendered from a file next to the template so its relative font URLs resolve.
+    const tmp = path.join(__dirname, '.render.html');
+    fs.writeFileSync(tmp, html);
+    await page.goto('file://' + tmp, { waitUntil: 'networkidle' });
+    fs.unlinkSync(tmp);
     await page.evaluate(() => document.fonts.ready);
     const out = path.join(outDir, c.file);
     await page.screenshot({ path: out, clip: { x: 0, y: 0, width: 1200, height: 630 } });
