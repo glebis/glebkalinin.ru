@@ -331,25 +331,6 @@ html.light .page-home {
   .page-home .humane-aside { position: static; }
 }
 
-/* ── Russian front page (layout home-ru): Markdown body on home tokens ── */
-.page-home .ru-hero { min-height: 0; padding-bottom: clamp(32px, 5vw, 64px); }
-.page-home .ru-content { max-width: var(--wrap); }
-.page-home .ru-content h2 {
-  font-size: clamp(32px, 4.2vw, 56px); line-height: 1.02; letter-spacing: -0.04em;
-  margin: clamp(56px, 8vw, 96px) 0 24px; text-wrap: balance;
-}
-.page-home .ru-content h2:first-child { margin-top: 0; }
-.page-home .ru-content h3 { font-size: 22px; line-height: 1.25; margin: 0 0 8px; }
-.page-home .ru-content h3 a { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.page-home .ru-content p { max-width: 62ch; color: var(--muted); line-height: 1.65; margin: 0 0 16px; }
-.page-home .ru-content p a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
-.page-home .ru-programs {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(8px, 1.5vw, 16px); margin: 32px 0 0;
-}
-.page-home .ru-programs > div { padding: 24px 0; border-top: 1px solid var(--line); }
-@media (max-width: 900px) { .page-home .ru-programs { grid-template-columns: minmax(0, 1fr); } }
-.page-home .ru-content h2 { font-family: 'Monaspace Xenon VF', 'Monaspace Xenon', monospace; font-weight: 700; }
 /* Anchor targets clear the sticky nav. */
 .page-home [id] { scroll-margin-top: 80px; }
 /* Sections take their side gutter from .home-container only, so every
@@ -398,8 +379,6 @@ html.light .page-home {
   .page-home .about-split { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .page-home .about-photo { max-width: 320px; }
 }
-.page-home .ru-content .about-split { margin-top: clamp(56px, 8vw, 96px); }
-.page-home .ru-content .about-text h2 { margin-top: 0; }
 
 /* Links sit right under the portrait. */
 .page-home .about-social { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
@@ -509,3 +488,7 @@ html.light .page-home {
 .page-home .pq figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
 .page-home .pq figcaption strong { font-weight: 600; color: var(--fg); }
 .page-home .about-text p a { font: inherit; color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── pull quote inside a section (e.g. /ru/ Программы) ─────────────── */
+.page-home .pullquote { max-width: 62ch; margin: clamp(28px, 4vw, 44px) 0; padding: 0 0 0 20px; border: 0; border-left: 2px solid var(--fg); }
+.page-home .pullquote p { margin: 0; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.3; color: var(--fg); text-wrap: balance; }

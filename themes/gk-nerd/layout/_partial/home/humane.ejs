@@ -1,0 +1,31 @@
+<%# Humane Agentic Design: the method behind the offers.
+    Source: https://humane.salient.community/. Shared by index.ejs and home-ru.ejs.
+    Params: c {title, intro, steps[{title, text}], quote, aside[] (HTML paragraphs),
+    links (HTML)}. %>
+<section id="humane" class="labs-section humane-section">
+  <div class="home-container">
+    <div class="section-intro">
+      <h2 class="vf-bloom"><%- c.title %></h2>
+      <p><%- c.intro %></p>
+    </div>
+
+    <div class="humane-grid">
+      <ol class="humane-steps">
+        <% (c.steps || []).forEach(function (s) { %><li><h3><%- s.title %></h3><p><%- s.text %></p></li>
+        <% }); %>
+      </ol>
+
+      <aside class="humane-aside">
+        <blockquote class="humane-quote">
+          <p><%- c.quote %></p>
+        </blockquote>
+        <% (c.aside || []).forEach(function (para) { %><p><%- para %></p>
+        <% }); %>
+        <div class="install-cmds">
+          <code class="install-cmd"><span class="install-label">npx</span> skills add glebis/humane-agentic-design</code>
+        </div>
+        <p class="humane-links"><%- c.links %></p>
+      </aside>
+    </div>
+  </div>
+</section>

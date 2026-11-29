@@ -1,0 +1,69 @@
+<%# Cohort programs: intro, one card per lab (prose + slide deck), participant
+    quotes. Shared by the English homepage (index.ejs) and /ru/ (home-ru.ejs).
+    Params: id, c {title, intro[] (HTML), pullquote (HTML, optional),
+    quotes_title}, labs[], quotes[], t (deck labels). Lab bodies and quotes
+    are plain text; slide titles may carry <em>. %>
+<section id="<%= id %>" class="labs-section">
+  <div class="home-container">
+    <div class="section-intro">
+      <h2 class="vf-bloom"><%- c.title %></h2>
+      <% (c.intro || []).forEach(function (para) { %><p><%- para %></p>
+      <% }); %>
+      <% if (c.pullquote) { %><blockquote class="pullquote"><p><%- c.pullquote %></p></blockquote><% } %>
+    </div>
+    <div class="program-list">
+      <% (labs || []).forEach(function(lab) { %>
+        <article class="program">
+          <header class="program-head">
+            <h3><a href="<%= lab.link %>" target="_blank" rel="noopener"><%= lab.name %></a></h3>
+            <p class="meta"><a href="<%= lab.link %>" target="_blank" rel="noopener"><%= lab.meta %> ↗</a></p>
+          </header>
+          <div class="program-body">
+            <% (lab.body || []).forEach(function(para) { %><p><%= para %></p><% }); %>
+          </div>
+          <% if (lab.slides && lab.slides.length) { %><%- partial('_partial/program-deck', { lab: lab, t: t }) %><% } %>
+        </article>
+      <% }); %>
+    </div>
+    <% if (quotes && quotes.length) { %>
+    <div class="quote-wall">
+      <h3 class="quote-wall-title"><%- c.quotes_title %></h3>
+      <div class="quote-cols">
+        <% quotes.forEach(function(q) { %>
+        <figure class="pq">
+          <blockquote><p><%- t.open_quote %><%= q.text %><%- t.close_quote %></p></blockquote>
+          <figcaption><strong><%= q.name %></strong><% if (q.note) { %>, <%= q.note %><% } %></figcaption>
+        </figure>
+        <% }); %>
+      </div>
+    </div>
+    <% } %>
+  </div>
+</section>
+
+<script>
+  /* Program slideshows: dots follow the slide in view; a dot click
+     scrolls its slide into place. Scrolling and swiping stay native. */
+  document.querySelectorAll('.program-show').forEach(function (show) {
+    var track = show.querySelector('.program-deck');
+    var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+    var dots = Array.prototype.slice.call(show.querySelectorAll('.deck-dot'));
+    function setActive(i) {
+      dots.forEach(function (d, j) {
+        d.classList.toggle('is-active', i === j);
+        if (i === j) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+    }
+    dots.forEach(function (d, i) {
+      d.addEventListener('click', function () {
+        track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+      });
+    });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) setActive(slides.indexOf(e.target)); });
+      }, { root: track, threshold: 0.6 });
+      slides.forEach(function (sl) { io.observe(sl); });
+    }
+  });
+</script>

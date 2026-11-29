@@ -2,7 +2,9 @@
     programs, mentoring, products, then the method behind it (Humane Agentic
     Design). Products: source/_data/products.yml. Programs and communities:
     source/_data/redesign.yml. (The "one real day" island in /homepage-app
-    is no longer shown here.) %>
+    is no longer shown here.) Consulting, mentoring, programs, products,
+    Humane and communities render through _partial/home/, which /ru/
+    (home-ru.ejs) shares with its Russian copy. %>
 
 <% const d = (site.data && site.data.redesign) || {}; %>
 
@@ -42,177 +44,62 @@
 </header>
 
 <!-- =================== CONSULTING =================== -->
-<section id="consulting" class="labs-section offer-section">
-  <div class="home-container offer-split">
-    <div class="section-intro">
-      <h2 class="vf-bloom">Consulting for companies</h2>
-      <p>For teams that want AI to do real work in their product or their operations, not another demo. I work with you from the first question to something running, and I leave your team able to carry it on.</p>
-      <a class="cta-primary offer-cta" href="#contact">Talk about your project</a>
-    </div>
-    <ul class="offer-list">
-      <li>
-        <h3>AI products, from idea to working software</h3>
-        <p>We frame the job the product should do, prototype the cheapest useful version, test it with real people, and build what holds up.</p>
-      </li>
-      <li>
-        <h3>Agents in your team&rsquo;s daily work</h3>
-        <p>We pick the recurring work that costs your team the most, turn it into agent workflows with the right context and checks, and decide where people must approve.</p>
-      </li>
-      <li>
-        <h3>Product and design judgment</h3>
-        <p>A second pair of eyes on an AI product: what it asks of people, where it guesses instead of asking, and what to fix first.</p>
-      </li>
-    </ul>
-  </div>
-</section>
+<%- partial('_partial/home/offer', { id: 'consulting', c: {
+  title: 'Consulting for companies',
+  intro: 'For teams that want AI to do real work in their product or their operations, not another demo. I work with you from the first question to something running, and I leave your team able to carry it on.',
+  cta_text: 'Talk about your project', cta_href: '#contact', cta_class: 'cta-primary',
+  items: [
+    { title: 'AI products, from idea to working software', text: 'We frame the job the product should do, prototype the cheapest useful version, test it with real people, and build what holds up.' },
+    { title: 'Agents in your team&rsquo;s daily work', text: 'We pick the recurring work that costs your team the most, turn it into agent workflows with the right context and checks, and decide where people must approve.' },
+    { title: 'Product and design judgment', text: 'A second pair of eyes on an AI product: what it asks of people, where it guesses instead of asking, and what to fix first.' }
+  ] } }) %>
 
 <!-- =================== COHORTS =================== -->
-<section id="cohorts" class="labs-section">
-  <div class="home-container">
-    <div class="section-intro">
-      <h2 class="vf-bloom">Cohort programs</h2>
-      <p>Small groups that learn by building over several weeks: live sessions, practice on your own project between them, and a group that gives you honest feedback. Over 500 people have taken part since 2022, and most of them aren&rsquo;t developers. Week one: &ldquo;I can&rsquo;t code.&rdquo; Week four: shipping working products.</p>
-      <p>Every program follows the same approach, which I call Goal-Driven AI. We don&rsquo;t start from a catalogue of AI features. We start from a goal you actually have, decide where an agent can help and where your own judgment has to stay in charge, and take a small step you can check. Then we look at where it failed and take the next one. Tools change every month, so they stay interchangeable; the order of the work is what lasts.</p>
-    </div>
-    <div class="program-list">
-      <% (d.labs || []).forEach(function(lab) { %>
-        <article class="program">
-          <header class="program-head">
-            <h3><a href="<%= lab.link %>" target="_blank" rel="noopener"><%= lab.name %></a></h3>
-            <p class="meta"><a href="<%= lab.link %>" target="_blank" rel="noopener"><%= lab.meta %> ↗</a></p>
-          </header>
-          <div class="program-body">
-            <% (lab.body || []).forEach(function(para) { %><p><%= para %></p><% }); %>
-          </div>
-          <% if (lab.slides && lab.slides.length) { %><%- partial('_partial/program-deck', { lab: lab }) %><% } %>
-        </article>
-      <% }); %>
-    </div>
-    <% if (d.quotes && d.quotes.length) { %>
-    <div class="quote-wall">
-      <h3 class="quote-wall-title">What participants say</h3>
-      <div class="quote-cols">
-        <% d.quotes.forEach(function(q) { %>
-        <figure class="pq">
-          <blockquote><p>&ldquo;<%= q.text %>&rdquo;</p></blockquote>
-          <figcaption><strong><%= q.name %></strong><% if (q.note) { %>, <%= q.note %><% } %></figcaption>
-        </figure>
-        <% }); %>
-      </div>
-    </div>
-    <% } %>
-  </div>
-</section>
-
-<script>
-  /* Program slideshows: dots follow the slide in view; a dot click
-     scrolls its slide into place. Scrolling and swiping stay native. */
-  document.querySelectorAll('.program-show').forEach(function (show) {
-    var track = show.querySelector('.program-deck');
-    var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
-    var dots = Array.prototype.slice.call(show.querySelectorAll('.deck-dot'));
-    function setActive(i) {
-      dots.forEach(function (d, j) {
-        d.classList.toggle('is-active', i === j);
-        if (i === j) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
-      });
-    }
-    dots.forEach(function (d, i) {
-      d.addEventListener('click', function () {
-        track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: 'smooth' });
-      });
-    });
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { if (e.isIntersecting) setActive(slides.indexOf(e.target)); });
-      }, { root: track, threshold: 0.6 });
-      slides.forEach(function (sl) { io.observe(sl); });
-    }
-  });
-</script>
+<%- partial('_partial/home/programs', { id: 'cohorts', c: {
+  title: 'Cohort programs',
+  intro: [
+    'Small groups that learn by building over several weeks: live sessions, practice on your own project between them, and a group that gives you honest feedback. Over 500 people have taken part since 2022, and most of them aren&rsquo;t developers. Week one: &ldquo;I can&rsquo;t code.&rdquo; Week four: shipping working products.',
+    'Every program follows the same approach, which I call Goal-Driven AI. We don&rsquo;t start from a catalogue of AI features. We start from a goal you actually have, decide where an agent can help and where your own judgment has to stay in charge, and take a small step you can check. Then we look at where it failed and take the next one. Tools change every month, so they stay interchangeable; the order of the work is what lasts.'
+  ],
+  quotes_title: 'What participants say' },
+  labs: d.labs, quotes: d.quotes,
+  t: { deck: 'a few slides from the program', of: 'of', show: 'Show slide', open_quote: '&ldquo;', close_quote: '&rdquo;' } }) %>
 
 <!-- =================== MENTORING =================== -->
-<section id="mentoring" class="labs-section offer-section">
-  <div class="home-container offer-split">
-    <div class="section-intro">
-      <h2 class="vf-bloom">One-to-one mentoring</h2>
-      <p>For one person and one project you keep coming back to. We start from something you care about, not from &ldquo;I should learn AI&rdquo;, and do part of the work together in the session.</p>
-      <a class="cta-ghost offer-cta" href="/mentoring/">How mentoring works →</a>
-    </div>
-    <ul class="offer-list">
-      <li>
-        <h3>We follow your interest</h3>
-        <p>Writing, research, your notes, a prototype or a task that takes more effort than it deserves. It can be small or ambitious.</p>
-      </li>
-      <li>
-        <h3>We work on the real thing</h3>
-        <p>We open your material, try an approach and see what happens. Between meetings you try it in your own work, and we look at what changed.</p>
-      </li>
-      <li>
-        <h3>You don&rsquo;t need a technical background</h3>
-        <p>Only some willingness to experiment. I draw on product work, psychology and coaching as much as on the tools.</p>
-      </li>
-    </ul>
-  </div>
-</section>
+<%- partial('_partial/home/offer', { id: 'mentoring', c: {
+  title: 'One-to-one mentoring',
+  intro: 'For one person and one project you keep coming back to. We start from something you care about, not from &ldquo;I should learn AI&rdquo;, and do part of the work together in the session.',
+  cta_text: 'How mentoring works →', cta_href: '/mentoring/', cta_class: 'cta-ghost',
+  items: [
+    { title: 'We follow your interest', text: 'Writing, research, your notes, a prototype or a task that takes more effort than it deserves. It can be small or ambitious.' },
+    { title: 'We work on the real thing', text: 'We open your material, try an approach and see what happens. Between meetings you try it in your own work, and we look at what changed.' },
+    { title: 'You don&rsquo;t need a technical background', text: 'Only some willingness to experiment. I draw on product work, psychology and coaching as much as on the tools.' }
+  ] } }) %>
 
 <!-- =================== PRODUCTS =================== -->
-<% const products = ((site.data && site.data.products) || {}).products || []; %>
-<% const productNames = products.map(function (p) { return p.name.toLowerCase(); }); %>
-<% if (products.length) { %>
-<section id="products" class="workbench-section products-section">
-  <div class="home-container">
-    <div class="section-intro">
-      <h2 class="vf-bloom">Products</h2>
-      <p>Things I&rsquo;ve built for clients and for myself. With each, the product decision that mattered most, because that&rsquo;s the part an agent can&rsquo;t make for you.</p>
-    </div>
-    <div class="grid-2 product-grid">
-      <% products.forEach(function (p) { %>
-        <article class="fx-card product-card">
-          <p class="kind"><%= p.kind %></p>
-          <h3><% if (p.link) { %><a href="<%= p.link %>"<% if (!p.link.startsWith('#')) { %> target="_blank" rel="noopener"<% } %>><%= p.name %></a><% } else { %><%= p.name %><% } %></h3>
-          <p class="desc"><%= p.what %></p>
-          <p class="decision"><strong>Decision:</strong> <%= p.decision %></p>
-          <% if (p.proof) { %><p class="meta"><%= p.proof %></p><% } %>
-        </article>
-      <% }); %>
-    </div>
-  </div>
-</section>
-<% } %>
+<%- partial('_partial/home/products', { c: {
+  title: 'Products',
+  intro: 'Things I&rsquo;ve built for clients and for myself. With each, the product decision that mattered most, because that&rsquo;s the part an agent can&rsquo;t make for you.',
+  decision_label: 'Decision:' },
+  products: ((site.data && site.data.products) || {}).products || [] }) %>
 
 <!-- =================== HUMANE AGENTIC DESIGN =================== -->
-<%# The method behind the offers. Source: https://humane.salient.community/ %>
-<section id="humane" class="labs-section humane-section">
-  <div class="home-container">
-    <div class="section-intro">
-      <h2 class="vf-bloom">Humane Agentic Design</h2>
-      <p>The method I use in all of the above, published as open-source skills any AI agent can use. Most agent work starts with a request and ends with a screen. Humane makes the space in between visible, so the person on the other side stays the point of the work.</p>
-    </div>
-
-    <div class="humane-grid">
-      <ol class="humane-steps">
-        <li><h3>Start with a person in a situation</h3><p>Not with a component. Name the job they are trying to get done, the evidence you have, and the question that is still open.</p></li>
-        <li><h3>Make the cheapest useful answer</h3><p>A sketch, a clickable prototype or a small working page, only as detailed as the question needs, before effort hardens into a polished guess.</p></li>
-        <li><h3>Give the interface rules that travel</h3><p>Type, language, layout and imagery, with the reasons behind them, so the next person and the next agent can keep them.</p></li>
-        <li><h3>Walk it as a person would</h3><p>Try the real task step by step, keep evidence apart from inference, and say plainly what is still unknown.</p></li>
-        <li><h3>Leave a trace</h3><p>What changed, what improved, and what the next question should be.</p></li>
-      </ol>
-
-      <aside class="humane-aside">
-        <blockquote class="humane-quote">
-          <p>I don&rsquo;t think empathy can become algorithmic, but it can be taught.</p>
-        </blockquote>
-        <p>Humane comes from my product and service design practice, my work as an artist and, lately, as a developer. It takes language, visual judgment and the lived situation of the person seriously. The judgment stays human: the agent does the legwork, and people decide.</p>
-        <p>We practise it with real product questions in <a href="https://ai-design.salient.community/" target="_blank" rel="noopener">Goal-Driven Design</a>.</p>
-        <div class="install-cmds">
-          <code class="install-cmd"><span class="install-label">npx</span> skills add glebis/humane-agentic-design</code>
-        </div>
-        <p class="humane-links"><a href="https://humane.salient.community/" target="_blank" rel="noopener">The method and all skills ↗</a> · <a href="https://github.com/glebis/humane-agentic-design" target="_blank" rel="noopener">Open source on GitHub ↗</a></p>
-      </aside>
-    </div>
-  </div>
-</section>
+<%- partial('_partial/home/humane', { c: {
+  title: 'Humane Agentic Design',
+  intro: 'The method I use in all of the above, published as open-source skills any AI agent can use. Most agent work starts with a request and ends with a screen. Humane makes the space in between visible, so the person on the other side stays the point of the work.',
+  steps: [
+    { title: 'Start with a person in a situation', text: 'Not with a component. Name the job they are trying to get done, the evidence you have, and the question that is still open.' },
+    { title: 'Make the cheapest useful answer', text: 'A sketch, a clickable prototype or a small working page, only as detailed as the question needs, before effort hardens into a polished guess.' },
+    { title: 'Give the interface rules that travel', text: 'Type, language, layout and imagery, with the reasons behind them, so the next person and the next agent can keep them.' },
+    { title: 'Walk it as a person would', text: 'Try the real task step by step, keep evidence apart from inference, and say plainly what is still unknown.' },
+    { title: 'Leave a trace', text: 'What changed, what improved, and what the next question should be.' }
+  ],
+  quote: 'I don&rsquo;t think empathy can become algorithmic, but it can be taught.',
+  aside: [
+    'Humane comes from my product and service design practice, my work as an artist and, lately, as a developer. It takes language, visual judgment and the lived situation of the person seriously. The judgment stays human: the agent does the legwork, and people decide.',
+    'We practise it with real product questions in <a href="https://ai-design.salient.community/" target="_blank" rel="noopener">Goal-Driven Design</a>.'
+  ],
+  links: '<a href="https://humane.salient.community/" target="_blank" rel="noopener">The method and all skills ↗</a> · <a href="https://github.com/glebis/humane-agentic-design" target="_blank" rel="noopener">Open source on GitHub ↗</a>' } }) %>
 
 <!-- =================== ABOUT =================== -->
 <section id="about" class="labs-section about-section">
@@ -294,21 +181,10 @@
 <% } %>
 
 <!-- =================== COMMUNITY =================== -->
-<section id="community" class="community">
-  <div class="home-container">
-    <h2 class="vf-bloom">Communities I run</h2>
-    <p class="lede">The cohorts left behind groups of people who kept building after the sessions ended.</p>
-    <div class="grid-2">
-      <% (d.communities || []).forEach(function(c) { %>
-        <a class="community-card" href="<%= c.link %>" target="_blank" rel="noopener">
-          <span class="c-name"><%= c.name %></span>
-          <span class="c-desc"><%= c.desc %></span>
-          <span class="c-size"><%= c.size %></span>
-        </a>
-      <% }); %>
-    </div>
-  </div>
-</section>
+<%- partial('_partial/home/community', { c: {
+  title: 'Communities I run',
+  lede: 'The cohorts left behind groups of people who kept building after the sessions ended.' },
+  communities: d.communities }) %>
 
 <!-- =================== FOOTER (homepage closing) =================== -->
 <footer id="contact" class="home-footer">

@@ -1,0 +1,17 @@
+<%# Communities. Shared by index.ejs and home-ru.ejs.
+    Params: c {title, lede}, communities[] {name, desc, size, link}. %>
+<section id="community" class="community">
+  <div class="home-container">
+    <h2 class="vf-bloom"><%- c.title %></h2>
+    <p class="lede"><%- c.lede %></p>
+    <div class="grid-2">
+      <% (communities || []).forEach(function(c) { %>
+        <a class="community-card" href="<%= c.link %>" target="_blank" rel="noopener">
+          <span class="c-name"><%= c.name %></span>
+          <span class="c-desc"><%= c.desc %></span>
+          <span class="c-size"><%= c.size %></span>
+        </a>
+      <% }); %>
+    </div>
+  </div>
+</section>

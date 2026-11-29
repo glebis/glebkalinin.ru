@@ -218,9 +218,6 @@ labs:
           - "The build"
           - "The taste"
           - "Ship"
-      - type: quote
-        text: "A 20-year printing business: payroll that took a full day now takes minutes, built with no code background at all."
-        cite: "Anna B., printing business owner"
     body:
       - "Now that AI can produce a working interface in minutes, everything starts to look the same. What sets a product apart is understanding what people need and the taste that makes it feel considered, and both of those stay human. Goal-Driven Design is a lab for designing with AI around that judgment: the look is downstream of the goal."
       - "The lab follows one method in a fixed order: name the goal and the constraint that protects it, find the job the product is hired to do, build it, apply taste, and ship. The tools are interchangeable; the order is not. Along the way your taste turns into written rules any tool can follow, your brand becomes a design file that drives a real interface, and quality checks hold every draft to a bar you have set yourself."

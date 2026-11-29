@@ -57,7 +57,7 @@
        inside their own bootstrap, so they never block first paint. CSS stands in
        for the motion during the idle wait (the .gsap-failed fallback). -->
   <script src="/js/main.js"></script>
-  <% if (is_home()) { %>
+  <% if (is_home() || page.home_scripts) { %>
     <script src="/js/type-fx.js" defer></script>
     <script src="/js/motion.js" defer></script>
     <script src="/js/vault-graph.js" defer></script>
