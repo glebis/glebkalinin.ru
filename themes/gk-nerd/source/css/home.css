@@ -144,6 +144,10 @@ body.page-home {
   transition: font-variation-settings .25s var(--ease-soft), color .2s ease, border-color .2s ease, background .2s ease;
 }
 .page-home a:hover { font-variation-settings: 'wght' 620, 'slnt' -6; }
+/* Bold display text inside links: the link rule above pins the variable
+   weight to 400, which would override font-weight: 700. */
+.page-home .home-nav .wordmark,
+.page-home .community-card .c-name { font-variation-settings: 'wght' 700, 'slnt' 0; }
 
 /* ---- Hover grammar (fine-pointer + motion-OK only) ---- */
 @media (hover: hover) and (pointer: fine) {

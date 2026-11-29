@@ -117,8 +117,10 @@
      ui-monospace lands first so users without Geist Mono installed get
      a system-native monospace (SF Mono / Menlo / Consolas) at the right
      metrics, before falling back to the generic monospace keyword. */
-  --font-display: "Monaspace Xenon", "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --font-text: "Monaspace Neon", "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* The VF names are the webfonts that home.css loads (front pages only);
+     elsewhere they are undefined and the list falls through as before. */
+  --font-display: "Monaspace Xenon VF", "Monaspace Xenon", "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-text: "Monaspace Neon VF", "Monaspace Neon", "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 /* The theme class lives on <html>, while .page-home lives on <body>.
