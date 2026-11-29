@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Open Graph card, 1200×630. Filled in and rendered by render.js.
+     Same type and colours as the homepage hero: Monaspace Xenon for the
+     headline, Monaspace Neon for the name and domain, near-black on off-white.
+     The Monaspace v1.101 webfonts have no Cyrillic, so the locally installed
+     Monaspace (v1.2+, which has it) comes first; install it before rendering. -->
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: 'Xenon'; src: url('https://cdn.jsdelivr.net/gh/githubnext/monaspace@v1.101/fonts/webfonts/MonaspaceXenonVarVF%5Bwght,wdth,slnt%5D.woff2') format('woff2'); font-weight: 200 800; }
+  @font-face { font-family: 'Neon'; src: url('https://cdn.jsdelivr.net/gh/githubnext/monaspace@v1.101/fonts/webfonts/MonaspaceNeonVarVF%5Bwght,wdth,slnt%5D.woff2') format('woff2'); font-weight: 200 800; }
+  html, body { margin: 0; }
+  body { width: 1200px; height: 630px; box-sizing: border-box; padding: 72px 80px 64px;
+         background: #f7f7f5; color: #0b0b0b; display: flex; flex-direction: column; justify-content: space-between; }
+  .name { font: 600 44px/1 'Monaspace Neon', 'Neon', monospace; letter-spacing: -0.01em; }
+  h1 { margin: 0; font-family: 'Monaspace Xenon', 'Xenon', monospace; font-weight: 800; font-size: {{size}}px;
+       line-height: 1.0; letter-spacing: -0.045em; max-width: 1040px; text-wrap: balance; }
+  .foot { display: flex; align-items: center; gap: 16px; font: 500 34px/1 'Monaspace Neon', 'Neon', monospace; color: #3a3a3a; }
+  .dot { width: 18px; height: 18px; border-radius: 50%; background: #e0703a; }
+</style>
+</head>
+<body>
+  <div class="name">{{name}}</div>
+  <h1>{{headline}}</h1>
+  <div class="foot"><span class="dot"></span>glebkalinin.com{{path}}</div>
+</body>
+</html>

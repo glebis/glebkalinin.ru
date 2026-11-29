@@ -1,6 +1,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title><%= page.title ? page.title + ' | ' + config.title : config.title %></title>
+<%
+  /* Link-preview and SEO values. The two front pages (/ and /ru/) are a
+     language pair with their own titles, descriptions and preview cards
+     (source/images/og/, rendered by tools/og/render.js). Any page can set
+     seo_title, og_image and og_image_alt in its front matter. */
+  const isHomeEn = is_home();
+  const isHomeRu = page.layout === 'home-ru';
+  const lang = page.lang || 'en';
+  const seoTitle = page.seo_title || page.title || config.title;
+  const seoDesc = page.description || theme.description;
+  const canonical = url.replace(/index\.html$/, '');
+  const ogImage = config.url + (page.og_image || (isHomeEn ? '/images/og/og-home-en.png' : '/img/og-futures-cone.png'));
+  const ogImageAlt = page.og_image_alt || (isHomeEn ? 'Gleb Kalinin: I help companies and people work well with AI' : '');
+%>
+<title><%= page.seo_title || (page.title ? page.title + ' | ' + config.title : config.title) %></title>
 
 <!-- Theme class set synchronously, before any stylesheet parses. Avoids
      the dark→light flash that would otherwise occur when main.js runs. -->
@@ -28,7 +42,13 @@
 <link rel="stylesheet" href="/css/main.css">
 
 <!-- Canonical -->
-<link rel="canonical" href="<%= url %>">
+<link rel="canonical" href="<%= canonical %>">
+
+<% if (isHomeEn || isHomeRu) { %>
+<link rel="alternate" hreflang="en" href="<%= config.url %>/">
+<link rel="alternate" hreflang="ru" href="<%= config.url %>/ru/">
+<link rel="alternate" hreflang="x-default" href="<%= config.url %>/">
+<% } %>
 
 <% if (page.mentoring) { %>
 <link rel="alternate" hreflang="en" href="<%= config.url %>/mentoring/">
@@ -40,20 +60,28 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 
 <!-- Open Graph -->
-<meta property="og:title" content="<%= page.title || config.title %>">
-<meta property="og:description" content="<%= page.description || theme.description %>">
+<meta property="og:title" content="<%= seoTitle %>">
+<meta property="og:description" content="<%= seoDesc %>">
 <meta property="og:type" content="website">
-<meta property="og:url" content="<%= url %>">
-<meta property="og:image" content="<%= config.url %>/img/og-futures-cone.png">
-
+<meta property="og:url" content="<%= canonical %>">
+<meta property="og:site_name" content="<%= lang === 'ru' ? 'Глеб Калинин' : 'Gleb Kalinin' %>">
+<meta property="og:locale" content="<%= lang === 'ru' ? 'ru_RU' : 'en_US' %>">
+<% if (isHomeEn || isHomeRu) { %><meta property="og:locale:alternate" content="<%= lang === 'ru' ? 'en_US' : 'ru_RU' %>">
+<% } %><meta property="og:image" content="<%= ogImage %>">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<% if (ogImageAlt) { %><meta property="og:image:alt" content="<%= ogImageAlt %>">
+<% } %>
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="<%= page.title || config.title %>">
-<meta name="twitter:description" content="<%= page.description || theme.description %>">
-<meta name="twitter:image" content="<%= config.url %>/img/og-futures-cone.png">
-
+<meta name="twitter:title" content="<%= seoTitle %>">
+<meta name="twitter:description" content="<%= seoDesc %>">
+<meta name="twitter:image" content="<%= ogImage %>">
+<% if (ogImageAlt) { %><meta name="twitter:image:alt" content="<%= ogImageAlt %>">
+<% } %>
 <!-- Theme color -->
 <meta name="theme-color" content="#ff6b35">
 
 <!-- Description -->
-<meta name="description" content="<%= page.description || theme.description %>">
+<meta name="description" content="<%= seoDesc %>">
