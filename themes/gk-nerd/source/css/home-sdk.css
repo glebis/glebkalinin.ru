@@ -774,19 +774,14 @@ html.light .page-home {
 .page-home .reel-hint { display: none; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .page-home .reel-hint { display: inline; } }
 
-/* Program cards on /programs: flat tint, padding, facts line and a numbered
-   step strip taken from the program's own deck (lab.outline). */
+/* Program cards on /programs: flat tint, padding, facts line and one
+   narrative sentence per lab (lab.journey). */
 .page-home .programs-page .program-list { gap: 12px; }
 .page-home .programs-page .program-card { padding: clamp(24px, 3.2vw, 40px); background: var(--bg-secondary); gap: clamp(16px, 4vw, 64px); }
 .page-home .program-facts { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font: 14px/1.5 var(--font-mono); color: var(--muted); }
 .page-home .program-facts a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
 .page-home .programs-page .program-head h2 { font-size: clamp(24px, 2.4vw, 30px); margin-bottom: 12px; }
 .page-home .programs-page .program-tagline { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.45; margin-bottom: 0; }
-.page-home .program-outline { margin: 24px 0 20px; }
-.page-home .program-body .program-outline-title { margin: 0 0 12px; font: 13px/1.4 var(--font-mono); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-.page-home .program-outline ol { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 20px; }
-.page-home .program-outline li { counter-increment: step; display: grid; grid-template-columns: 2.2ch 1fr; gap: 8px; font-size: 15px; line-height: 1.4; color: var(--fg); }
-.page-home .program-outline li::before { content: counter(step, decimal-leading-zero); font: 13px/1.6 var(--font-mono); color: var(--muted); }
 
 /* Short about block on /programs: small portrait beside two paragraphs. */
 .page-home .about-mini-inner { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
@@ -796,7 +791,6 @@ html.light .page-home {
 .page-home .about-mini-links { font: 15px/1.5 var(--font-mono); }
 .page-home .about-mini-links a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 640px) { .page-home .about-mini-inner { grid-template-columns: minmax(0, 1fr); } .page-home .about-mini-photo { width: 140px; height: 140px; } }
-.page-home .program-outline ol[data-count="4"] { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); max-width: 620px; }
 .page-home .program-facts > * + *::before { content: "·"; margin-right: 14px; color: var(--muted); }
 .page-home .program-facts { gap: 6px 0; }
 .page-home .program-facts > * { margin-right: 14px; }
@@ -820,3 +814,10 @@ html.light .page-home {
 .page-home .course-case-text > p + p { margin-top: 16px; }
 .page-home .course-case-text > h3 + p { margin-top: 0; }
 .page-home .course-case-split { max-width: none; }
+.page-home .program-body .program-journey { margin: 16px 0 20px; max-width: 60ch; color: var(--muted); line-height: 1.6; }
+/* Heading and note above the three program cards on /programs. */
+.page-home .program-list-head { margin: clamp(56px, 7vw, 96px) 0 0; }
+.page-home .program-list-head h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.15; margin: 0 0 16px; }
+.page-home .program-list-head p { margin: 0; max-width: 62ch; color: var(--muted); line-height: 1.6; }
+.page-home .program-list-head + .program-list { margin-top: 28px; }
+.page-home .program-list-head { scroll-margin-top: 90px; }

@@ -18,7 +18,7 @@
   <p class="programs-lede"><%- page.header.intro %></p>
   <p class="hero-actions">
     <a class="cta-primary" href="#contact"><%= s.discuss_cta %> ↓</a>
-    <% if (page.header.labs_link) { %><a class="cta-ghost" href="#programs"><%= page.header.labs_link %> ↓</a><% } %>
+    <% if (page.header.labs_link) { %><a class="cta-ghost" href="#open-labs"><%= page.header.labs_link %> ↓</a><% } %>
   </p>
 </header>
 
@@ -33,7 +33,7 @@
     <ul class="glance course-parts">
       <% (cc.parts || []).forEach(function (pt) { %>
       <li>
-        <p class="glance-weeks"><%= pt.label %></p>
+        <% if (pt.label) { %><p class="glance-weeks"><%= pt.label %></p><% } %>
         <h3><%- pt.title %></h3>
         <p><%- pt.text %></p>
       </li>
