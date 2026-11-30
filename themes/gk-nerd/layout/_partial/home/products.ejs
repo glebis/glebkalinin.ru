@@ -1,5 +1,7 @@
 <%# Products grid. Shared by index.ejs and home-ru.ejs.
-    Params: c {title, intro (HTML), decision_label}, products[] (plain text). %>
+    Params: c {title, intro (HTML), decision_label}, products[] (plain text), more
+    ("Read more" label). On phones the first two show and the rest sit behind
+    "Read more"; from 768px the second grid simply follows the first. %>
 <% if (products && products.length) { %>
 <section id="products" class="workbench-section products-section">
   <div class="home-container">
@@ -7,17 +9,25 @@
       <h2 class="vf-bloom"><%- c.title %></h2>
       <p><%- c.intro %></p>
     </div>
-    <div class="grid-2 product-grid">
-      <% products.forEach(function (p) { %>
+    <% function card(p) { %>
         <article class="fx-card product-card">
           <p class="kind"><%= p.kind %></p>
-          <h3><% if (p.link) { %><a href="<%= p.link %>"<% if (!p.link.startsWith('#')) { %> target="_blank" rel="noopener"<% } %>><%= p.name %></a><% } else { %><%= p.name %><% } %></h3>
+          <h3><% if (p.link) { %><a href="<%= p.link %>"<% if (/^https?:/.test(p.link)) { %> target="_blank" rel="noopener"<% } %>><%= p.name %></a><% } else { %><%= p.name %><% } %></h3>
           <p class="desc"><%= p.what %></p>
           <p class="decision"><strong><%- c.decision_label %></strong> <%= p.decision %></p>
           <% if (p.proof) { %><p class="meta"><%= p.proof %></p><% } %>
         </article>
-      <% }); %>
+    <% } %>
+    <div class="grid-2 product-grid">
+      <% products.slice(0, 2).forEach(card); %>
     </div>
+    <% if (products.length > 2) { %>
+    <details class="more more--block products-more"><summary><%= typeof more !== 'undefined' ? more : 'Read more' %></summary>
+    <div class="grid-2 product-grid">
+      <% products.slice(2).forEach(card); %>
+    </div>
+    </details>
+    <% } %>
   </div>
 </section>
 <% } %>

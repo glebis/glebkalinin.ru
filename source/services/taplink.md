@@ -9,7 +9,7 @@ layout: links
 
 ## Коучинг
 
-Я коуч, работаю по стандартам ICF.
+Я коуч, прошёл сертифицированную программу «Мастерство коучинга», совместимую с ICF.
 
 ## Менторинг
 
@@ -31,7 +31,7 @@ layout: links
 ## Записаться на консультацию
 
 Написать в [телеграм @glebkalinin](https://t.me/glebkalinin)
-[Написать email](mailto:glebis@gmail.com)
+[Написать email](mailto:gleb@salient.community)
 
 
 <p><a class="link-back" href="/links">Вернуться к ссылкам</a></p>

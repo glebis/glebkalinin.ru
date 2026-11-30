@@ -1,7 +1,8 @@
 <%# Cohort programs: intro, one card per lab (prose + slide deck), participant
-    quotes. Shared by the English homepage (index.ejs) and /ru/ (home-ru.ejs).
+    quotes. Rendered on /programs/ and /ru/programs/ (layout programs.ejs).
     Params: id, c {title, intro[] (HTML), pullquote (HTML, optional),
-    quotes_title}, labs[], quotes[], t (deck labels). Lab bodies and quotes
+    quotes_title}, labs[], quotes[], t (deck labels, read_more, join).
+    Each lab's paragraphs after the first sit behind "Read more" on phones. Lab bodies and quotes
     are plain text; slide titles may carry <em>. %>
 <section id="<%= id %>" class="labs-section">
   <div class="home-container">
@@ -13,13 +14,18 @@
     </div>
     <div class="program-list">
       <% (labs || []).forEach(function(lab) { %>
-        <article class="program">
+        <article class="program" id="<%= lab.slug %>">
           <header class="program-head">
-            <h3><a href="<%= lab.link %>" target="_blank" rel="noopener"><%= lab.name %></a></h3>
+            <h2><a href="<%= lab.link %>" target="_blank" rel="noopener"><%= lab.name %></a></h2>
             <p class="meta"><a href="<%= lab.link %>" target="_blank" rel="noopener"><%= lab.meta %> ↗</a></p>
           </header>
           <div class="program-body">
-            <% (lab.body || []).forEach(function(para) { %><p><%= para %></p><% }); %>
+            <% const body = lab.body || []; %>
+            <% if (body.length) { %><p><%= body[0] %></p><% } %>
+            <% if (body.length > 1) { %>
+            <%- partial('_partial/home/more', { label: t.read_more, html: body.slice(1).map(function (p) { return '<p>' + escape_html(p) + '</p>'; }).join('') }) %>
+            <% } %>
+            <p class="program-cta"><a class="cta-primary" href="<%= lab.signup || lab.link %>" target="_blank" rel="noopener"><%= t.join %> ↗</a></p>
           </div>
           <% if (lab.slides && lab.slides.length) { %><%- partial('_partial/program-deck', { lab: lab, t: t }) %><% } %>
         </article>
@@ -30,7 +36,7 @@
         then shows two rows (6 / 4 / 2 quotes at 3 / 2 / 1 columns) and the
         button reveals the rest. Without JS every quote shows. %>
     <div class="quote-wall" id="<%= id %>-quotes">
-      <h3 class="quote-wall-title"><%- c.quotes_title %></h3>
+      <h2 class="quote-wall-title"><%- c.quotes_title %></h2>
       <div class="quote-cols" id="<%= id %>-quote-list">
         <% quotes.forEach(function(q) { %>
         <figure class="pq">

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="<%= page.lang || 'en' %>" class="dark">
+<html lang="<%= is_home() ? 'en' : page_lang(page) %>" class="dark">
 <head>
   <%- partial('_partial/head') %>
   <% const homeStyle = is_home() || page.home_style; %>
@@ -13,7 +13,7 @@
        (WCAG 2.4.1 Bypass Blocks). Targets the homepage <main>; for other
        pages the first <main>/<article> becomes the target via the .skip-link
        href matching whatever follows it. -->
-  <a class="skip-link" href="<%= is_home() ? '#consulting' : '#main' %>">Skip to main content</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- Progress Bar -->
   <div class="progress-bar" id="progress-bar"></div>
@@ -53,14 +53,20 @@
   <% } %>
 
   <!-- Scripts — anime.js removed (CSS transitions + plain JS handle theming).
-       motion.js + vault-graph.js are deferred AND scheduled via requestIdleCallback
-       inside their own bootstrap, so they never block first paint. CSS stands in
-       for the motion during the idle wait (the .gsap-failed fallback). -->
+       motion.js is deferred AND scheduled via requestIdleCallback inside its
+       own bootstrap, so it never blocks first paint. CSS stands in for the
+       motion during the idle wait (the .gsap-failed fallback). -->
   <script src="/js/main.js"></script>
   <% if (is_home() || page.home_scripts) { %>
     <script src="/js/type-fx.js" defer></script>
     <script src="/js/motion.js" defer></script>
-    <script src="/js/vault-graph.js" defer></script>
+    <%# "Read more" blocks (_partial/home/more): closed on phones, open and
+        without the toggle from 768px up. Without JS they stay closed. %>
+    <script>
+      if (matchMedia('(min-width: 768px)').matches) {
+        document.querySelectorAll('details.more').forEach(function (d) { d.open = true; d.classList.add('is-static'); });
+      }
+    </script>
   <% } %>
 </body>
 </html>

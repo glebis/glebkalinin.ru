@@ -66,6 +66,6 @@ title: Психологическое консультирование
 ## Контакт
 
 Telegram: [@glebkalinin](https://t.me/glebkalinin)
-Email: <a href="mailto:glebis@gmail.com" itemprop="email">glebis@gmail.com</a>
+Email: <a href="mailto:gleb@salient.community" itemprop="email">gleb@salient.community</a>
 
 <!-- Тренинги -->

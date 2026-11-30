@@ -88,15 +88,19 @@
       });
     });
 
-    // ------- Chapter / method / lab / community cards: rise + hover tilt -----
+    // ------- Chapter / method / lab / community cards: a small rise -----
+    // Cards stay visible the whole time (opacity is never touched), so
+    // crawlers, screenshots and print see everything; only cards still below
+    // the fold get the 24px offset, and they settle as they scroll in.
     const cards = document.querySelectorAll('.ch-card, .fx-card, .fx-step, .community-card, .lab-card, .workbench-card');
     cards.forEach((card) => {
-      gsap.set(card, { y: 24, opacity: 0 });
+      if (card.getBoundingClientRect().top < window.innerHeight) return;
+      gsap.set(card, { y: 24 });
       ScrollTrigger.create({
         trigger: card,
         start: 'top 92%',
         onEnter: () =>
-          gsap.to(card, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }),
+          gsap.to(card, { y: 0, duration: 0.8, ease: 'power3.out' }),
         once: true,
       });
     });
@@ -135,12 +139,13 @@
 
     // Timeline rows: staggered accent line draw
     document.querySelectorAll('.fx-row').forEach((row, i) => {
-      gsap.set(row, { opacity: 0, x: -16 });
+      if (row.getBoundingClientRect().top < window.innerHeight) return;
+      gsap.set(row, { x: -16 });
       ScrollTrigger.create({
         trigger: row,
         start: 'top 88%',
         onEnter: () => gsap.to(row, {
-          opacity: 1, x: 0, duration: 0.6, ease: 'power3.out', delay: i * 0.05,
+          x: 0, duration: 0.6, ease: 'power3.out', delay: i * 0.05,
         }),
         once: true,
       });

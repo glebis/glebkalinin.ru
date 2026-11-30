@@ -107,7 +107,7 @@ timeline:
     note: "began teaching knowledge management and AI agents. 500+ practitioners since."
   - when: "2024"
     what: "AGENCY community"
-    note: "~150 builders arguing about how AI should actually work. Tool Building Ape channel grows past 1,800."
+    note: "~170 builders arguing about how AI should actually work."
   - when: "2024–25"
     what: "Personal OS"
     note: "audio-monitor, Verity (Telegram agent), Decision Toolkit, Vault Daydream — the digital body assembles, organ by organ."
@@ -123,6 +123,10 @@ labs:
   # prose only (Gleb: no lists). No dates or prices here: each link goes to
   # the program's own site with the next cohort.
   - name: "Goal-Driven AI"
+    slug: goal-driven-ai
+    signup: "https://goal-driven-ai.salient.community/#join"
+    weeks: "6 weeks"
+    tagline: "Start from a real goal and leave with a working tool you know how to improve."
     meta: "goal-driven-ai.salient.community"
     link: "https://goal-driven-ai.salient.community/"
     theme: riso
@@ -150,10 +154,14 @@ labs:
         title: "Leave with a working solution, and the skills to improve it"
         images: ["/images/programs/riso-red-triangle.webp", "/images/programs/riso-black-square.webp"]
     body:
-      - "Most people meet AI as a catalogue of features and a stream of demos, and end up with a dozen half-tried tools and nothing that sticks. Goal-Driven AI turns that around. You start from something you actually want to change in your work or life, and the tools come second: chosen because they serve that goal, and swapped out the moment something better appears. What you leave with is not a particular app but a habit of deciding what you want, what AI should do for you, and what stays your call."
-      - "The program follows the path a real task takes. First you choose a goal worth the effort and draw the boundaries for AI around it. Then you gather the context it needs, from your notes, documents and research, and learn to check what comes back. A first success becomes a repeatable workflow or a reusable skill, then a small agent or tool, and finally you add the human review and safeguards that make it something you can rely on. Every step ends with a working piece you can show, so the program closes with a demonstration of what works and an honest look at what doesn't."
-      - "In practice, most of the time goes to participants' own tasks, worked on live, with short explanations only when they help. We deliberately compare approaches across different tools and models, so you learn the process rather than one vendor's interface. Between sessions there are recordings, a shared knowledge base, and a companion that helps you plan your next step around your goal and review your own conversations with an agent. You don't need to know how to program."
+      - "Most people get to know AI by watching a stream of demos on YouTube. They end up with dozens of tools installed and subscriptions paid for, and the work still gets done mostly the way it was before. In Goal-Driven AI we start with the goal: participants work out what they actually want to change in their work and life. In the lab we build the habit of putting into words what you want and capturing it as tasks, specs and jobs to be done: what AI should do for you, and what stays your decision."
+      - "In the sessions we go through the full cycle, from goal to product. We choose a task, describe it and set its constraints. We gather the context it needs from notes, documents, research and references. We start building, decide how to test it and check the result. We work with different agents and models, Claude Code, Codex, ChatGPT and Gemini among them, and use LLMs, voice models and models for generating images and design."
+      - "Every success becomes a repeatable workflow, a skill, an agent or a tool, such as a Mac app or a Telegram bot. We write evals, ways to tell whether the system works. Every step ends with a working automation or piece of software you can show. At the end comes a demo of what works and a realistic account of what doesn’t."
   - name: "Claude Code Lab"
+    slug: claude-code-lab
+    signup: "https://claude.salient.community/#prices"
+    weeks: "7 weeks, with a break week"
+    tagline: "Claude Code as an everyday agent for people who don’t code, from a first chat to a product of your own."
     meta: "claude.salient.community"
     link: "https://claude.salient.community/"
     theme: terminal
@@ -194,9 +202,13 @@ labs:
         cite: "Olga K., Claude Code Lab 05"
     body:
       - "Claude Code is usually described as a tool for programmers. In the lab we treat it as a general-purpose agent that can work with almost anything on your computer: it reads and writes files, runs commands, processes data, builds prototypes and connects to other services. Seen that way, it becomes an everyday colleague for product managers, analysts, designers, lawyers and founders, and they are who the lab is for."
-      - "Tools change too quickly to be worth memorising, so the lab teaches the thinking that lasts: how to break a problem down, how to give an agent the right context, and how to check what it hands back. The material moves from first conversations with the agent to working with documents and data, then to packaging repeated work into skills, connecting external services and deploying what you build, and it ends with a product of your own."
-      - "Every idea is shown live rather than on slides, and you are encouraged to work alongside us on your own project. Theory sessions take apart real cases and what made them work; practice sessions are live coding, where we solve participants' actual problems together. Short demo videos and recordings fill the gaps in between. Most participants are not developers, and the aim is not to turn them into one, but to make problems they would never have started feel within reach."
+      - "The lab teaches not buttons but the thinking that lasts: how to break a problem down, how to give an agent the right context, and how to check what it hands back. The material moves from first conversations with the agent to working with documents and data, then to packaging repeated work into skills, connecting external services and deploying what you build, and it ends with a product of your own."
+      - "Every idea is shown live rather than on slides, and you are encouraged to work alongside us on your own project. In theory sessions we take apart real cases: we look at what worked and what didn’t, and fix the mistakes together. Practice sessions are live research and vibe-coding sessions where we solve participants’ real problems together. The aim is not to turn people into developers but to put within reach work that used to need a whole team. In the labs participants build websites, apps, bots, automations and contracts, find their way through complex legal processes, speed up dealing with bureaucracy such as immigration paperwork, and, of course, solve business problems in all kinds of fields, from retail to services."
   - name: "Goal-Driven Design"
+    slug: goal-driven-design
+    signup: "https://ai-design.salient.community/#enroll"
+    weeks: "5 weeks"
+    tagline: "Designing with AI where form follows the goal, ending with a shipped product and a pitch."
     meta: "ai-design.salient.community"
     link: "https://ai-design.salient.community/"
     theme: glow
@@ -214,7 +226,7 @@ labs:
         title: "Impact first, form follows"
         items:
           - "The goal"
-          - "The job"
+          - "The job (JTBD)"
           - "The build"
           - "The taste"
           - "Ship"
@@ -226,9 +238,10 @@ labs:
         width: 480
         height: 854
     body:
-      - "Now that AI can produce a working interface in minutes, everything starts to look the same. What sets a product apart is understanding what people need and the taste that makes it feel considered, and both of those stay human. Goal-Driven Design is a lab for designing with AI around that judgment: the look is downstream of the goal."
-      - "The lab follows one method in a fixed order: name the goal and the constraint that protects it, find the job the product is hired to do, build it, apply taste, and ship. The tools are interchangeable; the order is not. Along the way your taste turns into written rules any tool can follow, your brand becomes a design file that drives a real interface, and quality checks hold every draft to a bar you have set yourself."
-      - "In practice, each week pairs theory with practice, and the balance leans towards building: a framework and a live demo, then hands-on time on your own project, never a long lecture. The group stays small enough for real peer review and show-and-tell, and you finish with a shipped product at a live link and a pitch built from the same design system."
+      - "AI builds a working interface in minutes, but every interface ends up looking exactly the same. A good product always stands out because it understands what people need. Taste is the ability to say “stop” at the right moment and drop decoration for decoration’s sake. A product like that feels considered, and it still takes a person to decide whether it worked."
+      - "Goal-Driven Design is a lab for designing with AI. I built it on the idea that form should follow the goal."
+      - "We start work on a product with the customer, with jobs to be done. More than once this has led participants to completely reframe the problem their service or product solves. We find out what job customers “hire” the product to do, and build how everything works from there. Taste, preferences and constraints become written rules, Markdown files any agent can follow. With those rules we make interfaces, decks, videos, stories, newsletters and other digital artifacts."
+      - "There is more practice than theory. Groups are small enough for everyone’s case to get time, and we learn from each other as much as from the host. We look at real tasks, do them together and take apart where the agent got it wrong. By the end of the lab participants have a shipped product, an investor deck and social media materials, all in one design system."
 
 
 # Participant quotes under the cohort programs. Taken from the program
@@ -278,14 +291,6 @@ communities:
     desc: "Builders who think about why they're building, not just what. Home of the labs."
     link: "https://salient.community"
   - name: "AGENCY"
-    size: "~150 members, since 2024"
+    size: "~170 members, since 2024"
     desc: "Russian-speaking AI community — developers, entrepreneurs, designers, artists."
     link: "https://t.me/glebkalinin"
-  - name: "Tool Building Ape"
-    size: "~1,800 subscribers"
-    desc: "AI tools, coding agents, vibe coding — the working notes, published as they happen."
-    link: "https://t.me/toolusing"
-  - name: "Опытным путём"
-    size: "~1,500 subscribers"
-    desc: "Psychology meets practice — the human side of living with machines."
-    link: "https://t.me/experimentally"

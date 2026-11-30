@@ -6,7 +6,6 @@
  * Page-specific animations live in:
  *   - /js/type-fx.js  (word reveal + nav decode)  — homepage only
  *   - /js/motion.js   (GSAP orchestration)        — homepage only
- *   - /js/vault-graph.js (Three.js mount)         — homepage only
  */
 (function () {
   'use strict';

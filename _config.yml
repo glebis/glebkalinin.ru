@@ -3,7 +3,7 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: Gleb Kalinin — AI consulting, cohorts and mentoring
+title: Gleb Kalinin
 subtitle: Человек в фокусе
 description: "I help companies and people work well with AI: consulting for companies, cohort programs, one-to-one mentoring and products. Berlin."
 author: Глеб Калинин
@@ -12,7 +12,7 @@ search: Поиск по сайту
 facebook: kalinin
 twitter: glebis
 googleplus: 111301961252276698105
-language: ru_RU
+language: ru
 l10n: ru
 timezone:
 disqus_shortname: glebkalinin
