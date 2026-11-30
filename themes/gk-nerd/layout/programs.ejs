@@ -134,9 +134,7 @@
 <% if (page.companies) { %>
 <!-- =================== FOR COMPANIES: the ad-hoc team program =================== -->
 <%- partial('_partial/home/offer', { more: s.read_more, id: 'companies', c: Object.assign({}, page.companies, { actions: [
-  { text: page.companies.cta_text, href: mail_to(theme.email, s.mail_subject.company) },
-  { text: s.book_cta, href: theme.calendar },
-  { text: page.companies.cta2_text, href: wa_me(theme.whatsapp) }
+  { text: s.book_cta, href: theme.calendar }
 ] }) }) %>
 <% } %>
 
