@@ -1,0 +1,44 @@
+<%# "How it works" screenshots on the programs pages. Data: front matter
+    `gallery` (title, lede, close, items[{src, w, h, caption}]). Each image
+    links to the full file; with JS it opens in a native <dialog> instead. %>
+<% if (g && g.items && g.items.length) { %>
+<section id="process" class="labs-section process-section">
+  <div class="home-container">
+    <div class="section-intro">
+      <h2 class="vf-bloom"><%= g.title %></h2>
+      <% if (g.lede) { %><p><%= g.lede %></p><% } %>
+    </div>
+    <div class="process-grid">
+      <% g.items.forEach(function (it) { %>
+      <figure class="process-item">
+        <a href="<%= it.src %>" class="process-open" data-caption="<%= it.caption %>">
+          <img src="<%= it.src %>" width="<%= it.w %>" height="<%= it.h %>" alt="<%= it.caption %>" loading="lazy" decoding="async">
+        </a>
+        <figcaption><%= it.caption %></figcaption>
+      </figure>
+      <% }); %>
+    </div>
+  </div>
+  <dialog class="process-dialog" aria-label="<%= g.title %>">
+    <form method="dialog"><button class="process-close" aria-label="<%= g.close %>">×</button></form>
+    <img alt="">
+    <p class="process-dialog-caption"></p>
+  </dialog>
+  <script>
+    (function () {
+      var d = document.querySelector('.process-dialog');
+      if (!d || typeof d.showModal !== 'function') return;
+      var img = d.querySelector('img'), cap = d.querySelector('.process-dialog-caption');
+      document.querySelectorAll('.process-open').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          img.src = a.getAttribute('href'); img.alt = a.dataset.caption;
+          cap.textContent = a.dataset.caption;
+          d.showModal();
+        });
+      });
+      d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    })();
+  </script>
+</section>
+<% } %>

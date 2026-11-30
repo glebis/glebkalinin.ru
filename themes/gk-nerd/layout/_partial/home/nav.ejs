@@ -1,0 +1,38 @@
+<%# Top bar for the front pages and the programs pages, both languages.
+    Params: s (home_strings), here ('home' | 'programs'). Section links point
+    at the front page's anchors; "programs" points at the programs page.
+    Below 900px the links fold into a "Menu" disclosure (details/summary,
+    works with keyboard and without JS). On the programs page the button
+    is "Join the next cohort" and goes to the list of labs. %>
+<% const base = here === 'home' ? '' : s.home; %>
+<% const links = s.nav.map(function (n) { return { href: n[0] === 'programs' ? s.programs : base + n[0], label: n[1], current: n[0] === 'programs' && here === 'programs' }; }); %>
+<% const alt = { href: here === 'programs' ? s.other_lang.programs : s.other_lang.home, lang: s.other_lang.lang, label: s.other_lang.label }; %>
+<nav class="home-nav" aria-label="<%= s.nav_label %>">
+  <a href="<%= here === 'home' ? '#top' : s.home %>" class="wordmark"><%= s.wordmark %></a>
+  <div class="nav-links">
+    <% links.forEach(function (l) { %><a href="<%= l.href %>"<% if (l.current) { %> aria-current="page"<% } %>><%= l.label %></a>
+    <% }); %>
+    <a href="<%= alt.href %>" lang="<%= alt.lang %>" hreflang="<%= alt.lang %>"><%= alt.label %></a>
+  </div>
+  <div class="nav-actions">
+    <% if (here === 'programs') { %><a href="#companies" class="nav-cta"><%= s.work_cta %></a>
+    <% } else { %><a href="#contact" class="nav-cta"><%= s.write %></a><% } %>
+    <details class="nav-menu">
+      <summary><%= s.menu %></summary>
+      <div class="nav-menu-panel">
+        <% links.forEach(function (l) { %><a href="<%= l.href %>"<% if (l.current) { %> aria-current="page"<% } %>><%= l.label %></a>
+        <% }); %>
+        <a href="#contact"><%= s.contacts %></a>
+        <a href="<%= alt.href %>" lang="<%= alt.lang %>" hreflang="<%= alt.lang %>"><%= alt.label %></a>
+      </div>
+    </details>
+    <%- partial('_partial/theme-toggle') %>
+  </div>
+</nav>
+<script>
+  /* Close the phone menu once a link in it is followed, or on Escape. */
+  document.querySelectorAll('.nav-menu').forEach(function (m) {
+    m.addEventListener('click', function (e) { if (e.target.closest('a')) m.open = false; });
+    m.addEventListener('keydown', function (e) { if (e.key === 'Escape') { m.open = false; m.querySelector('summary').focus(); } });
+  });
+</script>

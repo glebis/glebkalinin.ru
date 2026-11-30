@@ -86,5 +86,5 @@ title: О Глебе Калинине
 
 <h2>Контакты</h2> 
 <p>Telegram: <a href="https://t.me/glebkalinin">@glebkalinin</a> <br>
-Email: <a href="mailto:glebis@gmail.com" itemprop="email">glebis@gmail.com</a>.<br>Twitter: <a href="https://twitter.com/intent/tweet?text=%40glebis">@glebis</a><br>Созвон на 30 минут: <a href="https://cal.com/kalinin/30min">cal.com/kalinin/30min</a></p>
+Email: <a href="mailto:gleb@salient.community" itemprop="email">gleb@salient.community</a>.<br>Twitter: <a href="https://twitter.com/intent/tweet?text=%40glebis">@glebis</a><br>Созвон на 30 минут: <a href="https://cal.com/kalinin/30min">cal.com/kalinin/30min</a></p>
 

@@ -1,0 +1,4 @@
+<%# Long text behind "Read more". Closed on phones; a script in
+    layout.ejs opens it and hides the toggle from 768px up. Without JS it
+    stays a working <details>. Params: label, html. %>
+<details class="more"><summary><%= label %></summary><div class="more-body"><%- html %></div></details>

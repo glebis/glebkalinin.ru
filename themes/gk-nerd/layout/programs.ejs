@@ -1,0 +1,56 @@
+<%# Programs page, both languages: /programs/ (labs and quotes from
+    source/_data/redesign.yml) and /ru/programs/ (source/_data/programs_ru.yml).
+    Section copy comes from the page's front matter. Same nav, styles and
+    contact block as the front pages. %>
+<% const ru = page.lang === 'ru'; %>
+<% const s = home_strings(page.lang); %>
+<% const data = (site.data && (ru ? site.data.programs_ru : site.data.redesign)) || {}; %>
+<% const t = ru
+  ? { deck: 'несколько слайдов из программы', of: 'из', show: 'Показать слайд', open_quote: '«', close_quote: '»' }
+  : { deck: 'a few slides from the program', of: 'of', show: 'Show slide', open_quote: '&ldquo;', close_quote: '&rdquo;' }; %>
+
+<%- partial('_partial/home/nav', { s: s, here: 'programs' }) %>
+
+<main id="main" class="programs-page">
+<!-- =================== HEADER: what these are, and how to join =================== -->
+<header class="programs-hero home-container">
+  <h1 class="vf-bloom programs-title"><%- page.header.title %></h1>
+  <p class="programs-lede"><%- page.header.intro %></p>
+  <p class="hero-actions">
+    <a class="cta-primary" href="#companies"><%= s.work_cta %> ↓</a>
+    <a class="cta-ghost" href="#choose"><%= s.join_cta %> ↓</a>
+  </p>
+</header>
+
+<% if (page.companies) { %>
+<!-- =================== FOR COMPANIES: the ad-hoc team program =================== -->
+<%- partial('_partial/home/offer', { more: s.read_more, id: 'companies', c: Object.assign({}, page.companies, { actions: [
+  { text: page.companies.cta_text, href: mail_to(theme.email, s.mail_subject.company) },
+  { text: page.companies.cta2_text, href: wa_me(theme.whatsapp) }
+] }) }) %>
+<% } %>
+
+<!-- =================== OPEN LABS: the three cohort programs =================== -->
+<section id="choose" class="labs-section">
+  <div class="home-container">
+    <div class="section-intro"><h2 class="vf-bloom"><%- page.header.labs_title %></h2></div>
+    <ul class="glance">
+      <% (data.labs || []).forEach(function (lab) { %>
+      <li>
+        <h3><a href="#<%= lab.slug %>"><%= lab.name %></a></h3>
+        <p class="glance-weeks"><%= lab.weeks %></p>
+        <p><%= lab.tagline %></p>
+        <a class="glance-signup" href="<%= lab.signup %>" target="_blank" rel="noopener"><%= s.signup %> ↗</a>
+      </li>
+      <% }); %>
+    </ul>
+  </div>
+</section>
+
+<%- partial('_partial/home/gallery', { g: page.gallery }) %>
+
+<%- partial('_partial/home/programs', { id: 'programs', c: page.programs, labs: data.labs, quotes: data.quotes,
+  t: Object.assign(t, { read_more: s.read_more, join: s.join }) }) %>
+</main>
+
+<%- partial('_partial/home/contact', { s: s }) %>

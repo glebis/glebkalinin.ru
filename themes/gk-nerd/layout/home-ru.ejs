@@ -1,27 +1,14 @@
 <%# Russian front page: the same sections, partials and styles as the English
     homepage (index.ejs). Content lives in source/ru/index.md: section copy in
     the front matter, the About text in the body. Programs come first because
-    the Russian hero is about the programs. layout.ejs loads the homepage CSS
-    (home_style: true) and the homepage scripts (home_scripts: true). %>
-<% const T = { deck: 'несколько слайдов из программы', of: 'из', show: 'Показать слайд', open_quote: '«', close_quote: '»' }; %>
+    the Russian hero is about the programs; the full programs are on
+    /ru/programs/ (layout programs.ejs, data source/_data/programs_ru.yml).
+    Nav, buttons and the contact block: home_strings('ru'). %>
+<% const s = home_strings('ru'); %>
+<% const ru = (site.data && site.data.programs_ru) || {}; %>
+<% const tg = 'https://t.me/' + theme.telegram; %>
 
-<!-- =================== NAV =================== -->
-<nav class="home-nav" aria-label="Основная навигация">
-  <a href="#top" class="wordmark">Глеб Калинин</a>
-  <div class="nav-links">
-    <a href="#programs">программы</a>
-    <a href="#consulting">консалтинг</a>
-    <a href="#mentoring">менторинг</a>
-    <a href="#products">продукты</a>
-    <a href="#humane">метод</a>
-    <a href="#about">обо мне</a>
-    <a href="/" lang="en" hreflang="en">English</a>
-  </div>
-  <div class="nav-actions">
-    <a href="#contact" class="nav-cta">Написать</a>
-    <%- partial('_partial/theme-toggle') %>
-  </div>
-</nav>
+<%- partial('_partial/home/nav', { s: s, here: 'home' }) %>
 
 <!-- =================== HERO =================== -->
 <header id="top" class="home-hero">
@@ -29,68 +16,41 @@
     <h1 class="st-hero"><%= page.heading || page.title %></h1>
     <% if (page.lede) { %><p><%= page.lede %></p><% } %>
     <div class="hero-actions">
-      <a href="#programs" class="cta-primary">Программы ↓</a>
-      <a href="https://t.me/<%= theme.telegram %>" class="cta-ghost">Написать в Telegram</a>
+      <a href="#contact" class="cta-primary"><%= s.write %></a>
+      <a href="<%= s.programs %>" class="cta-ghost"><%= s.see_programs %> →</a>
     </div>
   </div>
-  <div class="hero-visual" id="graph">
-    <div class="vault-graph-container" id="vault-graph-container"></div>
-    <p class="hero-caption"><%= page.graph_caption %></p>
-  </div>
+  <%- partial('_partial/home/hero-panel', { s: s, labs: ru.labs }) %>
 </header>
 
 <main id="main">
-<!-- =================== PROGRAMS =================== -->
-<%- partial('_partial/home/programs', { id: 'programs', c: page.programs, labs: page.labs, quotes: page.quotes, t: T }) %>
+<!-- =================== PROGRAMS (teaser; full page: /ru/programs/) =================== -->
+<%- partial('_partial/home/programs-teaser', { id: 'programs', s: s, c: page.programs_teaser, labs: ru.labs }) %>
 
 <!-- =================== CONSULTING =================== -->
-<%- partial('_partial/home/offer', { id: 'consulting', c: page.consulting }) %>
+<%- partial('_partial/home/offer', { more: s.read_more, id: 'consulting', c: Object.assign({}, page.consulting, { actions: [
+  { text: page.consulting.cta_text, href: mail_to(theme.email, s.mail_subject.consulting) },
+  { text: page.consulting.cta2_text, href: tg }
+] }) }) %>
 
 <!-- =================== MENTORING =================== -->
-<%- partial('_partial/home/offer', { id: 'mentoring', c: page.mentoring_offer }) %>
+<%- partial('_partial/home/offer', { more: s.read_more, id: 'mentoring', c: Object.assign({}, page.mentoring_offer, { actions: [
+  { text: page.mentoring_offer.cta_text, href: mail_to(theme.email, s.mail_subject.mentoring) },
+  { text: page.mentoring_offer.cta2_text, href: page.mentoring_offer.cta2_href }
+] }) }) %>
 
 <!-- =================== PRODUCTS =================== -->
-<%- partial('_partial/home/products', { c: page.products_section, products: page.products }) %>
+<%- partial('_partial/home/products', { more: s.read_more, c: page.products_section, products: page.products }) %>
 
 <!-- =================== HUMANE AGENTIC DESIGN =================== -->
-<%- partial('_partial/home/humane', { c: page.humane }) %>
+<%- partial('_partial/home/humane', { more: s.read_more, c: page.humane }) %>
 
 <!-- =================== ABOUT =================== -->
-<section id="about" class="labs-section about-section">
-  <div class="home-container about-split">
-    <figure class="about-photo">
-      <img src="/images/2026-gleb-kalinin-portrait.jpg" alt="Глеб Калинин, цветной портрет в чёрных очках и сиреневой футболке на тёмном фоне" width="1080" height="810" loading="lazy" decoding="async">
-      <figcaption class="about-social"><a href="https://www.linkedin.com/in/glebkalinin/" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="https://github.com/glebis" target="_blank" rel="noopener">GitHub ↗</a></figcaption>
-    </figure>
-    <div class="about-text">
-      <h2 class="vf-bloom"><%= page.about_title %></h2>
-      <%- page.content %>
-      <% if (page.about_links) { %><p class="about-links"><%- page.about_links %></p><% } %>
-    </div>
-  </div>
-</section>
+<%- partial('_partial/home/about', { title: page.about_title, html: page.content, links: page.about_links, s: s,
+  alt: 'Глеб Калинин, цветной портрет в чёрных очках и сиреневой футболке на тёмном фоне' }) %>
 
 <!-- =================== COMMUNITY =================== -->
 <%- partial('_partial/home/community', { c: page.community, communities: page.communities }) %>
 </main>
 
-<!-- =================== FOOTER =================== -->
-<footer id="contact" class="home-footer">
-  <h2 class="vf-bloom"><%= page.contact.title %></h2>
-  <p class="lede"><%= page.contact.lede %></p>
-  <div class="socials">
-    <a href="https://t.me/<%= theme.telegram %>">Telegram ↗</a>
-    <% if (theme.whatsapp) { %>
-      <a href="<%= wa_me(theme.whatsapp) %>">WhatsApp ↗</a>
-    <% } %>
-    <a href="https://github.com/glebis">GitHub ↗</a>
-    <a href="https://www.linkedin.com/in/glebkalinin/">LinkedIn ↗</a>
-    <a href="https://t.me/toolusing">Tool Building Ape ↗</a>
-    <a href="https://t.me/experimentally">Опытным путём ↗</a>
-  </div>
-  <div class="legal">
-    <address class="legal-copyright">© <%= new Date().getFullYear() %> Глеб Калинин · Берлин</address>
-    <a href="/" lang="en" hreflang="en">English</a>
-    <a href="/impressum/">Impressum</a>
-  </div>
-</footer>
+<%- partial('_partial/home/contact', { s: s }) %>
