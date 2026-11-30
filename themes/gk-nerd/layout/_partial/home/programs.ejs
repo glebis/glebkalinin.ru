@@ -20,14 +20,17 @@
             <p class="meta"><a href="<%= lab.link %>" target="_blank" rel="noopener"><%= lab.meta %> ↗</a></p>
           </header>
           <div class="program-body">
-            <% const body = lab.body || []; %>
-            <% if (body.length) { %><p><%= body[0] %></p><% } %>
-            <% if (body.length > 1) { %>
-            <%- partial('_partial/home/more', { label: t.read_more, html: body.slice(1).map(function (p) { return '<p>' + escape_html(p) + '</p>'; }).join('') }) %>
-            <% } %>
-            <p class="program-cta"><a class="cta-primary" href="<%= lab.signup || lab.link %>" target="_blank" rel="noopener"><%= t.join %> ↗</a></p>
+            <% if (lab.tagline) { %><p class="program-tagline"><%= lab.tagline %></p><% } %>
+            <details class="program-details">
+              <summary><%= t.details || 'Program details' %></summary>
+              <div class="program-details-body">
+                <% (lab.body || []).forEach(function (p) { %><p><%= p %></p>
+                <% }); %>
+                <p class="program-next"><a href="<%= lab.signup || lab.link %>" target="_blank" rel="noopener"><%= t.join %> ↗</a></p>
+                <% if (lab.slides && lab.slides.length) { %><%- partial('_partial/program-deck', { lab: lab, t: t }) %><% } %>
+              </div>
+            </details>
           </div>
-          <% if (lab.slides && lab.slides.length) { %><%- partial('_partial/program-deck', { lab: lab, t: t }) %><% } %>
         </article>
       <% }); %>
     </div>
@@ -71,11 +74,31 @@
         track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: 'smooth' });
       });
     });
+    var current = 0;
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { if (e.isIntersecting) setActive(slides.indexOf(e.target)); });
+        entries.forEach(function (e) { if (e.isIntersecting) { current = slides.indexOf(e.target); setActive(current); } });
       }, { root: track, threshold: 0.6 });
       slides.forEach(function (sl) { io.observe(sl); });
+    }
+    /* Autoplay (data-autoplay = ms per slide): only while the deck is on
+       screen, never under reduced motion, and it stops for good once the
+       visitor touches, scrolls or focuses the deck. */
+    var delay = parseInt(show.getAttribute('data-autoplay'), 10);
+    if (delay && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var timer = null, stopped = false;
+      var tick = function () {
+        var next = (current + 1) % slides.length;
+        track.scrollTo({ left: slides[next].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+      };
+      var stop = function () { stopped = true; clearInterval(timer); timer = null; };
+      ['pointerdown', 'wheel', 'touchstart', 'keydown', 'focusin'].forEach(function (ev) { show.addEventListener(ev, stop, { passive: true }); });
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting && !stopped && !timer) timer = setInterval(tick, delay);
+          else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
+        });
+      }, { threshold: 0.5 }).observe(show);
     }
   });
 

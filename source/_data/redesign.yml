@@ -160,7 +160,7 @@ labs:
   - name: "Claude Code Lab"
     slug: claude-code-lab
     signup: "https://claude.salient.community/#prices"
-    weeks: "7 weeks, with a break week"
+    weeks: "6 weeks"
     tagline: "Claude Code as an everyday agent for people who don’t code, from a first chat to a product of your own."
     meta: "claude.salient.community"
     link: "https://claude.salient.community/"

@@ -17,15 +17,125 @@
   <h1 class="vf-bloom programs-title"><%- page.header.title %></h1>
   <p class="programs-lede"><%- page.header.intro %></p>
   <p class="hero-actions">
-    <a class="cta-primary" href="#companies"><%= s.work_cta %> ↓</a>
-    <a class="cta-ghost" href="#choose"><%= s.join_cta %> ↓</a>
+    <a class="cta-primary" href="#contact"><%= s.discuss_cta %> ↓</a>
   </p>
 </header>
+
+<% const cc = page.company_course; if (cc) { %>
+<!-- =================== WHAT THE COMPANY GETS: course parts, case, reviews =================== -->
+<section id="company-course" class="labs-section company-course">
+  <div class="home-container">
+    <div class="section-intro">
+      <h2 class="vf-bloom"><%- cc.title %></h2>
+      <p><%- cc.lede %></p>
+    </div>
+    <ul class="glance course-parts">
+      <% (cc.parts || []).forEach(function (pt) { %>
+      <li>
+        <p class="glance-weeks"><%= pt.label %></p>
+        <h3><%- pt.title %></h3>
+        <p><%- pt.text %></p>
+      </li>
+      <% }); %>
+    </ul>
+    <% if (cc.practice && cc.practice.slides) { %>
+    <div class="course-practice">
+      <h3><%- cc.practice.title %></h3>
+      <p><%- cc.practice.lede %></p>
+      <%- partial('_partial/program-deck', { lab: { name: cc.practice.title, theme: 'shots', autoplay: true, slides: cc.practice.slides }, t: t }) %>
+    </div>
+    <% } %>
+    <% if (cc.case_title) { %>
+    <div class="course-case">
+      <h3><%- cc.case_title %></h3>
+      <p><%- cc.case_text %></p>
+      <% if (cc.case_source) { %><p class="course-case-source"><a href="<%= cc.case_source.href %>" target="_blank" rel="noopener"><%= cc.case_source.text %> ↗</a></p><% } %>
+      <% if (cc.reviews && cc.reviews.length) { %>
+      <div class="quote-cols">
+        <% cc.reviews.forEach(function (q) { %>
+        <figure class="pq">
+          <blockquote><p><%- t.open_quote %><%= q.text %><%- t.close_quote %></p></blockquote>
+          <figcaption><strong><%= q.name %></strong><% if (q.note) { %>, <%= q.note %><% } %></figcaption>
+        </figure>
+        <% }); %>
+      </div>
+      <% } %>
+    </div>
+    <% } %>
+    <% (cc.more_cases || []).forEach(function (mc) { %>
+    <div class="course-case">
+      <h3><%- mc.title %></h3>
+      <% (mc.text || []).forEach(function (para) { %><p><%- para %></p><% }); %>
+      <% if (mc.quote) { %>
+      <figure class="pq course-case-quote">
+        <blockquote><p><%- t.open_quote %><%= mc.quote.text %><%- t.close_quote %></p></blockquote>
+        <figcaption><strong><%= mc.quote.name %></strong><% if (mc.quote.note) { %>, <%= mc.quote.note %><% } %></figcaption>
+      </figure>
+      <% } %>
+      <% (mc.links || []).forEach(function (l) { %><p class="course-case-source"><a href="<%= l.href %>" target="_blank" rel="noopener"><%= l.text %> ↗</a></p><% }); %>
+    </div>
+    <% }); %>
+    <% const pr = cc.presentation; if (pr) { %>
+    <%# Emails the team-lab presentation (api/presentation.js, Resend). Works as a
+        plain form post without JS; with JS it stays on the page. %>
+    <form id="get-presentation" class="presentation-form" action="/api/presentation" method="post"
+      data-sent="<%= pr.sent %>" data-error="<%= pr.error %>" data-invalid="<%= pr.invalid %>" data-sending="<%= pr.sending %>">
+      <h3><%- pr.title %></h3>
+      <p><%- pr.lede %></p>
+      <div class="pf-row">
+        <label class="visually-hidden" for="pf-email"><%= pr.label %></label>
+        <input id="pf-email" name="email" type="email" autocomplete="email" required aria-describedby="pf-status" placeholder="<%= pr.placeholder %>">
+        <button type="submit" class="cta-primary"><%= pr.button %></button>
+      </div>
+      <input type="hidden" name="lang" value="<%= ru ? 'ru' : 'en' %>">
+      <div class="pf-hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="pf-note"><%- pr.consent %></p>
+      <p class="pf-status" id="pf-status" role="status" aria-live="polite" hidden></p>
+    </form>
+    <script>
+      (function () {
+        var f = document.getElementById('get-presentation'), st = f.querySelector('.pf-status'),
+            b = f.querySelector('button'), input = f.querySelector('#pf-email');
+        // Same rule as api/presentation.js, so the page and the server agree.
+        var EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
+        f.noValidate = true; // with JS we show our own message; without JS the browser's check still runs
+        // kind: 'sending' | 'sent' | 'error' | 'invalid'. Re-adding the element restarts its entrance animation.
+        function show(kind, text) {
+          st.hidden = false; st.className = 'pf-status pf-' + kind; st.textContent = text;
+          st.style.animation = 'none'; void st.offsetWidth; st.style.animation = '';
+          input.setAttribute('aria-invalid', kind === 'invalid' ? 'true' : 'false');
+        }
+        var q = new URLSearchParams(location.search).get('presentation');
+        if (q) show(q === 'sent' ? 'sent' : 'error', q === 'sent' ? f.dataset.sent : f.dataset.error);
+        input.addEventListener('input', function () { if (st.classList.contains('pf-invalid')) { st.hidden = true; input.removeAttribute('aria-invalid'); } });
+        f.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var data = Object.fromEntries(new FormData(f));
+          data.email = String(data.email || '').trim();
+          if (!EMAIL_RE.test(data.email)) { show('invalid', f.dataset.invalid); input.focus(); return; }
+          b.disabled = true; show('sending', f.dataset.sending);
+          fetch(f.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+            .then(function (r) { return r.json(); })
+            .then(function (j) {
+              if (j.ok) { show('sent', f.dataset.sent); f.reset(); }
+              else if (j.error === 'email') { show('invalid', f.dataset.invalid); input.focus(); }
+              else show('error', f.dataset.error);
+            })
+            .catch(function () { show('error', f.dataset.error); })
+            .finally(function () { b.disabled = false; });
+        });
+      })();
+    </script>
+    <% } %>
+  </div>
+</section>
+<% } %>
 
 <% if (page.companies) { %>
 <!-- =================== FOR COMPANIES: the ad-hoc team program =================== -->
 <%- partial('_partial/home/offer', { more: s.read_more, id: 'companies', c: Object.assign({}, page.companies, { actions: [
   { text: page.companies.cta_text, href: mail_to(theme.email, s.mail_subject.company) },
+  { text: s.book_cta, href: theme.calendar },
   { text: page.companies.cta2_text, href: wa_me(theme.whatsapp) }
 ] }) }) %>
 <% } %>
@@ -40,7 +150,6 @@
         <h3><a href="#<%= lab.slug %>"><%= lab.name %></a></h3>
         <p class="glance-weeks"><%= lab.weeks %></p>
         <p><%= lab.tagline %></p>
-        <a class="glance-signup" href="<%= lab.signup %>" target="_blank" rel="noopener"><%= s.signup %> ↗</a>
       </li>
       <% }); %>
     </ul>
@@ -50,7 +159,7 @@
 <%- partial('_partial/home/gallery', { g: page.gallery }) %>
 
 <%- partial('_partial/home/programs', { id: 'programs', c: page.programs, labs: data.labs, quotes: data.quotes,
-  t: Object.assign(t, { read_more: s.read_more, join: s.join }) }) %>
+  t: Object.assign(t, { read_more: s.read_more, join: s.join, details: s.program_details }) }) %>
 </main>
 
 <%- partial('_partial/home/contact', { s: s }) %>
