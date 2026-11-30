@@ -802,3 +802,21 @@ html.light .page-home {
 .page-home .program-facts > * { margin-right: 14px; }
 .page-home .program-facts > a { flex-basis: 100%; margin-top: 2px; overflow-wrap: anywhere; }
 .page-home .program-facts > a::before { content: none; }
+
+
+/* A case with screenshots: text left, carousel right (stacks below 900px).
+   One shot per view, native swipe/scroll with snap; dots reuse .deck-dot. */
+.page-home .course-case-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.page-home .course-case-split .course-case-text > :first-child { margin-top: 0; }
+@media (max-width: 900px) { .page-home .course-case-split { grid-template-columns: minmax(0, 1fr); } }
+.page-home .case-carousel { min-width: 0; }
+.page-home .case-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.page-home .case-track::-webkit-scrollbar { display: none; }
+.page-home .case-slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; }
+.page-home .case-slide img { display: block; width: 100%; height: auto; outline: 1px solid var(--line); outline-offset: -1px; background: var(--bg-secondary); }
+.page-home .case-slide figcaption { margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.page-home .case-dots { display: flex; gap: 10px; padding: 14px 0 0; }
+.page-home .course-case-text > p { margin: 0; color: var(--muted); max-width: 62ch; }
+.page-home .course-case-text > p + p { margin-top: 16px; }
+.page-home .course-case-text > h3 + p { margin-top: 0; }
+.page-home .course-case-split { max-width: none; }
