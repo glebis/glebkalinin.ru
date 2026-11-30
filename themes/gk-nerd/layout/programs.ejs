@@ -17,20 +17,35 @@
   <h1 class="vf-bloom programs-title"><%- page.header.title %></h1>
   <p class="programs-lede"><%- page.header.intro %></p>
   <p class="hero-actions">
-    <a class="cta-primary" href="#choose"><%= s.join_cta %> ↓</a>
-    <a class="cta-ghost" href="<%= mail_to(theme.email, s.mail_subject.programs) %>"><%= s.ask %></a>
+    <a class="cta-primary" href="#companies"><%= s.work_cta %> ↓</a>
+    <a class="cta-ghost" href="#choose"><%= s.join_cta %> ↓</a>
   </p>
-  <ul class="glance" id="choose">
-    <% (data.labs || []).forEach(function (lab) { %>
-    <li>
-      <h2><a href="#<%= lab.slug %>"><%= lab.name %></a></h2>
-      <p class="glance-weeks"><%= lab.weeks %></p>
-      <p><%= lab.tagline %></p>
-      <a class="glance-signup" href="<%= lab.signup %>" target="_blank" rel="noopener"><%= s.signup %> ↗</a>
-    </li>
-    <% }); %>
-  </ul>
 </header>
+
+<% if (page.companies) { %>
+<!-- =================== FOR COMPANIES: the ad-hoc team program =================== -->
+<%- partial('_partial/home/offer', { more: s.read_more, id: 'companies', c: Object.assign({}, page.companies, { actions: [
+  { text: page.companies.cta_text, href: mail_to(theme.email, s.mail_subject.company) },
+  { text: page.companies.cta2_text, href: wa_me(theme.whatsapp) }
+] }) }) %>
+<% } %>
+
+<!-- =================== OPEN LABS: the three cohort programs =================== -->
+<section id="choose" class="labs-section">
+  <div class="home-container">
+    <div class="section-intro"><h2 class="vf-bloom"><%- page.header.labs_title %></h2></div>
+    <ul class="glance">
+      <% (data.labs || []).forEach(function (lab) { %>
+      <li>
+        <h3><a href="#<%= lab.slug %>"><%= lab.name %></a></h3>
+        <p class="glance-weeks"><%= lab.weeks %></p>
+        <p><%= lab.tagline %></p>
+        <a class="glance-signup" href="<%= lab.signup %>" target="_blank" rel="noopener"><%= s.signup %> ↗</a>
+      </li>
+      <% }); %>
+    </ul>
+  </div>
+</section>
 
 <%- partial('_partial/home/gallery', { g: page.gallery }) %>
 
