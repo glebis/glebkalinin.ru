@@ -38,9 +38,14 @@
       </script>
       <% } %>
     </div>
+    <% if (c.labs_title) { %>
+    <div class="program-list-head" id="open-labs">
+      <h2><%- c.labs_title %></h2>
+      <% if (c.labs_intro) { %><p><%- c.labs_intro %></p><% } %>
+    </div>
+    <% } %>
     <div class="program-list">
       <% (labs || []).forEach(function(lab) { %>
-        <% const outline = (lab.outline != null && lab.slides) ? lab.slides[lab.outline] : null; %>
         <article class="program program-card" id="<%= lab.slug %>">
           <header class="program-head">
             <h2><a href="<%= lab.link %>" target="_blank" rel="noopener"><%= lab.name %></a></h2>
@@ -48,12 +53,7 @@
           </header>
           <div class="program-body">
             <% if (lab.tagline) { %><p class="program-tagline"><%= lab.tagline %></p><% } %>
-            <% if (outline && outline.items) { %>
-            <div class="program-outline">
-              <p class="program-outline-title"><%- outline.title %></p>
-              <ol data-count="<%= outline.items.length %>"><% outline.items.forEach(function (it) { %><li><%- it %></li><% }); %></ol>
-            </div>
-            <% } %>
+            <% if (lab.journey) { %><p class="program-journey"><%= lab.journey %></p><% } %>
             <details class="program-details">
               <summary><%= t.details || 'Program details' %></summary>
               <div class="program-details-body">

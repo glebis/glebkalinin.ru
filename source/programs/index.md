@@ -23,14 +23,11 @@ company_course:
   title: "What your company gets"
   lede: "A structured course built for your team. Everyone gets the same grounding in how AI agents work, then learns the agents your team will actually use, on its own tasks."
   parts:
-    - label: "Part 1 · Foundations"
-      title: "What an agent is"
+    - title: "What an agent is"
       text: "A common introduction for the whole team, with just enough technical detail. A chatbot answers in a window. An agent works with your files, runs tools and takes several steps toward a goal. So the question changes from what to ask to what to delegate, and how to check the result."
-    - label: "Part 2 · Tools"
-      title: "The agents your team will use"
+    - title: "The agents your team will use"
       text: "Hands-on with Claude Code, OpenAI Codex, Claude Cowork or other agents, chosen for your stack and your people: who works in a terminal, who in a desktop app, and what has to stay on your own machines."
-    - label: "Part 3 · Practice"
-      title: "Your team’s own work"
+    - title: "Your team’s own work"
       text: "Each person works on real tasks from their job. The team keeps the workflows, the skills and prompts behind them, and the judgment about where an agent helps and where a person decides."
   practice:
     title: "What a practice lesson looks like"
@@ -43,7 +40,7 @@ company_course:
       - { type: shot, src: /images/programs/practice/beyond-gap-en.webp, w: 1280, h: 720, caption: "Why ideas now move faster than interfaces" }
       - { type: shot, src: /images/programs/practice/market-report.webp, w: 1280, h: 720, caption: "Built in a session: a market report from job-posting data" }
       - { type: shot, src: /images/programs/practice/market-chart.webp, w: 1280, h: 720, caption: "The same report, further down: who hires designers" }
-      - { type: shot, src: /images/programs/practice/demo-showcase.webp, w: 1280, h: 710, caption: "Demo day: a participant shows the site for her art course" }
+      - { type: shot, src: /images/programs/practice/video-kinetic-type.webp, w: 1200, h: 960, caption: "Video workshop: a kinetic-type clip made with an agent, in a timeline editor" }
   case_title: "Motka, product design studio"
   case_text: "Motka, a product design studio in Moscow and Ljubljana since 2005, brought its whole team through a six-week lab. They worked on their own projects: a prompt pack for moving a design system from Figma to Webflow, which now underpins other client projects, and a commercial-proposal generator kept as a reusable skill."
   reviews:
@@ -100,6 +97,8 @@ companies:
 
 programs:
   title: "One approach: Goal-Driven AI"
+  labs_title: "Open labs for individuals"
+  labs_intro: "These open labs also show how a program can be set up for a company. For a team we adjust the format to its needs, requirements and constraints, and agree on the stack, timeline, tools and other conditions together."
   intro:
     - "Each program runs four to eight weeks: live sessions and practice on your own tasks, with a support chat, assistant bots, skills and interactive tools."
     - "Every program is built on the same approach, which I call <strong>Goal-Driven AI</strong>. We don’t start from a catalogue of what AI can do. We start by finding a real goal in your life that AI can help you reach. We explore and test where an agent can help and where the decision has to stay yours. We move step by step, checking the result as we go, look at where the agent failed, iterate and look for solutions."
