@@ -117,11 +117,16 @@
      ui-monospace lands first so users without Geist Mono installed get
      a system-native monospace (SF Mono / Menlo / Consolas) at the right
      metrics, before falling back to the generic monospace keyword. */
-  --font-display: "Monaspace Xenon", "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --font-text: "Monaspace Neon", "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* The VF names are the webfonts that home.css loads (front pages only);
+     elsewhere they are undefined and the list falls through as before. */
+  --font-display: "Monaspace Xenon VF", "Monaspace Xenon", "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-text: "Monaspace Neon VF", "Monaspace Neon", "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
-.page-home.light {
+/* The theme class lives on <html>, while .page-home lives on <body>.
+   Keeping the selector in that order is essential: `.page-home.light`
+   never matched, so light mode kept the dark home palette on a white page. */
+html.light .page-home {
   --lead: #9F4F38;          /* terracotta darkened to 5.5:1 against #F8F9FA — passes AA for body + UI */
   --bg-base: #F8F9FA;
   --surface: #FFFFFF;

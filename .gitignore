@@ -7,9 +7,12 @@ public
 source/_data/dev.yml
 amp-*
 package-lock.json
+!mentoring-app/package-lock.json
+themes/gk-nerd/source/mentoring-app/
 .vercel
 
 # Hexo deploy staging + Enzyme caches (regenerable; not source code)
 .deploy_git/
 .enzyme/
 .enzyme-embeddings/
+tmp/

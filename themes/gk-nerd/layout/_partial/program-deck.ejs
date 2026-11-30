@@ -1,0 +1,37 @@
+<%# A small horizontal deck of slides for one program: images, extracts from
+    the curriculum, terminal snippets, quotes and short muted video loops (type: video, with
+    src, poster, width, height; programs.ejs plays them only while in view). Data: labs[].slides in
+    source/_data/redesign.yml (English) or source/ru/index.md (Russian).
+    Titles may carry <em>, so they print raw. Optional t: UI labels. %>
+<% const T = Object.assign({ deck: 'a few slides from the program', of: 'of', show: 'Show slide', open_quote: '&ldquo;', close_quote: '&rdquo;' }, (typeof t !== 'undefined' && t) || {}); %>
+<div class="program-show deck-<%= lab.theme || 'plain' %>">
+<div class="program-deck" role="region" aria-roledescription="slideshow" aria-label="<%= lab.name %>: <%= T.deck %>" tabindex="0">
+  <% lab.slides.forEach(function(s, i) { %>
+  <figure class="slide slide--<%= s.type %>" aria-label="<%= i + 1 %> <%= T.of %> <%= lab.slides.length %>">
+    <% if (s.type === 'cover') { %>
+      <div class="slide-art" aria-hidden="true"><% (s.images || []).forEach(function(src) { %><img src="<%= src %>" alt="" loading="lazy" decoding="async"><% }); %></div>
+      <figcaption class="slide-title"><%- s.title %></figcaption>
+    <% } else if (s.type === 'statement') { %>
+      <figcaption class="slide-statement"><%- s.text %></figcaption>
+    <% } else if (s.type === 'terminal') { %>
+      <div class="slide-term">
+        <p class="term-prompt"><span aria-hidden="true">&gt;</span> <%= s.prompt %></p>
+        <% (s.lines || []).forEach(function(l) { %><p><%= l %></p><% }); %>
+      </div>
+    <% } else if (s.type === 'video') { %>
+      <figcaption class="slide-title"><%- s.title %></figcaption>
+      <video class="slide-video" muted loop playsinline preload="none" poster="<%= s.poster %>" width="<%= s.width %>" height="<%= s.height %>"<% if (s.alt) { %> aria-label="<%= s.alt %>"<% } %>><source src="<%= s.src %>" type="video/mp4"></video>
+    <% } else if (s.type === 'quote') { %>
+      <blockquote class="slide-quote"><p><%- T.open_quote %><%= s.text %><%- T.close_quote %></p></blockquote>
+      <figcaption class="slide-cite"><%= s.cite %></figcaption>
+    <% } else { %>
+      <figcaption class="slide-title"><%- s.title %></figcaption>
+      <ol class="slide-steps"><% (s.items || []).forEach(function(it) { %><li><%= it %></li><% }); %></ol>
+    <% } %>
+  </figure>
+  <% }); %>
+</div>
+<div class="deck-dots">
+  <% lab.slides.forEach(function(s, i) { %><button type="button" class="deck-dot<%= i === 0 ? ' is-active' : '' %>" aria-label="<%= T.show %> <%= i + 1 %> <%= T.of %> <%= lab.slides.length %>"<%- i === 0 ? ' aria-current="true"' : '' %>></button><% }); %>
+</div>
+</div>
