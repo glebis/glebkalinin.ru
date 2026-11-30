@@ -136,27 +136,13 @@
 <%- partial('_partial/home/offer', { more: s.read_more, id: 'companies', c: Object.assign({}, page.companies, { actions: [
   { text: s.book_cta, href: theme.calendar }
 ] }) }) %>
+<% if (page.about_mini) { %><%- partial('_partial/home/about-mini', { a: page.about_mini }) %><% } %>
 <% } %>
 
-<!-- =================== OPEN LABS: the three cohort programs =================== -->
-<section id="choose" class="labs-section">
-  <div class="home-container">
-    <div class="section-intro"><h2 class="vf-bloom"><%- page.header.labs_title %></h2></div>
-    <ul class="glance">
-      <% (data.labs || []).forEach(function (lab) { %>
-      <li>
-        <h3><a href="#<%= lab.slug %>"><%= lab.name %></a></h3>
-        <p class="glance-weeks"><%= lab.weeks %></p>
-        <p><%= lab.tagline %></p>
-      </li>
-      <% }); %>
-    </ul>
-  </div>
-</section>
 
 
 <%- partial('_partial/home/programs', { id: 'programs', c: page.programs, labs: data.labs, quotes: data.quotes,
-  t: Object.assign(t, { read_more: s.read_more, join: s.join, details: s.program_details }) }) %>
+  t: Object.assign(t, { read_more: s.read_more, join: s.join, details: s.program_details, live_online: s.live_online }) }) %>
 </main>
 
 <%- partial('_partial/home/contact', { s: s }) %>

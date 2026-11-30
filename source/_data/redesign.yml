@@ -124,6 +124,7 @@ labs:
   # the program's own site with the next cohort.
   - name: "Goal-Driven AI"
     slug: goal-driven-ai
+    outline: 1   # slide shown as the step strip on /programs
     signup: "https://goal-driven-ai.salient.community/#join"
     weeks: "6 weeks"
     tagline: "Start from a real goal and leave with a working tool you know how to improve."
@@ -159,6 +160,7 @@ labs:
       - "Every success becomes a repeatable workflow, a skill, an agent or a tool, such as a Mac app or a Telegram bot. We write evals, ways to tell whether the system works. Every step ends with a working automation or piece of software you can show. At the end comes a demo of what works and a realistic account of what doesn’t."
   - name: "Claude Code Lab"
     slug: claude-code-lab
+    outline: 1   # slide shown as the step strip on /programs
     signup: "https://claude.salient.community/#prices"
     weeks: "6 weeks"
     tagline: "Claude Code as an everyday agent for people who don’t code, from a first chat to a product of your own."
@@ -206,6 +208,7 @@ labs:
       - "Every idea is shown live rather than on slides, and you are encouraged to work alongside us on your own project. In theory sessions we take apart real cases: we look at what worked and what didn’t, and fix the mistakes together. Practice sessions are live research and vibe-coding sessions where we solve participants’ real problems together. The aim is not to turn people into developers but to put within reach work that used to need a whole team. In the labs participants build websites, apps, bots, automations and contracts, find their way through complex legal processes, speed up dealing with bureaucracy such as immigration paperwork, and, of course, solve business problems in all kinds of fields, from retail to services."
   - name: "Goal-Driven Design"
     slug: goal-driven-design
+    outline: 2   # slide shown as the step strip on /programs
     signup: "https://ai-design.salient.community/#enroll"
     weeks: "5 weeks"
     tagline: "Designing with AI where form follows the goal, ending with a shipped product and a pitch."
