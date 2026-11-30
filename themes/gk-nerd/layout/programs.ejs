@@ -18,6 +18,7 @@
   <p class="programs-lede"><%- page.header.intro %></p>
   <p class="hero-actions">
     <a class="cta-primary" href="#contact"><%= s.discuss_cta %> ↓</a>
+    <% if (page.header.labs_link) { %><a class="cta-ghost" href="#programs"><%= page.header.labs_link %> ↓</a><% } %>
   </p>
 </header>
 
@@ -62,8 +63,11 @@
       <% } %>
     </div>
     <% } %>
-    <% (cc.more_cases || []).forEach(function (mc) { %>
-    <div class="course-case">
+    <% (cc.more_cases || []).forEach(function (mc, ci) { const shots = mc.shots || []; %>
+    <%# Case text on the left; with screenshots, a small carousel on the right
+        (one shot at a time, swipe or scroll natively, dots below). %>
+    <div class="course-case<% if (shots.length) { %> course-case-split<% } %>">
+      <div class="course-case-text">
       <h3><%- mc.title %></h3>
       <% (mc.text || []).forEach(function (para) { %><p><%- para %></p><% }); %>
       <% if (mc.quote) { %>
@@ -73,8 +77,40 @@
       </figure>
       <% } %>
       <% (mc.links || []).forEach(function (l) { %><p class="course-case-source"><a href="<%= l.href %>" target="_blank" rel="noopener"><%= l.text %> ↗</a></p><% }); %>
+      </div>
+      <% if (shots.length) { %>
+      <div class="case-carousel" aria-roledescription="carousel" aria-label="<%= mc.shots_label || mc.title %>">
+        <div class="case-track" tabindex="0">
+          <% shots.forEach(function (sh, i) { %>
+          <figure class="case-slide" id="case<%= ci %>-shot<%= i %>" aria-label="<%= i + 1 %> <%= t.of %> <%= shots.length %>">
+            <a href="<%= sh.src %>" target="_blank" rel="noopener"><img src="<%= sh.src %>" alt="<%= sh.alt %>" width="1600" height="1025" loading="lazy" decoding="async"></a>
+            <figcaption><%= sh.caption %></figcaption>
+          </figure>
+          <% }); %>
+        </div>
+        <% if (shots.length > 1) { %>
+        <div class="case-dots">
+          <% shots.forEach(function (sh, i) { %><button type="button" class="deck-dot<% if (!i) { %> is-active<% } %>" aria-label="<%= t.show %> <%= i + 1 %>"<% if (!i) { %> aria-current="true"<% } %>></button><% }); %>
+        </div>
+        <% } %>
+      </div>
+      <% } %>
     </div>
     <% }); %>
+    <script>
+      /* Case carousels: dots follow the shot in view; a dot scrolls to its shot. */
+      document.querySelectorAll('.case-carousel').forEach(function (c) {
+        var track = c.querySelector('.case-track'), slides = [].slice.call(track.children), dots = [].slice.call(c.querySelectorAll('.deck-dot'));
+        if (!dots.length) return;
+        function set(i) { dots.forEach(function (d, j) { d.classList.toggle('is-active', i === j); if (i === j) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); }); }
+        dots.forEach(function (d, i) { d.addEventListener('click', function () { track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: 'smooth' }); }); });
+        if (!('IntersectionObserver' in window)) return;
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) set(slides.indexOf(e.target)); });
+        }, { root: track, threshold: 0.6 });
+        slides.forEach(function (sl) { io.observe(sl); });
+      });
+    </script>
     <% const pr = cc.presentation; if (pr) { %>
     <%# Emails the team-lab presentation (api/presentation.js, Resend). Works as a
         plain form post without JS; with JS it stays on the page. %>

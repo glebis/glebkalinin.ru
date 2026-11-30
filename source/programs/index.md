@@ -13,8 +13,9 @@ og_image_alt: "Gleb Kalinin: learning to work with AI through meaningful practic
 # source/_data/redesign.yml. Russian page: source/ru/programs/index.md.
 # Page header (HTML allowed in intro).
 header:
-  title: "AI labs for people, programs built for companies"
-  intro: "I run small-group labs where product people, designers, engineers, analysts, lawyers and other knowledge workers learn to work with AI agents on their own tasks, live online. For companies I build the same kind of program around your team, your tools and the problems you actually have."
+  title: "AI programs built around your team’s work"
+  intro: "For companies I build a program around your team, your tools and the problems you actually have. I also run open small-group labs where product people, designers, engineers, analysts, lawyers and other knowledge workers learn to work with AI agents on their own tasks, live online."
+  labs_link: "Open labs for individuals"
 
 # "What your company gets": the first, large block. Three course parts as
 # cards, then a client case and its reviews (reviews hidden while empty).
@@ -60,6 +61,9 @@ company_course:
       quote: { text: "My grown son says no one would believe his mother codes at 3 a.m. and sends him terminal commands.", name: "Anna B.", note: "print shop owner" }
       links:
         - { href: "https://github.com/glebis/print-proof-agent", text: "PrintProof on GitHub, open source" }
+      shots:
+        - { src: /images/programs/printproof/printproof-layout.webp, alt: "PrintProof checking a booklet layout: numbered flags on the page, each with its note and confidence, to accept or reject", caption: "A booklet layout: every flag on the page has a note to accept or reject" }
+        - { src: /images/programs/printproof/printproof-edits.webp, alt: "PrintProof text review: suggested typography fixes such as quotes and dashes, each with accept and reject buttons", caption: "Text edits: nothing goes to print until the manager accepts it" }
   presentation:
     title: "Get the full presentation"
     lede: "Nine pages on the team lab: the format, what a lesson looks like, client cases and a first session. I’ll email you the link."
