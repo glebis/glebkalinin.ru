@@ -1,0 +1,41 @@
+<%# Programs page, both languages: /programs/ (labs and quotes from
+    source/_data/redesign.yml) and /ru/programs/ (source/_data/programs_ru.yml).
+    Section copy comes from the page's front matter. Same nav, styles and
+    contact block as the front pages. %>
+<% const ru = page.lang === 'ru'; %>
+<% const s = home_strings(page.lang); %>
+<% const data = (site.data && (ru ? site.data.programs_ru : site.data.redesign)) || {}; %>
+<% const t = ru
+  ? { deck: 'несколько слайдов из программы', of: 'из', show: 'Показать слайд', open_quote: '«', close_quote: '»' }
+  : { deck: 'a few slides from the program', of: 'of', show: 'Show slide', open_quote: '&ldquo;', close_quote: '&rdquo;' }; %>
+
+<%- partial('_partial/home/nav', { s: s, here: 'programs' }) %>
+
+<main id="main" class="programs-page">
+<!-- =================== HEADER: what these are, and how to join =================== -->
+<header class="programs-hero home-container">
+  <h1 class="vf-bloom programs-title"><%- page.header.title %></h1>
+  <p class="programs-lede"><%- page.header.intro %></p>
+  <p class="hero-actions">
+    <a class="cta-primary" href="#choose"><%= s.join_cta %> ↓</a>
+    <a class="cta-ghost" href="<%= mail_to(theme.email, s.mail_subject.programs) %>"><%= s.ask %></a>
+  </p>
+  <ul class="glance" id="choose">
+    <% (data.labs || []).forEach(function (lab) { %>
+    <li>
+      <h2><a href="#<%= lab.slug %>"><%= lab.name %></a></h2>
+      <p class="glance-weeks"><%= lab.weeks %></p>
+      <p><%= lab.tagline %></p>
+      <a class="glance-signup" href="<%= lab.signup %>" target="_blank" rel="noopener"><%= s.signup %> ↗</a>
+    </li>
+    <% }); %>
+  </ul>
+</header>
+
+<%- partial('_partial/home/gallery', { g: page.gallery }) %>
+
+<%- partial('_partial/home/programs', { id: 'programs', c: page.programs, labs: data.labs, quotes: data.quotes,
+  t: Object.assign(t, { read_more: s.read_more, join: s.join }) }) %>
+</main>
+
+<%- partial('_partial/home/contact', { s: s }) %>

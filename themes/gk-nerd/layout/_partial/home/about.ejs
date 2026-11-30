@@ -1,0 +1,18 @@
+<%# About: portrait, then the text. The first paragraph always shows; the
+    rest sits behind "Read more" on phones (_partial/home/more).
+    Params: title, html (paragraphs), links (HTML, optional), alt, s. %>
+<% const paras = (String(html).match(/<p[\s\S]*?<\/p>/g) || []); %>
+<section id="about" class="labs-section about-section">
+  <div class="home-container about-split">
+    <figure class="about-photo">
+      <img src="/images/2026-gleb-kalinin-portrait.jpg" alt="<%= alt %>" width="1080" height="810" loading="lazy" decoding="async">
+      <figcaption class="about-social"><a href="https://www.linkedin.com/in/glebkalinin/" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="https://github.com/glebis" target="_blank" rel="noopener">GitHub ↗</a></figcaption>
+    </figure>
+    <div class="about-text">
+      <h2 class="vf-bloom"><%= title %></h2>
+      <%- paras[0] || '' %>
+      <% if (paras.length > 1) { %><%- partial('_partial/home/more', { label: s.read_more, html: paras.slice(1).join('\n') }) %><% } %>
+      <% if (links) { %><p class="about-links"><%- links %></p><% } %>
+    </div>
+  </div>
+</section>

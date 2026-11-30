@@ -1,7 +1,8 @@
 <%# Humane Agentic Design: the method behind the offers.
     Source: https://humane.salient.community/. Shared by index.ejs and home-ru.ejs.
     Params: c {title, intro, steps[{title, text}], quote, aside[] (HTML paragraphs),
-    links (HTML)}. %>
+    links (HTML)}, more ("Read more" label). On phones the steps and the aside
+    sit behind "Read more". %>
 <section id="humane" class="labs-section humane-section">
   <div class="home-container">
     <div class="section-intro">
@@ -9,6 +10,7 @@
       <p><%- c.intro %></p>
     </div>
 
+    <details class="more more--block"><summary><%= typeof more !== 'undefined' ? more : 'Read more' %></summary>
     <div class="humane-grid">
       <ol class="humane-steps">
         <% (c.steps || []).forEach(function (s) { %><li><h3><%- s.title %></h3><p><%- s.text %></p></li>
@@ -27,5 +29,6 @@
         <p class="humane-links"><%- c.links %></p>
       </aside>
     </div>
+    </details>
   </div>
 </section>

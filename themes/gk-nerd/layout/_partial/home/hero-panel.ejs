@@ -1,0 +1,21 @@
+<%# Right column of the front-page hero (from 1024px): a small portrait with
+    one line of credentials, then the three labs with their one-line outcome,
+    length and sign-up link. No dates: the lab sites carry the next cohort.
+    Hidden below 1024px, where the Programs teaser right after the hero says
+    the same. Params: s (home_strings), labs[]. %>
+<aside class="hero-panel" aria-label="<%= s.panel_title %>">
+  <div class="hp-person">
+    <img src="/images/2026-gleb-kalinin-portrait.jpg" alt="<%= s.portrait_alt %>" width="72" height="72" decoding="async">
+    <p><strong><%= s.wordmark %></strong><br><%= s.credential %></p>
+  </div>
+  <h2 class="hp-title"><%= s.panel_title %></h2>
+  <ul class="hp-labs">
+    <% (labs || []).forEach(function (lab) { %>
+    <li>
+      <p class="hp-name"><a href="<%= s.programs %>#<%= lab.slug %>"><%= lab.name %></a> <span><%= lab.weeks %></span></p>
+      <p class="hp-line"><%= lab.tagline %></p>
+      <a class="hp-signup" href="<%= lab.signup || lab.link %>" target="_blank" rel="noopener"><%= s.join %> ↗</a>
+    </li>
+    <% }); %>
+  </ul>
+</aside>

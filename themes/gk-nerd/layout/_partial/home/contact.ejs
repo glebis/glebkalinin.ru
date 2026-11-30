@@ -1,0 +1,43 @@
+<%# Contact block that closes the front pages and the programs pages: email
+    and WhatsApp, each with a static QR code (source/images/contact/, made by
+    tools/qr/make.js), then Telegram and the other channels. Fills the
+    viewport when scrolled to. Params: s (home_strings), lang. %>
+<% const c = s.contact, wa = theme.whatsapp ? wa_me(theme.whatsapp) : null; %>
+<footer id="contact" class="home-footer contact-block">
+  <div class="contact-inner">
+    <h2 class="vf-bloom"><%= c.title %></h2>
+    <p class="lede"><%= c.lede %></p>
+    <div class="contact-ways">
+      <a class="contact-way" href="mailto:<%= theme.email %>">
+        <img src="/images/contact/qr-email.svg" width="132" height="132" alt="" loading="lazy">
+        <span class="cw-label"><%= c.email %></span>
+        <span class="cw-value"><%- theme.email.replace('@', '@<wbr>') %></span>
+      </a>
+      <% if (wa) { %>
+      <a class="contact-way" href="<%= wa %>" target="_blank" rel="noopener">
+        <img src="/images/contact/qr-whatsapp.svg" width="132" height="132" alt="" loading="lazy">
+        <span class="cw-label"><%= c.whatsapp %></span>
+        <span class="cw-value"><%= theme.whatsapp.replace(/^\+49(\d{3})(\d+)$/, '+49 $1 $2') %></span>
+      </a>
+      <% } %>
+      <a class="contact-way contact-way--plain" href="https://t.me/<%= theme.telegram %>" target="_blank" rel="noopener">
+        <span class="cw-label"><%= c.telegram %></span>
+        <span class="cw-value">@<%= theme.telegram %></span>
+      </a>
+    </div>
+    <p class="contact-scan" aria-hidden="true"><%= c.scan %></p>
+    <p class="socials"><span class="socials-label"><%= c.more %>:</span>
+      <a href="https://github.com/glebis" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/glebkalinin/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <% if (s.home === '/ru/') { %><%# Russian-language channels: on the Russian pages only. %>
+      <a href="https://t.me/toolusing" target="_blank" rel="noopener">Tool Building Ape ↗</a>
+      <a href="https://t.me/experimentally" target="_blank" rel="noopener">Опытным путём ↗</a>
+      <% } %>
+    </p>
+  </div>
+  <div class="legal">
+    <address class="legal-copyright">© <%= new Date().getFullYear() %> <%= s.wordmark %> · <%= c.place %></address>
+    <a href="<%= s.other_lang.home %>" lang="<%= s.other_lang.lang %>" hreflang="<%= s.other_lang.lang %>"><%= s.other_lang.label %></a>
+    <a href="/impressum/">Impressum</a>
+  </div>
+</footer>

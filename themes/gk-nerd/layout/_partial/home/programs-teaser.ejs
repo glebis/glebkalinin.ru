@@ -1,0 +1,21 @@
+<%# Programs on the front pages: one line per program and a link to the
+    programs page (slides, quotes, the reel). Params: id, s (home_strings),
+    c {title, lede (HTML), more}, labs[] (name, slug, tagline, link, meta). %>
+<section id="<%= id %>" class="labs-section programs-teaser">
+  <div class="home-container">
+    <div class="section-intro">
+      <h2 class="vf-bloom"><%- c.title %></h2>
+      <p><%- c.lede %></p>
+    </div>
+    <ul class="teaser-list">
+      <% (labs || []).forEach(function (lab) { %>
+      <li>
+        <h3><a href="<%= s.programs %>#<%= lab.slug %>"><%= lab.name %></a></h3>
+        <p><%= lab.tagline %></p>
+        <a class="teaser-ext" href="<%= lab.signup || lab.link %>" target="_blank" rel="noopener"><%= s.join %> ↗</a>
+      </li>
+      <% }); %>
+    </ul>
+    <p class="teaser-actions"><a class="cta-primary" href="<%= s.programs %>"><%- c.more %> →</a></p>
+  </div>
+</section>

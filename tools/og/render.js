@@ -12,7 +12,7 @@ const { chromium } = require('playwright');
 const NBSP = '\u00a0';
 const CARDS = [
   { file: 'og-home-en.png', lang: 'en', name: 'Gleb Kalinin', path: '',
-    headline: 'I help companies and people work well with AI', size: 96 },
+    headline: `Learning to work with${NBSP}AI through meaningful practice`, size: 96 },
   { file: 'og-home-ru.png', lang: 'ru', name: 'Глеб Калинин', path: '/ru',
     headline: `Учимся работать с${NBSP}ИИ через осмысленную практику`, size: 84 },
 ];

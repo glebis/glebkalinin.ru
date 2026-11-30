@@ -29,7 +29,7 @@ layout: links
 ## Напишите мне
 
 Написать в [телеграм @glebkalinin](https://t.me/glebkalinin)
-[Написать email](mailto:glebis@gmail.com)
+[Написать email](mailto:gleb@salient.community)
 
 
 

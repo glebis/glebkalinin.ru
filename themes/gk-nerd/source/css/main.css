@@ -2874,7 +2874,7 @@
   left: 16px;
   z-index: var(--z-tooltip);
   padding: 12px 20px;
-  background: var(--accent);
+  background: var(--text-primary);   /* ink on paper: well above 4.5:1 in both themes */
   color: var(--bg-primary);
   font-family: var(--font-mono);
   font-size: 0.875rem;
