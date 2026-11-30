@@ -6,11 +6,37 @@
     are plain text; slide titles may carry <em>. %>
 <section id="<%= id %>" class="labs-section">
   <div class="home-container">
-    <div class="section-intro">
+    <div class="section-intro<% if (c.video) { %> intro-with-reel<% } %>">
+      <div class="intro-text">
       <h2 class="vf-bloom"><%- c.title %></h2>
       <% (c.intro || []).forEach(function (para) { %><p><%- para %></p>
       <% }); %>
       <% if (c.pullquote) { %><blockquote class="pullquote"><p><%- c.pullquote %></p></blockquote><% } %>
+      </div>
+      <% if (c.video) { %>
+      <%# Silent reel of lab frames. Plays while hovered; on touch screens it
+          plays while on screen; with reduced motion only after a tap. %>
+      <figure class="lab-reel">
+        <video src="<%= c.video.src %>" poster="<%= c.video.poster %>" muted loop playsinline preload="none"
+          width="960" height="540" aria-label="<%= c.video.label %>"></video>
+        <figcaption><%- c.video.caption %><% if (c.video.hint) { %><span class="reel-hint"> · <%= c.video.hint %></span><% } %></figcaption>
+      </figure>
+      <script>
+        (function () {
+          var v = document.currentScript.previousElementSibling.querySelector('video');
+          var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var hover = matchMedia('(hover: hover)').matches;
+          function play() { v.play().catch(function () {}); }
+          if (reduce) { v.addEventListener('click', function () { v.paused ? play() : v.pause(); }); return; }
+          if (hover) {
+            v.addEventListener('mouseenter', play);
+            v.addEventListener('mouseleave', function () { v.pause(); });
+          } else if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (es) { es[0].isIntersecting ? play() : v.pause(); }, { threshold: 0.6 }).observe(v);
+          }
+        })();
+      </script>
+      <% } %>
     </div>
     <div class="program-list">
       <% (labs || []).forEach(function(lab) { %>

@@ -764,3 +764,12 @@ html.light .page-home {
 .page-home .programs-page .slide-steps li,
 .page-home .programs-page .deck-riso .slide--sessions .slide-steps li { border-top: 0; border-bottom: 0; }
 .page-home:has(.programs-page) .home-nav { border-bottom: 0; }
+
+/* "One approach" intro with the lab reel beside it (replaces the gallery). */
+.page-home .intro-with-reel { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 5vw, 72px); align-items: start; max-width: none; }
+.page-home .lab-reel { margin: 8px 0 0; }
+.page-home .lab-reel video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--bg-secondary); cursor: pointer; }
+.page-home .lab-reel figcaption { margin-top: 10px; font-size: 14px; line-height: 1.4; color: var(--muted); }
+@media (max-width: 900px) { .page-home .intro-with-reel { grid-template-columns: minmax(0, 1fr); } }
+.page-home .reel-hint { display: none; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .page-home .reel-hint { display: inline; } }
