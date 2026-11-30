@@ -14,7 +14,6 @@ og_image_alt: "Gleb Kalinin: learning to work with AI through meaningful practic
 # Page header (HTML allowed in intro).
 header:
   title: "AI labs for people, programs built for companies"
-  labs_title: "Open labs for individuals"
   intro: "I run small-group labs where product people, designers, engineers, analysts, lawyers and other knowledge workers learn to work with AI agents on their own tasks, live online. For companies I build the same kind of program around your team, your tools and the problems you actually have."
 
 # "What your company gets": the first, large block. Three course parts as
@@ -74,6 +73,13 @@ company_course:
     consent: "I use your address only to send the presentation and, at most, one personal follow-up. It isn’t added to any list."
 # "For companies" block under the header (offer partial: intro, two buttons,
 # three points). The header and nav "Work with me" buttons jump here.
+about_mini:
+  title: "Who runs the programs"
+  alt: "Gleb Kalinin, colour portrait in black glasses"
+  text:
+    - "I’m Gleb Kalinin, based in Berlin. I’ve built internet products since 2001: Chief Product Officer at OZON.travel, head of content at Ostrovok, new services for Russian Post. Today I build products with AI agents and use them every day myself."
+    - "I’ve run labs on AI agents since 2022. More than 500 people have taken part, most of them not developers, and I host AGENCY, a community of about 170 people who build with AI. Everything I teach I try on my own work first."
+  links: "<a href=\"/#about\">More about me</a> · <a href=\"https://www.linkedin.com/in/glebkalinin/\" target=\"_blank\" rel=\"noopener\">LinkedIn ↗</a>"
 companies:
   title: "How a company program comes together"
   intro: "We shape the course together, from a first call to what stays with your team."

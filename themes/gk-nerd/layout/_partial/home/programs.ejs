@@ -40,13 +40,20 @@
     </div>
     <div class="program-list">
       <% (labs || []).forEach(function(lab) { %>
-        <article class="program" id="<%= lab.slug %>">
+        <% const outline = (lab.outline != null && lab.slides) ? lab.slides[lab.outline] : null; %>
+        <article class="program program-card" id="<%= lab.slug %>">
           <header class="program-head">
             <h2><a href="<%= lab.link %>" target="_blank" rel="noopener"><%= lab.name %></a></h2>
-            <p class="meta"><a href="<%= lab.link %>" target="_blank" rel="noopener"><%= lab.meta %> ↗</a></p>
+            <p class="program-facts"><% if (lab.weeks) { %><span><%= lab.weeks %></span><% } %><% if (t.live_online) { %><span><%= t.live_online %></span><% } %><a href="<%= lab.link %>" target="_blank" rel="noopener"><%= lab.meta %> ↗</a></p>
           </header>
           <div class="program-body">
             <% if (lab.tagline) { %><p class="program-tagline"><%= lab.tagline %></p><% } %>
+            <% if (outline && outline.items) { %>
+            <div class="program-outline">
+              <p class="program-outline-title"><%- outline.title %></p>
+              <ol data-count="<%= outline.items.length %>"><% outline.items.forEach(function (it) { %><li><%- it %></li><% }); %></ol>
+            </div>
+            <% } %>
             <details class="program-details">
               <summary><%= t.details || 'Program details' %></summary>
               <div class="program-details-body">

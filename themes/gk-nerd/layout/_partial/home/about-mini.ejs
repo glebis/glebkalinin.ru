@@ -1,0 +1,13 @@
+<%# Short "who runs this" block for /programs: small portrait and two short
+    paragraphs. The full story lives in the homepage About section.
+    Params: a {title, text[] (HTML), links (HTML), alt}. %>
+<section id="about-me" class="labs-section about-mini">
+  <div class="home-container about-mini-inner">
+    <img class="about-mini-photo" src="/images/2026-gleb-kalinin-portrait.jpg" alt="<%= a.alt %>" width="1080" height="810" loading="lazy" decoding="async">
+    <div class="about-mini-text">
+      <h2><%- a.title %></h2>
+      <% (a.text || []).forEach(function (p) { %><p><%- p %></p><% }); %>
+      <% if (a.links) { %><p class="about-mini-links"><%- a.links %></p><% } %>
+    </div>
+  </div>
+</section>
