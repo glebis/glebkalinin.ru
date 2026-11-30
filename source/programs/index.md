@@ -15,7 +15,7 @@ og_image_alt: "Gleb Kalinin: learning to work with AI through meaningful practic
 header:
   title: "AI labs for people, programs built for companies"
   labs_title: "Open labs for individuals"
-  intro: "I run small-group labs where product people, designers, engineers, analysts, lawyers and other knowledge workers learn to work with AI agents on their own tasks: Goal-Driven AI, Claude Code Lab and Goal-Driven Design, four to eight weeks each, live online. For companies I build the same kind of program around your team, your tools and the problems you actually have."
+  intro: "I run small-group labs where product people, designers, engineers, analysts, lawyers and other knowledge workers learn to work with AI agents on their own tasks, live online. For companies I build the same kind of program around your team, your tools and the problems you actually have."
 
 # "What your company gets": the first, large block. Three course parts as
 # cards, then a client case and its reviews (reviews hidden while empty).
@@ -87,21 +87,18 @@ companies:
     - title: "What stays with your team"
       text: "Working agent workflows, the skills and prompts behind them, and people who know where an agent helps and where the decision stays with them."
 
-gallery:
-  title: "How it works"
-  lede: "Sessions happen on screen: we open the tools together, work on real files and look at what the agent did. A few frames from the labs."
-  close: "Close"
-  items:
-    - { src: /images/programs/process/claude-code-guide.webp, w: 1400, h: 717, caption: "Claude Code in the terminal: asking an agent what it can do" }
-    - { src: /images/programs/process/claude-desktop.webp, w: 1400, h: 1148, caption: "The Claude desktop app in Code mode" }
-    - { src: /images/programs/process/use-cases-library.webp, w: 1400, h: 1152, caption: "The lab’s library of 110 real use cases, filterable by level and industry" }
-    - { src: /images/programs/process/anna-print-en.webp, w: 1280, h: 720, caption: "Anna B., who has run a print shop for 20 years, automated payroll and prepress checks in the lab" }
 
 programs:
   title: "One approach: Goal-Driven AI"
   intro:
     - "Each program runs four to eight weeks: live sessions and practice on your own tasks, with a support chat, assistant bots, skills and interactive tools."
     - "Every program is built on the same approach, which I call <strong>Goal-Driven AI</strong>. We don’t start from a catalogue of what AI can do. We start by finding a real goal in your life that AI can help you reach. We explore and test where an agent can help and where the decision has to stay yours. We move step by step, checking the result as we go, look at where the agent failed, iterate and look for solutions."
+  video:
+    src: /images/programs/lab-reel/lab-reel.mp4
+    poster: /images/programs/lab-reel/lab-reel-poster.webp
+    label: "Screens from recent lab sessions"
+    caption: "Screens from recent sessions: agents researching, writing, building tools and making video"
+    hint: "Hover to play"
   pullquote: "Tools change every month and become interchangeable; the approach to the work is what stays."
   quotes_title: "What participants say"
   quotes_more: "Show all"
