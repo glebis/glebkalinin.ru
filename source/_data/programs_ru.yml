@@ -42,7 +42,7 @@ labs:
   - name: "Claude Code Lab"
     slug: claude-code-lab
     signup: "https://claude.salient.community/#prices"
-    weeks: "7 недель, включая неделю перерыва"
+    weeks: "6 недель"
     tagline: "Claude Code как ежедневный агент для тех, кто не пишет код: от первого разговора до собственного продукта."
     meta: "claude.salient.community"
     link: "https://claude.salient.community/"

@@ -568,7 +568,15 @@ html.light .page-home {
   .page-home .contact-way { grid-template-columns: 1fr; }
   .page-home .contact-way img,
   .page-home .contact-scan { display: none; }
+  .page-home .contact-block.qr-on .contact-way:has(img) { grid-template-columns: auto 1fr; }
+  .page-home .contact-block.qr-on .contact-way img { display: block; }
+  .page-home .qr-toggle {
+    display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 24px; padding: 0;
+    background: none; border: 0; cursor: pointer; color: var(--fg);
+    font: 14px/1.4 var(--font-mono); text-decoration: underline; text-underline-offset: 3px;
+  }
 }
+@media (min-width: 768px) { .page-home .qr-toggle { display: none; } }
 
 /* ── tap targets on phones ──────────────────────────────────────────── */
 @media (max-width: 767px) {
@@ -676,7 +684,6 @@ html.light .page-home {
   .page-home .process-item { scroll-snap-align: start; }
 }
 @media (min-width: 700px) { .page-home .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1100px) { .page-home .process-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .page-home .process-item { margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .page-home .process-open { display: block; background: var(--bg-secondary); padding: 10px; cursor: zoom-in; }
 .page-home .process-open img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
@@ -687,3 +694,73 @@ html.light .page-home {
 .page-home .process-dialog-caption { margin: 10px 0 0; font-size: 15px; }
 .page-home .process-dialog form { display: flex; justify-content: flex-end; margin: 0 0 6px; }
 .page-home .process-close { min-width: 44px; min-height: 44px; font-size: 28px; line-height: 1; background: transparent; color: inherit; border: 0; cursor: pointer; }
+
+/* "What your company gets" (programs page): three course parts as cards,
+   then the client case and its reviews. */
+.page-home .course-parts { margin-top: clamp(24px, 3vw, 40px); }
+.page-home .course-parts h3 { margin: 0; font-size: 22px; line-height: 1.25; text-wrap: balance; }
+.page-home .course-case { margin-top: clamp(56px, 7vw, 96px); max-width: 1120px; }
+.page-home .course-case h3 { font-size: 22px; margin: 0 0 16px; }
+.page-home .course-case > p { margin: 0; color: var(--muted); max-width: 62ch; }
+.page-home .course-case .quote-cols { margin-top: 32px; }
+.page-home .course-case > p + p { margin-top: 16px; }
+.page-home .course-case-quote { margin: 32px 0 0; max-width: 62ch; }
+
+/* Practice-lesson slideshow: screenshots on a flat tint, caption under the
+   image. The slide keeps the deck's 16:9 frame; the image fits inside it. */
+.page-home .course-practice { margin-top: clamp(56px, 7vw, 96px); }
+.page-home .course-practice h3 { font-size: 22px; margin: 0 0 8px; }
+.page-home .course-practice > p { margin: 0 0 20px; color: var(--muted); max-width: 62ch; }
+.page-home .deck-shots .slide--shot { padding: clamp(12px, 2vw, 20px); gap: 10px; background: var(--bg-secondary); justify-content: flex-start; }
+.page-home .slide-shot { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.page-home .slide-shot img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; box-shadow: 0 0 0 1px var(--line); }
+.page-home .slide-caption { font-size: 14px; line-height: 1.4; color: var(--muted); }
+.page-home .course-case-source { margin-top: 24px !important; font-size: 14px; }
+.page-home .course-case-source a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Programs: a one-sentence summary; the rest opens on request. */
+.page-home .program-tagline { margin: 0 0 4px; font-size: 18px; line-height: 1.5; color: var(--fg); max-width: 52ch; }
+.page-home .program-details > summary {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; list-style: none;
+  font: 14px/1.4 var(--font-mono); color: var(--fg); text-decoration: underline; text-underline-offset: 3px;
+}
+.page-home .program-details > summary::-webkit-details-marker { display: none; }
+.page-home .program-details > summary::after { content: "↓"; }
+.page-home .program-details[open] > summary::after { content: "↑"; }
+.page-home .program-details-body { padding-top: 12px; }
+.page-home .program-details .program-show { grid-column: auto; margin-top: 24px; }
+.page-home .program-next { margin: 20px 0 0 !important; }
+.page-home .program-next a { font: 15px/1.4 var(--font-mono); color: var(--fg); text-decoration: underline; text-underline-offset: 4px; }
+.page-home .qr-toggle[hidden] { display: none; }
+
+/* "Get the full presentation" form (programs page, api/presentation.js). */
+.page-home .presentation-form { margin-top: clamp(56px, 7vw, 96px); padding: clamp(20px, 3vw, 32px); background: var(--bg-secondary); max-width: 760px; }
+.page-home .presentation-form h3 { font-size: 22px; margin: 0 0 8px; }
+.page-home .presentation-form > p { margin: 0 0 20px; color: var(--muted); max-width: 60ch; }
+.page-home .pf-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.page-home .pf-row input { flex: 1 1 260px; min-height: 48px; padding: 0 14px; font: 16px/1.4 var(--font-text); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 0; }
+.page-home .pf-row input:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.page-home .pf-row button { min-height: 48px; border: 0; cursor: pointer; }
+.page-home .pf-row button:disabled { opacity: .6; cursor: wait; }
+.page-home .presentation-form .pf-note { margin: 16px 0 0; font-size: 13px; color: var(--muted); }
+.page-home .presentation-form .pf-status { margin: 16px 0 0; padding: 14px 16px 14px 44px; position: relative; font-size: 16px; line-height: 1.45; font-weight: 500; color: var(--fg); background: var(--bg); border-left: 4px solid var(--fg); animation: pf-in .32s cubic-bezier(.2,.7,.2,1) both; }
+.page-home .presentation-form .pf-status[hidden] { display: none; }
+.page-home .pf-status::before { position: absolute; left: 16px; top: 14px; width: 18px; text-align: center; font-weight: 700; }
+.page-home .pf-status.pf-sent { color: var(--paper); background: var(--ink); border-left-color: var(--ink); }
+.page-home .pf-status.pf-sent::before { content: "✓"; }
+.page-home .pf-status.pf-error, .page-home .pf-status.pf-invalid { --pf-red: #c62a22; background: color-mix(in oklab, var(--pf-red) 10%, var(--bg)); border-left-color: var(--pf-red); }
+.page-home .pf-status.pf-error::before, .page-home .pf-status.pf-invalid::before { content: "!"; color: var(--pf-red); }
+.page-home .pf-status.pf-sending { font-weight: 400; color: var(--muted); }
+.page-home .pf-status.pf-sending::before { content: "…"; }
+.page-home .pf-row input[aria-invalid="true"] { border-color: #c62a22; box-shadow: inset 0 0 0 1px #c62a22; }
+@keyframes pf-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .page-home .presentation-form .pf-status { animation: none; } }
+.page-home .pf-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Programs page: no horizontal separators anywhere (rows, deck step lists, nav).
+   Spacing alone separates the sections. */
+.page-home .programs-page .program,
+.page-home .programs-page .program:last-child,
+.page-home .programs-page .slide-steps li,
+.page-home .programs-page .deck-riso .slide--sessions .slide-steps li { border-top: 0; border-bottom: 0; }
+.page-home:has(.programs-page) .home-nav { border-bottom: 0; }

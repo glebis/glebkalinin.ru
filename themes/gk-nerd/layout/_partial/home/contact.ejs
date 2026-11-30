@@ -20,12 +20,32 @@
         <span class="cw-value"><%= theme.whatsapp.replace(/^\+49(\d{3})(\d+)$/, '+49 $1 $2') %></span>
       </a>
       <% } %>
+      <% if (s.home === '/ru/') { %><%# Telegram: Russian pages only. English pages offer a call instead. %>
       <a class="contact-way contact-way--plain" href="https://t.me/<%= theme.telegram %>" target="_blank" rel="noopener">
         <span class="cw-label"><%= c.telegram %></span>
         <span class="cw-value">@<%= theme.telegram %></span>
       </a>
+      <% } else if (theme.calendar) { %>
+      <a class="contact-way contact-way--plain" href="<%= theme.calendar %>" target="_blank" rel="noopener">
+        <span class="cw-label"><%= c.book %></span>
+        <span class="cw-value"><%= theme.calendar.replace(/^https?:\/\//, '') %></span>
+      </a>
+      <% } %>
     </div>
     <p class="contact-scan" aria-hidden="true"><%= c.scan %></p>
+    <%# Phones: codes hidden until asked for, e.g. to let someone else scan them. %>
+    <button type="button" class="qr-toggle" aria-pressed="false" data-show="<%= c.qr_show %>" data-hide="<%= c.qr_hide %>" hidden><%= c.qr_show %></button>
+    <script>
+      (function () {
+        var b = document.currentScript.previousElementSibling, box = b.closest('.contact-block');
+        b.hidden = false;
+        b.addEventListener('click', function () {
+          var on = box.classList.toggle('qr-on');
+          b.setAttribute('aria-pressed', on);
+          b.textContent = on ? b.dataset.hide : b.dataset.show;
+        });
+      })();
+    </script>
     <p class="socials"><span class="socials-label"><%= c.more %>:</span>
       <a href="https://github.com/glebis" target="_blank" rel="noopener">GitHub ↗</a>
       <a href="https://www.linkedin.com/in/glebkalinin/" target="_blank" rel="noopener">LinkedIn ↗</a>

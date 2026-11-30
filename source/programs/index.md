@@ -15,13 +15,68 @@ og_image_alt: "Gleb Kalinin: learning to work with AI through meaningful practic
 header:
   title: "AI labs for people, programs built for companies"
   labs_title: "Open labs for individuals"
-  intro: "I run small-group labs where founders, product people, designers, analysts and lawyers learn to work with AI agents on their own tasks: Goal-Driven AI, Claude Code Lab and Goal-Driven Design, four to eight weeks each, live online. For companies I build the same kind of program around your team, your tools and the problems you actually have."
+  intro: "I run small-group labs where product people, designers, engineers, analysts, lawyers and other knowledge workers learn to work with AI agents on their own tasks: Goal-Driven AI, Claude Code Lab and Goal-Driven Design, four to eight weeks each, live online. For companies I build the same kind of program around your team, your tools and the problems you actually have."
 
+# "What your company gets": the first, large block. Three course parts as
+# cards, then a client case and its reviews (reviews hidden while empty).
+company_course:
+  title: "What your company gets"
+  lede: "A structured course built for your team. Everyone gets the same grounding in how AI agents work, then learns the agents your team will actually use, on its own tasks."
+  parts:
+    - label: "Part 1 · Foundations"
+      title: "What an agent is"
+      text: "A common introduction for the whole team, with just enough technical detail. A chatbot answers in a window. An agent works with your files, runs tools and takes several steps toward a goal. So the question changes from what to ask to what to delegate, and how to check the result."
+    - label: "Part 2 · Tools"
+      title: "The agents your team will use"
+      text: "Hands-on with Claude Code, OpenAI Codex, Claude Cowork or other agents, chosen for your stack and your people: who works in a terminal, who in a desktop app, and what has to stay on your own machines."
+    - label: "Part 3 · Practice"
+      title: "Your team’s own work"
+      text: "Each person works on real tasks from their job. The team keeps the workflows, the skills and prompts behind them, and the judgment about where an agent helps and where a person decides."
+  practice:
+    title: "What a practice lesson looks like"
+    lede: "Theory with examples, then live work on a real task, then a demo and feedback. A few frames from the lessons."
+    slides:
+      - { type: shot, src: /images/programs/practice/lesson-goal-anatomy.webp, w: 860, h: 720, caption: "Theory: five ingredients of a goal an agent can work toward" }
+      - { type: shot, src: /images/programs/practice/lesson-goal-practice.webp, w: 860, h: 720, caption: "Live practice: writing a goal for a real batch of transcripts" }
+      - { type: shot, src: /images/programs/practice/lesson-prompt.webp, w: 650, h: 730, caption: "A ready prompt each person adapts to their own work" }
+      - { type: shot, src: /images/programs/practice/agents-what-en.webp, w: 1280, h: 720, caption: "What an agent is: its own role, memory and tools" }
+      - { type: shot, src: /images/programs/practice/beyond-gap-en.webp, w: 1280, h: 720, caption: "Why ideas now move faster than interfaces" }
+      - { type: shot, src: /images/programs/practice/market-report.webp, w: 1280, h: 720, caption: "Built in a session: a market report from job-posting data" }
+      - { type: shot, src: /images/programs/practice/market-chart.webp, w: 1280, h: 720, caption: "The same report, further down: who hires designers" }
+      - { type: shot, src: /images/programs/practice/demo-showcase.webp, w: 1280, h: 710, caption: "Demo day: a participant shows the site for her art course" }
+  case_title: "Motka, product design studio"
+  case_text: "Motka, a product design studio in Moscow and Ljubljana since 2005, brought its whole team through a six-week lab. They worked on their own projects: a prompt pack for moving a design system from Figma to Webflow, which now underpins other client projects, and a commercial-proposal generator kept as a reusable skill."
+  reviews:
+    - { text: "Night and day between where we started and where we are.", name: "Phil Smirnov", note: "Design Director, Motka" }
+    - { text: "And the main thing is that I managed to make something myself.", name: "Elena Nochka", note: "Commercial Director, Motka" }
+    - { text: "I’ve become quite bold with all of it.", name: "Natasha Bulanova", note: "UX Designer & Team Lead, Motka" }
+    - { text: "A landing page that used to take hours, done in a couple of iterations.", name: "A Motka designer", note: "team session" }
+
+  more_cases:
+    - title: "Anna B., print shop owner"
+      text:
+        - "Anna has run a print shop for 20 years and had never coded. In her first lab she moved payroll and prepress checks of client files to Claude Code."
+        - "In her second lab she took on proofreading, the step that held up urgent orders for a week while the shop looked for a free proofreader and negotiated price and deadline. She gave Claude a job a paid proofreader had already checked, and it found five errors the proofreader had missed, one of them on the cover."
+        - "The lab then built PrintProof with her team as a worked example: an agent on the Claude Agent SDK that checks DOCX, PDF and images, quotes time and price up front and shows every correction with the reason for it, so a manager only accepts or rejects. Her team is testing it on real orders."
+      quote: { text: "My grown son says no one would believe his mother codes at 3 a.m. and sends him terminal commands.", name: "Anna B.", note: "print shop owner" }
+      links:
+        - { href: "https://github.com/glebis/print-proof-agent", text: "PrintProof on GitHub, open source" }
+  presentation:
+    title: "Get the full presentation"
+    lede: "Nine pages on the team lab: the format, what a lesson looks like, client cases and a first session. I’ll email you the link."
+    label: "Your work email"
+    placeholder: "you@company.com"
+    button: "Send me the presentation"
+    sending: "Sending…"
+    sent: "Sent. Check your inbox in a minute (and the spam folder, just in case)."
+    error: "That didn’t work. Check the address, or write to gleb@salient.community."
+    invalid: "That doesn’t look like an email address. Check it and try again."
+    consent: "I use your address only to send the presentation and, at most, one personal follow-up. It isn’t added to any list."
 # "For companies" block under the header (offer partial: intro, two buttons,
 # three points). The header and nav "Work with me" buttons jump here.
 companies:
-  title: "Programs for companies"
-  intro: "I build a program for your team on the same approach as the labs, run on your tools, your data and the problems you actually have. Your people leave with agent workflows they use every day and the judgment to keep improving them."
+  title: "How a company program comes together"
+  intro: "We shape the course together, from a first call to what stays with your team."
   cta_text: "Email me about your team"
   cta2_text: "Message me on WhatsApp"
   items:
@@ -38,12 +93,9 @@ gallery:
   close: "Close"
   items:
     - { src: /images/programs/process/claude-code-guide.webp, w: 1400, h: 717, caption: "Claude Code in the terminal: asking an agent what it can do" }
-    - { src: /images/programs/process/claude-code-ide.webp, w: 1400, h: 904, caption: "Claude Code beside your files in VS Code" }
     - { src: /images/programs/process/claude-desktop.webp, w: 1400, h: 1148, caption: "The Claude desktop app in Code mode" }
-    - { src: /images/programs/process/zed-claude.webp, w: 1400, h: 893, caption: "Lab slides and an agent side by side in the Zed editor" }
     - { src: /images/programs/process/use-cases-library.webp, w: 1400, h: 1152, caption: "The lab’s library of 110 real use cases, filterable by level and industry" }
-    - { src: /images/programs/process/4dgraph.webp, w: 1280, h: 720, caption: "Built with Claude Code: an Obsidian vault as a 4D graph" }
-    - { src: /images/programs/process/verity.webp, w: 1280, h: 720, caption: "Verity, an open-source Telegram agent for knowledge work, built with Claude Code" }
+    - { src: /images/programs/process/anna-print-en.webp, w: 1280, h: 720, caption: "Anna B., who has run a print shop for 20 years, automated payroll and prepress checks in the lab" }
 
 programs:
   title: "One approach: Goal-Driven AI"
@@ -52,6 +104,6 @@ programs:
     - "Every program is built on the same approach, which I call <strong>Goal-Driven AI</strong>. We don’t start from a catalogue of what AI can do. We start by finding a real goal in your life that AI can help you reach. We explore and test where an agent can help and where the decision has to stay yours. We move step by step, checking the result as we go, look at where the agent failed, iterate and look for solutions."
   pullquote: "Tools change every month and become interchangeable; the approach to the work is what stays."
   quotes_title: "What participants say"
-  quotes_more: "Show all {n}"
+  quotes_more: "Show all"
   quotes_less: "Show less"
 ---

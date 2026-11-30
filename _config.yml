@@ -39,6 +39,7 @@ code_dir: downloads/code
 i18n_dir: :lang
 skip_render:
   - admin/*
+  - team-lab/**
   - report-q1-2026.html
 # for nelify config via https://blog.anbuchelva.in/blog/integrate-netlify-cms-with-hexo/#enable-netlify-cms
 
