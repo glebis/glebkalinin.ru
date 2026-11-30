@@ -26,9 +26,12 @@
       <% }); %>
     </div>
     <% if (quotes && quotes.length) { %>
-    <div class="quote-wall">
+    <%# All quotes stay in the HTML. Script marks the wall collapsible: CSS
+        then shows two rows (6 / 4 / 2 quotes at 3 / 2 / 1 columns) and the
+        button reveals the rest. Without JS every quote shows. %>
+    <div class="quote-wall" id="<%= id %>-quotes">
       <h3 class="quote-wall-title"><%- c.quotes_title %></h3>
-      <div class="quote-cols">
+      <div class="quote-cols" id="<%= id %>-quote-list">
         <% quotes.forEach(function(q) { %>
         <figure class="pq">
           <blockquote><p><%- t.open_quote %><%= q.text %><%- t.close_quote %></p></blockquote>
@@ -36,6 +39,9 @@
         </figure>
         <% }); %>
       </div>
+      <button type="button" class="quote-more" aria-controls="<%= id %>-quote-list" aria-expanded="false" hidden
+        data-more="<%= (c.quotes_more || 'Show all {n}').replace('{n}', quotes.length) %>"
+        data-less="<%= c.quotes_less || 'Show less' %>"><%= (c.quotes_more || 'Show all {n}').replace('{n}', quotes.length) %></button>
     </div>
     <% } %>
   </div>
@@ -66,4 +72,37 @@
       slides.forEach(function (sl) { io.observe(sl); });
     }
   });
+
+  /* Participant quotes: two rows first, the rest behind a toggle. */
+  document.querySelectorAll('.quote-wall').forEach(function (wall) {
+    var btn = wall.querySelector('.quote-more');
+    if (!btn) return;
+    wall.classList.add('is-collapsible');
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      var open = wall.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? btn.dataset.less : btn.dataset.more;
+      if (!open) wall.scrollIntoView({ block: 'start' });
+    });
+  });
+
+  /* Video slides: play only while the slide is on screen. With reduced
+     motion they never autoplay; the poster shows with native controls. */
+  (function () {
+    var vids = document.querySelectorAll('.slide-video');
+    if (!vids.length) return;
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still || !('IntersectionObserver' in window)) {
+      vids.forEach(function (v) { v.controls = true; v.preload = 'metadata'; });
+      return;
+    }
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
+        else e.target.pause();
+      });
+    }, { threshold: 0.6 });
+    vids.forEach(function (v) { vio.observe(v); });
+  })();
 </script>

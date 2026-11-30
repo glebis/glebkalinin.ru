@@ -470,6 +470,16 @@ html.light .page-home {
 }
 .page-home .deck-glow .slide-statement em { font-style: normal; color: #ffd36b; text-shadow: 0 0 18px rgba(255, 196, 64, .55); }
 .page-home .deck-glow .slide-title { color: #fff; }
+/* Video slide: caption on the left, a vertical loop on the right; on
+   phones the caption sits above the video. Fixed ratio, so no shift. */
+.page-home .slide--video { flex-direction: row; align-items: stretch; justify-content: space-between; gap: clamp(16px, 3vw, 32px); }
+.page-home .slide--video .slide-title { align-self: flex-end; max-width: 18ch; }
+.page-home .slide-video { display: block; flex: none; height: 100%; width: auto; aspect-ratio: 9 / 16; object-fit: cover; background: #000; }
+@media (max-width: 600px) {
+  .page-home .slide--video { flex-direction: column; }
+  .page-home .slide--video .slide-title { align-self: auto; max-width: none; font-size: 18px; }
+  .page-home .slide-video { flex: 1 1 0; min-height: 0; height: auto; align-self: center; }
+}
 .page-home .deck-glow .slide-steps li::marker { color: #c3a6ff; }
 @media (max-width: 600px) {
   .page-home .slide { aspect-ratio: 4 / 5; }
@@ -481,7 +491,26 @@ html.light .page-home {
 /* ── participant quotes: plain columns, no cards ───────────────────── */
 .page-home .quote-wall { margin-top: clamp(48px, 7vw, 88px); }
 .page-home .quote-wall-title { font-size: 22px; margin: 0 0 24px; }
-.page-home .quote-cols { columns: 3 280px; column-gap: clamp(24px, 4vw, 56px); }
+.page-home .quote-cols { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: clamp(24px, 4vw, 56px); align-items: start; }
+@media (min-width: 700px) { .page-home .quote-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .page-home .quote-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Collapsed: two full rows per column count. */
+.page-home .quote-wall.is-collapsible:not(.is-open) .pq:nth-child(n+3) { display: none; }
+@media (min-width: 700px) {
+  .page-home .quote-wall.is-collapsible:not(.is-open) .pq:nth-child(n+3) { display: block; }
+  .page-home .quote-wall.is-collapsible:not(.is-open) .pq:nth-child(n+5) { display: none; }
+}
+@media (min-width: 1024px) {
+  .page-home .quote-wall.is-collapsible:not(.is-open) .pq:nth-child(n+5) { display: block; }
+  .page-home .quote-wall.is-collapsible:not(.is-open) .pq:nth-child(n+7) { display: none; }
+}
+.page-home .quote-more {
+  margin: 4px 0 0; padding: 4px 0; border: 0; background: none; cursor: pointer;
+  font: 14px/1.4 var(--font-mono); color: var(--fg);
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
+}
+.page-home .quote-more:hover { text-decoration-thickness: 2px; }
+.page-home .quote-more:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
 .page-home .pq { break-inside: avoid; margin: 0 0 28px; padding-top: 16px; border-top: 1px solid var(--line); }
 .page-home .pq blockquote { margin: 0; padding: 0; border: 0; }
 .page-home .pq blockquote p { margin: 0; font-size: 18px; line-height: 1.4; color: var(--fg); text-wrap: pretty; }

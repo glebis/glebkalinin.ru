@@ -1,5 +1,6 @@
 <%# A small horizontal deck of slides for one program: images, extracts from
-    the curriculum, terminal snippets and quotes. Data: labs[].slides in
+    the curriculum, terminal snippets, quotes and short muted video loops (type: video, with
+    src, poster, width, height; programs.ejs plays them only while in view). Data: labs[].slides in
     source/_data/redesign.yml (English) or source/ru/index.md (Russian).
     Titles may carry <em>, so they print raw. Optional t: UI labels. %>
 <% const T = Object.assign({ deck: 'a few slides from the program', of: 'of', show: 'Show slide', open_quote: '&ldquo;', close_quote: '&rdquo;' }, (typeof t !== 'undefined' && t) || {}); %>
@@ -17,6 +18,9 @@
         <p class="term-prompt"><span aria-hidden="true">&gt;</span> <%= s.prompt %></p>
         <% (s.lines || []).forEach(function(l) { %><p><%= l %></p><% }); %>
       </div>
+    <% } else if (s.type === 'video') { %>
+      <figcaption class="slide-title"><%- s.title %></figcaption>
+      <video class="slide-video" muted loop playsinline preload="none" poster="<%= s.poster %>" width="<%= s.width %>" height="<%= s.height %>"<% if (s.alt) { %> aria-label="<%= s.alt %>"<% } %>><source src="<%= s.src %>" type="video/mp4"></video>
     <% } else if (s.type === 'quote') { %>
       <blockquote class="slide-quote"><p><%- T.open_quote %><%= s.text %><%- T.close_quote %></p></blockquote>
       <figcaption class="slide-cite"><%= s.cite %></figcaption>
