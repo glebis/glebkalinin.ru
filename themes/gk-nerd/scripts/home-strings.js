@@ -26,7 +26,7 @@ const STRINGS = {
     ],
     write: 'Write to me',
     see_programs: 'See the programs',
-    mail_subject: { consulting: 'Consulting', mentoring: 'Mentoring', programs: 'Programs' },
+    mail_subject: { consulting: 'Consulting', mentoring: 'Mentoring', programs: 'Programs', company: 'A program for my company' },
     contact: {
       title: 'Let’s talk',
       lede: 'Tell me what you’re working on: a product your company wants to build, a team that wants to work with agents, or a project of your own. Write by email, WhatsApp or Telegram, and we’ll find the right format.',
@@ -43,6 +43,7 @@ const STRINGS = {
     menu: 'Menu',
     contacts: 'contacts',
     join_cta: 'Join the next cohort',
+    work_cta: 'Work with me',
     ask: 'Ask me a question',
     signup: 'Sign up',
     panel_title: 'Three labs',
@@ -65,7 +66,7 @@ const STRINGS = {
     ],
     write: 'Написать мне',
     see_programs: 'Смотреть программы',
-    mail_subject: { consulting: 'Консалтинг', mentoring: 'Менторинг', programs: 'Программы' },
+    mail_subject: { consulting: 'Консалтинг', mentoring: 'Менторинг', programs: 'Программы', company: 'Программа для компании' },
     contact: {
       title: 'Давайте поговорим',
       lede: 'Расскажите, над чем работаете: продукт, который хочет сделать ваша компания, команда, которая хочет работать с агентами, или собственный проект. Пишите на почту, в WhatsApp или Telegram, и мы подберём подходящий формат.',
@@ -82,6 +83,7 @@ const STRINGS = {
     menu: 'Меню',
     contacts: 'контакты',
     join_cta: 'Записаться в поток',
+    work_cta: 'Работать со мной',
     ask: 'Задать вопрос',
     signup: 'Записаться',
     panel_title: 'Три лаборатории',

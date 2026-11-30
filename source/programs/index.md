@@ -1,7 +1,7 @@
 ---
 title: Programs
-seo_title: "AI labs for people who don’t code — Gleb Kalinin"
-description: "Goal-Driven AI, Claude Code Lab and Goal-Driven Design: small groups, live online sessions, 4–8 weeks of practice on your own tasks. Leave with a working tool."
+seo_title: "AI labs and company programs — Gleb Kalinin"
+description: "Small-group AI labs for people who don’t code, and programs built for companies around their team, tools and real problems."
 layout: programs
 lang: en
 home_style: true
@@ -13,8 +13,24 @@ og_image_alt: "Gleb Kalinin: learning to work with AI through meaningful practic
 # source/_data/redesign.yml. Russian page: source/ru/programs/index.md.
 # Page header (HTML allowed in intro).
 header:
-  title: "Three small-group AI labs for people who don’t code"
-  intro: "Goal-Driven AI, Claude Code Lab and Goal-Driven Design run for four to eight weeks. A small group meets live online, works on its own tasks between sessions, and has a support chat and assistant bots. The labs are for founders, product people, designers, analysts and lawyers rather than developers, and each ends with a working tool or product of your own."
+  title: "AI labs for people, programs built for companies"
+  labs_title: "Open labs for individuals"
+  intro: "I run small-group labs where founders, product people, designers, analysts and lawyers learn to work with AI agents on their own tasks: Goal-Driven AI, Claude Code Lab and Goal-Driven Design, four to eight weeks each, live online. For companies I build the same kind of program around your team, your tools and the problems you actually have."
+
+# "For companies" block under the header (offer partial: intro, two buttons,
+# three points). The header and nav "Work with me" buttons jump here.
+companies:
+  title: "Programs for companies"
+  intro: "I build a program for your team on the same approach as the labs, run on your tools, your data and the problems you actually have. Your people leave with agent workflows they use every day and the judgment to keep improving them."
+  cta_text: "Email me about your team"
+  cta2_text: "Message me on WhatsApp"
+  items:
+    - title: "We start from your team’s work"
+      text: "A call about where your team loses time and where AI could help. I look at the tasks, tools and constraints before proposing a program."
+    - title: "A program around your tasks"
+      text: "Live sessions where your team works on its own cases, with support between sessions. Length, pace and group mix depend on what you need."
+    - title: "What stays with your team"
+      text: "Working agent workflows, the skills and prompts behind them, and people who know where an agent helps and where the decision stays with them."
 
 gallery:
   title: "How it works"
