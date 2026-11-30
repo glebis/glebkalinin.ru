@@ -104,7 +104,7 @@ timeline:
     note: "twenty-five years in IT, most of it hands-on. Later: CPO Ozon.travel, Chief of Content Ostrovok, Tsentsiper."
   - when: "2022"
     what: "First AI labs"
-    note: "began teaching knowledge management and AI agents. 350+ practitioners since."
+    note: "began teaching knowledge management and AI agents. 500+ practitioners since."
   - when: "2024"
     what: "AGENCY community"
     note: "~150 builders arguing about how AI should actually work. Tool Building Ape channel grows past 1,800."
@@ -119,18 +119,158 @@ timeline:
     note: "the infrastructure ships itself; the desk lights beat with a heart; the community engine begins to listen."
 
 labs:
-  - name: "Salience"
-    desc: "8 weeks building your own Personal OS — agents running on your data, memory, and context. Telegram agents, voice interfaces, data lakes, skills, MCP."
-    meta: "Cohort 1, March 2026 · live + async · 180+ active members"
-    link: "https://salience.glebkalinin.com"
+  # Program types shown on the homepage "Cohort programs" block. Narrative
+  # prose only (Gleb: no lists). No dates or prices here: each link goes to
+  # the program's own site with the next cohort.
+  - name: "Goal-Driven AI"
+    meta: "goal-driven-ai.salient.community"
+    link: "https://goal-driven-ai.salient.community/"
+    theme: riso
+    slides:
+      - type: cover
+        title: "Make AI work on <em>your goals</em>"
+        images: ["/images/programs/riso-crescent.webp", "/images/programs/riso-red.webp"]
+      - type: steps
+        title: "One task, from goal to working tool"
+        items:
+          - "Choose a meaningful goal"
+          - "Build useful context"
+          - "Design repeatable workflows"
+          - "Prototype an agent or tool"
+          - "Improve reliability"
+          - "Demonstrate and iterate"
+      - type: sessions
+        title: "From the last cohort"
+        items:
+          - "Obsidian as external memory for agents"
+          - "Anonymising a PDF, from one task to a reusable skill"
+          - "Editing Reels from rehearsal footage"
+          - "Watching for open calls with deep research"
+      - type: cover
+        title: "Leave with a working solution, and the skills to improve it"
+        images: ["/images/programs/riso-red-triangle.webp", "/images/programs/riso-black-square.webp"]
+    body:
+      - "Most people meet AI as a catalogue of features and a stream of demos, and end up with a dozen half-tried tools and nothing that sticks. Goal-Driven AI turns that around. You start from something you actually want to change in your work or life, and the tools come second: chosen because they serve that goal, and swapped out the moment something better appears. What you leave with is not a particular app but a habit of deciding what you want, what AI should do for you, and what stays your call."
+      - "The program follows the path a real task takes. First you choose a goal worth the effort and draw the boundaries for AI around it. Then you gather the context it needs, from your notes, documents and research, and learn to check what comes back. A first success becomes a repeatable workflow or a reusable skill, then a small agent or tool, and finally you add the human review and safeguards that make it something you can rely on. Every step ends with a working piece you can show, so the program closes with a demonstration of what works and an honest look at what doesn't."
+      - "In practice, most of the time goes to participants' own tasks, worked on live, with short explanations only when they help. We deliberately compare approaches across different tools and models, so you learn the process rather than one vendor's interface. Between sessions there are recordings, a shared knowledge base, and a companion that helps you plan your next step around your goal and review your own conversations with an agent. You don't need to know how to program."
   - name: "Claude Code Lab"
-    desc: "7 weeks using Claude Code as your AI workhorse: agents, MCP & skills, deployment, real products. Most participants aren't developers."
-    meta: "Next cohort April 2026 · Zoom, Mon & Wed · 100+ alumni"
-    link: "https://claude.salient.community"
+    meta: "claude.salient.community"
+    link: "https://claude.salient.community/"
+    theme: terminal
+    slides:
+      - type: steps
+        title: "How we approach a problem"
+        items:
+          - "Describe the outcome, not the tool"
+          - "Give the agent your context"
+          - "Check what comes back"
+          - "Keep what worked as a skill"
+      - type: steps
+        title: "From a one-off chat to a workflow"
+        items:
+          - "A task you keep repeating"
+          - "A conversation that solves it once"
+          - "A written process the agent can follow"
+          - "A skill that runs it again tomorrow"
+      - type: steps
+        title: "What the lab covers"
+        items:
+          - "Working with documents and data"
+          - "Packaging repeated work into skills"
+          - "Connecting APIs and MCP servers"
+          - "Deploying what you build"
+      - type: steps
+        title: "How each week is built"
+        items:
+          - "A real case, taken apart"
+          - "Live building on participants' own problems"
+          - "Your project, carried forward in between"
+          - "Show what changed, and what didn't"
+      - type: quote
+        text: "Before the lab, it was ChatGPT in a browser. Afterward, Claude Code every day, my own skill, automated tasks."
+        cite: "Alexey, Claude Code Lab 03"
+      - type: quote
+        text: "I stopped being afraid of big tasks."
+        cite: "Olga K., Claude Code Lab 05"
+    body:
+      - "Claude Code is usually described as a tool for programmers. In the lab we treat it as a general-purpose agent that can work with almost anything on your computer: it reads and writes files, runs commands, processes data, builds prototypes and connects to other services. Seen that way, it becomes an everyday colleague for product managers, analysts, designers, lawyers and founders, and they are who the lab is for."
+      - "Tools change too quickly to be worth memorising, so the lab teaches the thinking that lasts: how to break a problem down, how to give an agent the right context, and how to check what it hands back. The material moves from first conversations with the agent to working with documents and data, then to packaging repeated work into skills, connecting external services and deploying what you build, and it ends with a product of your own."
+      - "Every idea is shown live rather than on slides, and you are encouraged to work alongside us on your own project. Theory sessions take apart real cases and what made them work; practice sessions are live coding, where we solve participants' actual problems together. Short demo videos and recordings fill the gaps in between. Most participants are not developers, and the aim is not to turn them into one, but to make problems they would never have started feel within reach."
   - name: "Goal-Driven Design"
-    desc: "A cohort crash course in designing with AI — judgment first, tools second. Build work that is unmistakably yours."
-    meta: "Starts July 20 · 8–15 builders · with Yulia Katan"
-    link: "https://ai-design.salient.community"
+    meta: "ai-design.salient.community"
+    link: "https://ai-design.salient.community/"
+    theme: glow
+    slides:
+      - type: statement
+        text: "The look is downstream of the <em>goal</em>"
+      - type: steps
+        title: "Functionality is free, so everything looks the same"
+        items:
+          - "The same gradient hero"
+          - "The same rounded cards"
+          - "The same purple SaaS palette"
+          - "The same Inter on everything"
+      - type: steps
+        title: "Impact first, form follows"
+        items:
+          - "The goal"
+          - "The job"
+          - "The build"
+          - "The taste"
+          - "Ship"
+      - type: video
+        title: "Course demo: what the lab&rsquo;s visual workflow produces"
+        alt: "Course demo reel: black-and-white engraved images made with the lab's visual workflow"
+        src: "/images/gdd/gdd-course-demo.mp4"
+        poster: "/images/gdd/gdd-course-demo-poster.jpg"
+        width: 480
+        height: 854
+    body:
+      - "Now that AI can produce a working interface in minutes, everything starts to look the same. What sets a product apart is understanding what people need and the taste that makes it feel considered, and both of those stay human. Goal-Driven Design is a lab for designing with AI around that judgment: the look is downstream of the goal."
+      - "The lab follows one method in a fixed order: name the goal and the constraint that protects it, find the job the product is hired to do, build it, apply taste, and ship. The tools are interchangeable; the order is not. Along the way your taste turns into written rules any tool can follow, your brand becomes a design file that drives a real interface, and quality checks hold every draft to a bar you have set yourself."
+      - "In practice, each week pairs theory with practice, and the balance leans towards building: a framework and a live demo, then hands-on time on your own project, never a long lecture. The group stays small enough for real peer review and show-and-tell, and you finish with a shipped product at a live link and a pitch built from the same design system."
+
+
+# Participant quotes under the cohort programs. Taken from the program
+# sites (claude.salient.community, ai-design.salient.community,
+# goal-driven-ai.salient.community); keep the wording as published there.
+quotes:
+  - text: "There's simply no boundary anymore of what you can't do."
+    name: "Mikhail"
+    note: "Claude Code Lab"
+  - text: "I still cannot quite believe it: my grown son says no one would believe his mother codes at 3 a.m. and sends him terminal commands."
+    name: "Anna B."
+    note: "runs a 20-year printing business, no code background"
+  - text: "Claude Code is somehow permanently in my context window now. All day, whenever I hit a task, I ask: can I do this with Claude Code?"
+    name: "Ulyana S."
+    note: "HR, built a scoring dashboard"
+  - text: "The huge positive that Claude Code brought back into my life is this state of flow, where you're constantly building something."
+    name: "Claude Code Lab participant"
+    note: "cohort 02"
+  - text: "It one-shot a working prototype we now show to clients and investors, and they go: wow, what is this, how cool does it look."
+    name: "Mikhail B."
+    note: "production studio"
+  - text: "I recommended the course to my colleagues. I never felt that vibe you get all over the internet from people selling AI courses."
+    name: "Anton K."
+    note: "Claude Code Lab"
+  - text: "I work in art and I'm far from technical work. With Claude Code, I launched my first website page. It turned out not to be scary at all."
+    name: "Yulia K."
+    note: "artist"
+  - text: "One day theory, the next day we just had to build something. Doing it as a group was definitely worth it."
+    name: "Anna K."
+    note: "Claude Code Lab"
+  - text: "One of the jury members told me she now wants to start vibe-coding too. A side effect I did not plan for."
+    name: "Darya K."
+    note: "founder, built a pitch jury portal"
+  - text: "What used to scare me and felt like a barrier has largely stopped being a barrier. With this tool, you no longer have to be afraid."
+    name: "Claude Code Lab participant"
+    note: "cohort 02"
+  - text: "The right keywords, from which the right tooling follows. I don't regret a single second of what I paid for."
+    name: "George Y."
+    note: "product design lead, 24 years in design"
+  - text: "The main feeling I am left with is that I can do more. I just do not yet know what, or how."
+    name: "Liubov O."
+    note: "built a Google Ads analyst agent"
 
 communities:
   - name: "Salient Community"

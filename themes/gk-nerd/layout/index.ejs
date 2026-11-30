@@ -1,22 +1,24 @@
-<%# Homepage — AI-first product builder. Products come from source/_data/products.yml;
-    "how I build" is one real day The story is a single real day (source/_data/day.yml),
-    rendered by the React + ui-sdk island in /homepage-app (built to /home-app/).
-    Everything inside #day-app below is the no-JS / SEO fallback; the island
-    replaces it on load. Projects come from source/_data/redesign.yml. %>
+<%# Homepage — what Gleb sells, in order: consulting for companies, cohort
+    programs, mentoring, products, then the method behind it (Humane Agentic
+    Design). Products: source/_data/products.yml. Programs and communities:
+    source/_data/redesign.yml. (The "one real day" island in /homepage-app
+    is no longer shown here.) Consulting, mentoring, programs, products,
+    Humane and communities render through _partial/home/, which /ru/
+    (home-ru.ejs) shares with its Russian copy. %>
 
 <% const d = (site.data && site.data.redesign) || {}; %>
-<% const day = (site.data && site.data.day) || { beats: [] }; %>
-<% const beats = (day.beats || []).filter(function (b) { return !b.draft; }); %>
 
 <!-- =================== NAV =================== -->
 <nav class="home-nav" aria-label="Main">
   <a href="#top" class="wordmark">Gleb Kalinin</a>
   <div class="nav-links">
+    <a href="#consulting">consulting</a>
+    <a href="#cohorts">cohorts</a>
+    <a href="#mentoring">mentoring</a>
     <a href="#products">products</a>
-    <a href="#day">how I build</a>
-    <% if (((site.data.media||{}).photos||[]).length || ((site.data.media||{}).videos||[]).length) { %><a href="#work">photo + video</a><% } %>
-    <a href="#labs">labs</a>
-    <a href="/mentoring/">mentoring</a>
+    <a href="#humane">method</a>
+    <a href="#about">about</a>
+    <a href="/ru/" lang="ru" hreflang="ru">по-русски</a>
   </div>
   <div class="nav-actions">
     <a href="#contact" class="nav-cta">Work with me</a>
@@ -27,82 +29,93 @@
 <!-- =================== HERO =================== -->
 <header id="top" class="home-hero">
   <div class="hero-copy">
-    <h1 class="st-hero">I build AI-first products, and use them every day</h1>
-    <p>Products where agents do real work and people stay in charge: the agent shows its evidence, asks before it acts, and leaves the decision with you. I design them, build them, and run my own day on them.</p>
-    <p>Clients bring me an AI product to get from idea to working software. In my labs I teach the same method to teams.</p>
+    <h1 class="st-hero">I help companies and people work well with AI</h1>
+    <p>I build with AI agents every day, and I bring that practice to companies that want AI to do real work, to cohorts that learn it together, and to people who want a mentor alongside them.</p>
+    <p>My background is product, design and psychology, so the question I start with is always the same: what should the person on the other side be able to do, and stay in charge of?</p>
     <div class="hero-actions">
       <a href="#contact" class="cta-primary">Work with me</a>
-      <a href="#products" class="cta-ghost">See what I&rsquo;ve shipped ↓</a>
+      <a href="#consulting" class="cta-ghost">What I offer ↓</a>
     </div>
   </div>
   <div class="hero-visual" id="graph">
     <div class="vault-graph-container" id="vault-graph-container"></div>
-    <p class="hero-caption">the vault this day wrote into &mdash; drag to rotate, click a node</p>
+    <p class="hero-caption">my notes as a graph &mdash; drag to rotate, click a node</p>
   </div>
 </header>
 
+<!-- =================== CONSULTING =================== -->
+<%- partial('_partial/home/offer', { id: 'consulting', c: {
+  title: 'Consulting for companies',
+  intro: 'For teams that want AI to do real work in their product or their operations, not another demo. I work with you from the first question to something running, and I leave your team able to carry it on.',
+  cta_text: 'Talk about your project', cta_href: '#contact', cta_class: 'cta-primary',
+  items: [
+    { title: 'AI products, from idea to working software', text: 'We frame the job the product should do, prototype the cheapest useful version, test it with real people, and build what holds up.' },
+    { title: 'Agents in your team&rsquo;s daily work', text: 'We pick the recurring work that costs your team the most, turn it into agent workflows with the right context and checks, and decide where people must approve.' },
+    { title: 'Product and design judgment', text: 'A second pair of eyes on an AI product: what it asks of people, where it guesses instead of asking, and what to fix first.' }
+  ] } }) %>
+
+<!-- =================== COHORTS =================== -->
+<%- partial('_partial/home/programs', { id: 'cohorts', c: {
+  title: 'Cohort programs',
+  intro: [
+    'Small groups that learn by building over several weeks: live sessions, practice on your own project between them, and a group that gives you honest feedback. Over 500 people have taken part since 2022, and most of them aren&rsquo;t developers. Week one: &ldquo;I can&rsquo;t code.&rdquo; Week four: shipping working products.',
+    'Every program follows the same approach, which I call Goal-Driven AI. We don&rsquo;t start from a catalogue of AI features. We start from a goal you actually have, decide where an agent can help and where your own judgment has to stay in charge, and take a small step you can check. Then we look at where it failed and take the next one. Tools change every month, so they stay interchangeable; the order of the work is what lasts.'
+  ],
+  quotes_title: 'What participants say', quotes_more: 'Show all {n}', quotes_less: 'Show less' },
+  labs: d.labs, quotes: d.quotes,
+  t: { deck: 'a few slides from the program', of: 'of', show: 'Show slide', open_quote: '&ldquo;', close_quote: '&rdquo;' } }) %>
+
+<!-- =================== MENTORING =================== -->
+<%- partial('_partial/home/offer', { id: 'mentoring', c: {
+  title: 'One-to-one mentoring',
+  intro: 'For one person and one project you keep coming back to. We start from something you care about, not from &ldquo;I should learn AI&rdquo;, and do part of the work together in the session.',
+  cta_text: 'How mentoring works →', cta_href: '/mentoring/', cta_class: 'cta-ghost',
+  items: [
+    { title: 'We follow your interest', text: 'Writing, research, your notes, a prototype or a task that takes more effort than it deserves. It can be small or ambitious.' },
+    { title: 'We work on the real thing', text: 'We open your material, try an approach and see what happens. Between meetings you try it in your own work, and we look at what changed.' },
+    { title: 'You don&rsquo;t need a technical background', text: 'Only some willingness to experiment. I draw on product work, psychology and coaching as much as on the tools.' }
+  ] } }) %>
+
 <!-- =================== PRODUCTS =================== -->
-<% const products = ((site.data && site.data.products) || {}).products || []; %>
-<% const productNames = products.map(function (p) { return p.name.toLowerCase(); }); %>
-<% if (products.length) { %>
-<section id="products" class="workbench-section products-section">
-  <div class="home-container">
-    <div class="section-intro">
-      <h2 class="vf-bloom">What I&rsquo;ve shipped</h2>
-      <p>Each one started as a real problem, mine or a client&rsquo;s. With each, I note the product decision that mattered most, because that&rsquo;s the part an agent can&rsquo;t make for you.</p>
-    </div>
-    <div class="grid-2 product-grid">
-      <% products.forEach(function (p) { %>
-        <article class="fx-card product-card">
-          <p class="kind"><%= p.kind %></p>
-          <h3><% if (p.link) { %><a href="<%= p.link %>"<% if (!p.link.startsWith('#')) { %> target="_blank" rel="noopener"<% } %>><%= p.name %></a><% } else { %><%= p.name %><% } %></h3>
-          <p class="desc"><%= p.what %></p>
-          <p class="decision"><strong>Decision:</strong> <%= p.decision %></p>
-          <% if (p.proof) { %><p class="meta"><%= p.proof %></p><% } %>
-        </article>
-      <% }); %>
-    </div>
-  </div>
-</section>
-<% } %>
+<%- partial('_partial/home/products', { c: {
+  title: 'Products',
+  intro: 'Things I&rsquo;ve built for clients and for myself. With each, the product decision that mattered most, because that&rsquo;s the part an agent can&rsquo;t make for you.',
+  decision_label: 'Decision:' },
+  products: ((site.data && site.data.products) || {}).products || [] }) %>
 
-<!-- =================== THE DAY =================== -->
-<main id="day" class="day-section">
-  <div class="section-intro">
-    <h2 class="vf-bloom">How I build: one real day</h2>
-    <p>The products above come out of a working day like this one: <strong><%= day.weekday %>, 15&nbsp;November&nbsp;2026</strong>, <%= day.place %>, taken from the logs with private details left out. <%= beats.length %> moments in 24 hours. Blue marks an agent working on its own; the rest is me, or the two of us together. Drag the clock, press play, or ask the agent on the right.</p>
-  </div>
+<!-- =================== HUMANE AGENTIC DESIGN =================== -->
+<%- partial('_partial/home/humane', { c: {
+  title: 'Humane Agentic Design',
+  intro: 'The method I use in all of the above, published as open-source skills any AI agent can use. Most agent work starts with a request and ends with a screen. Humane makes the space in between visible, so the person on the other side stays the point of the work.',
+  steps: [
+    { title: 'Start with a person in a situation', text: 'Not with a component. Name the job they are trying to get done, the evidence you have, and the question that is still open.' },
+    { title: 'Make the cheapest useful answer', text: 'A sketch, a clickable prototype or a small working page, only as detailed as the question needs, before effort hardens into a polished guess.' },
+    { title: 'Give the interface rules that travel', text: 'Type, language, layout and imagery, with the reasons behind them, so the next person and the next agent can keep them.' },
+    { title: 'Walk it as a person would', text: 'Try the real task step by step, keep evidence apart from inference, and say plainly what is still unknown.' },
+    { title: 'Leave a trace', text: 'What changed, what improved, and what the next question should be.' }
+  ],
+  quote: 'I don&rsquo;t think empathy can become algorithmic, but it can be taught.',
+  aside: [
+    'Humane comes from my product and service design practice, my work as an artist and, lately, as a developer. It takes language, visual judgment and the lived situation of the person seriously. The judgment stays human: the agent does the legwork, and people decide.',
+    'We practise it with real product questions in <a href="https://ai-design.salient.community/" target="_blank" rel="noopener">Goal-Driven Design</a>.'
+  ],
+  links: '<a href="https://humane.salient.community/" target="_blank" rel="noopener">The method and all skills ↗</a> · <a href="https://github.com/glebis/humane-agentic-design" target="_blank" rel="noopener">Open source on GitHub ↗</a>' } }) %>
 
-  <div id="day-app" data-fallback>
-    <ol class="day-fallback">
-      <% beats.forEach(function (b) { %>
-        <li>
-          <time datetime="<%= day.date %>T<%= b.at %>"><%= b.at %></time>
-          <strong><%= b.title %></strong>
-          <p><%= b.body %></p>
-        </li>
-      <% }); %>
-    </ol>
-  </div>
-  <script type="application/json" id="day-data"><%- JSON.stringify(day).replace(/</g, '\\u003c') %></script>
-</main>
-
-<!-- =================== WHAT RAN IT =================== -->
-<section id="organs" class="workbench-section">
-  <div class="home-container">
-    <div class="section-intro">
-      <h2 class="vf-bloom">What else ran that day</h2>
-      <p>Smaller tools and experiments from the same workbench. Each started as a scene I wanted to live in and became software I use every day. Most of it is open.</p>
-    </div>
-    <div class="grid-3">
-      <% (d.chapters || []).filter(function (ch) { return productNames.indexOf(String(ch.project).toLowerCase()) === -1; }).forEach(function (ch) { %>
-        <a class="fx-card workbench-card organ-card" href="<%= ch.link %>" target="_blank" rel="noopener">
-          <p class="kind"><%= ch.project %></p>
-          <h3><%= ch.tagline %></h3>
-          <p class="desc"><%= ch.real %></p>
-          <p class="meta"><%= ch.linkLabel %> ↗</p>
-        </a>
-      <% }); %>
+<!-- =================== ABOUT =================== -->
+<section id="about" class="labs-section about-section">
+  <div class="home-container about-split">
+    <figure class="about-photo">
+      <img src="/images/2026-gleb-kalinin-portrait.jpg" alt="Gleb Kalinin, colour portrait in black glasses and a mauve T-shirt against a dark background" width="1080" height="810" loading="lazy" decoding="async">
+      <figcaption class="about-social"><a href="https://www.linkedin.com/in/glebkalinin/" target="_blank" rel="noopener">LinkedIn ↗</a> · <a href="https://github.com/glebis" target="_blank" rel="noopener">GitHub ↗</a></figcaption>
+    </figure>
+    <div class="about-text">
+      <h2 class="vf-bloom">About me</h2>
+      <p>I&rsquo;m Gleb Kalinin. I live in Berlin, build products with AI agents and use them every day myself. I work with companies, run cohort programs and mentor people one to one.</p>
+      <p>I&rsquo;ve worked on internet products since 2001. I was Chief Product Officer at OZON.travel, led content at Ostrovok, designed new services for Russian Post at Tsentsiper, and co-founded a neighbourhood network, Lokolo. I&rsquo;ve worked independently since 2020, with startups and companies on AI and mental health products. For most of those years I was a product person who worked alongside developers. Over the last two years I have become a developer as well, and building now takes most of my day: I run my own assistants on Telegram with <a href="https://github.com/glebis/pibot" target="_blank" rel="noopener">pibot</a>, publish open-source tools such as <a href="https://cenno.salient.community/" target="_blank" rel="noopener">cenno</a> and the Humane Agentic Design skills, and I&rsquo;m building <a href="https://workroom.salient.community/" target="_blank" rel="noopener">Workroom</a>, a shared research space for people and agents.</p>
+      <p>I started teaching in 2022, with labs on personal knowledge management and AI agents. More than 500 people have taken part since, most of them not developers, across Claude Code Lab, Goal-Driven AI, Goal-Driven Design and Salience, an eight-week lab on building a personal operating system. The moment I enjoy most is when someone who called themselves non-technical in the first week ships their first automation or product, and starts to see themselves differently. Everything I teach I have tried on my own work first. Since 2024 I have also hosted AGENCY, a Russian-speaking community of about 150 people who build with AI.</p>
+      <p>Mentoring grew out of my coaching practice: I&rsquo;m an ICF-certified coach and spent years helping experts and founders move from thinking about an idea to a prototype and first results. Today a one-to-one usually starts from a project the person actually cares about. We work on the real thing together in the session, and between meetings they try it in their own work. What I watch for is whether they return to the project and trust themselves to continue without me.</p>
+      <p>Alongside product and technology, I&rsquo;ve spent years in psychology, coaching, mindfulness practice and photography. That is why, with AI, I start from the person: what they should be able to do, and where the decision should stay theirs.</p>
+      <p class="about-links"><a href="/mentoring/">How mentoring works</a> · <a href="/bio/">Artist bio</a></p>
     </div>
   </div>
 </section>
@@ -167,111 +180,16 @@
 </section>
 <% } %>
 
-<!-- =================== HUMANE AGENTIC DESIGN =================== -->
-<%# Skill pack + plugin set that powers the design method behind this site.
-    Source: https://humane.salient.community/ — six core skills + install commands. %>
-<section id="humane" class="labs-section humane-section">
-  <div class="home-container">
-    <div class="section-intro">
-      <h2 class="vf-bloom">Put a design method next to your agent</h2>
-      <p>Humane Agentic Design turns a real product question into evidence, a prototype, a tested interface, a next learning step &mdash; and, when the work is ready, a final product. The interface is the last thing the agent sees. Seventeen skills that teach your agent to design like a person who has shipped things.</p>
-    </div>
-    <div class="grid-3">
-      <article class="fx-card">
-        <p class="kind">Step 1</p>
-        <h3>Setup</h3>
-        <p class="desc">Install the skill pack, point it at a real product question, and the rest of the workflow can begin. The first move is always the boring one.</p>
-        <p class="meta">foundation · installs in 30 seconds</p>
-      </article>
-      <article class="fx-card">
-        <p class="kind">Step 2</p>
-        <h3>Jobs to be done</h3>
-        <p class="desc">Ground the work in the job a real person is trying to get done. Without this, the agent ships features that satisfy nobody &mdash; including itself.</p>
-        <p class="meta">evidence before artifacts</p>
-      </article>
-      <article class="fx-card">
-        <p class="kind">Step 3</p>
-        <h3>Prototype</h3>
-        <p class="desc">Make the future real enough to use. The fiction earns its keep the day it compiles &mdash; and only a working prototype tells you which fiction survives contact.</p>
-        <p class="meta">fiction → function</p>
-      </article>
-      <article class="fx-card">
-        <p class="kind">Step 4</p>
-        <h3>Walkthrough</h3>
-        <p class="desc">Drive a real person through the thing you just built. Watch where they hesitate, where they reach for controls that aren&rsquo;t there, where the system goes quiet.</p>
-        <p class="meta">observation over opinion</p>
-      </article>
-      <article class="fx-card">
-        <p class="kind">Step 5</p>
-        <h3>Design tokens</h3>
-        <p class="desc">A shared vocabulary of color, type, spacing, and radius that every other skill can read. Tokens are how a team agrees on what feels right.</p>
-        <p class="meta">the grammar of taste</p>
-      </article>
-      <article class="fx-card">
-        <p class="kind">Step 6</p>
-        <h3>Review</h3>
-        <p class="desc">One consolidated verdict across structure, copy, usability, and contrast &mdash; not five reports you have to reconcile. Evidence locators, not vibes.</p>
-        <p class="meta">ranked by user impact</p>
-      </article>
-    </div>
-
-    <div class="humane-install">
-      <h3 class="vf-bloom">Install the pack</h3>
-      <p>Two commands. Works in Claude Code and Cursor. The agent gains seventeen skills; you gain a design method.</p>
-      <div class="install-cmds">
-        <code class="install-cmd"><span class="install-label">npx</span> skills add glebis/humane-agentic-design</code>
-        <code class="install-cmd"><span class="install-label">/plugin</span> marketplace add glebis/humane-agentic-design</code>
-      </div>
-      <a class="cta-ghost humane-cta" href="https://humane.salient.community/" target="_blank" rel="noopener">Read the full skill pack ↗</a>
-    </div>
-  </div>
-</section>
-
-<!-- =================== LABS =================== -->
-<section id="labs" class="labs-section">
-  <div class="home-container">
-    <div class="section-intro">
-      <h2 class="vf-bloom">Want a day like this?</h2>
-      <p>The hard part of working with AI isn&rsquo;t technical &mdash; it&rsquo;s unlearning what you think is impossible. Week one: &ldquo;I can&rsquo;t code.&rdquo; Week four: shipping working products. Over 350 people have gone through my labs, and most of them aren&rsquo;t developers.</p>
-    </div>
-    <div class="grid-3">
-      <% (d.labs || []).forEach(function(lab) { %>
-        <div class="fx-card lab-card">
-          <h3><%= lab.name %></h3>
-          <p class="desc"><%= lab.desc %></p>
-          <p class="meta"><%= lab.meta %></p>
-          <a class="lab-link" href="<%= lab.link %>" target="_blank" rel="noopener">Join the lab →</a>
-        </div>
-      <% }); %>
-    </div>
-    <blockquote class="quote">
-      <p>&ldquo;There&rsquo;s simply no boundary anymore of what you can&rsquo;t do.&rdquo;</p>
-      <cite>&mdash; Mikhail, lab participant</cite>
-    </blockquote>
-  </div>
-</section>
-
 <!-- =================== COMMUNITY =================== -->
-<section id="community" class="community">
-  <div class="home-container">
-    <h2 class="vf-bloom">Nobody imagines the future alone</h2>
-    <p class="lede">The labs produced something I didn&rsquo;t plan for: rooms full of people who kept building after the sessions ended. These are the rooms.</p>
-    <div class="grid-2">
-      <% (d.communities || []).forEach(function(c) { %>
-        <a class="community-card" href="<%= c.link %>" target="_blank" rel="noopener">
-          <span class="c-name"><%= c.name %></span>
-          <span class="c-desc"><%= c.desc %></span>
-          <span class="c-size"><%= c.size %></span>
-        </a>
-      <% }); %>
-    </div>
-  </div>
-</section>
+<%- partial('_partial/home/community', { c: {
+  title: 'Communities I run',
+  lede: 'The cohorts left behind groups of people who kept building after the sessions ended.' },
+  communities: d.communities }) %>
 
 <!-- =================== FOOTER (homepage closing) =================== -->
 <footer id="contact" class="home-footer">
-  <h2 class="vf-bloom">Have an AI product to build?</h2>
-  <p class="lede">Tell me what it should do for the people who&rsquo;ll use it. I&rsquo;ll help you get it from the first question to working software. Teams who want to learn the method can join a lab.</p>
+  <h2 class="vf-bloom">Let&rsquo;s talk</h2>
+  <p class="lede">Tell me what you&rsquo;re working on: a product your company wants to build, a team that wants to work with agents, or a project of your own. Write on Telegram or WhatsApp and we&rsquo;ll find the right format.</p>
   <div class="socials">
     <a href="https://t.me/glebkalinin">Telegram ↗</a>
     <% if (theme.whatsapp) { %>
@@ -283,6 +201,7 @@
   </div>
   <div class="legal">
     <address class="legal-copyright">© <%= new Date().getFullYear() %> Gleb Kalinin · Berlin, Germany</address>
+    <a href="/ru/" lang="ru" hreflang="ru">По-русски</a>
     <a href="/impressum/">Impressum</a>
   </div>
 </footer>

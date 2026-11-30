@@ -1,0 +1,21 @@
+<%# An offer block (consulting, mentoring): intro with one CTA on the left,
+    three short points on the right. Shared by index.ejs and home-ru.ejs.
+    Params: id, c {title, intro, cta_text, cta_href, cta_class, items[{title, text}]}.
+    All copy is HTML. %>
+<section id="<%= id %>" class="labs-section offer-section">
+  <div class="home-container offer-split">
+    <div class="section-intro">
+      <h2 class="vf-bloom"><%- c.title %></h2>
+      <p><%- c.intro %></p>
+      <a class="<%= c.cta_class || 'cta-primary' %> offer-cta" href="<%= c.cta_href %>"><%- c.cta_text %></a>
+    </div>
+    <ul class="offer-list">
+      <% (c.items || []).forEach(function (it) { %>
+      <li>
+        <h3><%- it.title %></h3>
+        <p><%- it.text %></p>
+      </li>
+      <% }); %>
+    </ul>
+  </div>
+</section>
