@@ -7,7 +7,7 @@ lang: en
 home_style: true
 home_scripts: true
 og_image: /images/og/og-home-en-v2.png
-og_image_alt: "Gleb Kalinin: learning to work with AI through meaningful practice, with his portrait"
+og_image_alt: "Gleb Kalinin: learning to work with AI through meaningful practice, with a portrait"
 
 # Section copy (intro and pullquote are HTML). Labs and quotes:
 # source/_data/redesign.yml. Russian page: source/ru/programs/index.md.
