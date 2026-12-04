@@ -7,7 +7,7 @@ lang: ru
 home_style: true
 home_scripts: true
 og_image: /images/og/og-home-ru-v2.png
-og_image_alt: "Глеб Калинин: учимся работать с ИИ через осмысленную практику. Портрет, в продуктах с 2001 года, учит работе с ИИ с 2022-го, и три лаборатории: Goal-Driven AI, Claude Code Lab, Goal-Driven Design"
+og_image_alt: "Глеб Калинин: учимся работать с ИИ через осмысленную практику, с портретом"
 
 # Section copy. Labs and quotes: source/_data/programs_ru.yml.
 # Page header (HTML allowed in intro).

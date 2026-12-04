@@ -5,7 +5,7 @@ lede: "Я веду программы, в которых небольшие г�
 layout: home-ru
 seo_title: Глеб Калинин — программы по работе с ИИ
 og_image: /images/og/og-home-ru-v2.png
-og_image_alt: "Глеб Калинин: учимся работать с ИИ через осмысленную практику. Портрет, в продуктах с 2001 года, учит работе с ИИ с 2022-го, и три лаборатории: Goal-Driven AI, Claude Code Lab, Goal-Driven Design"
+og_image_alt: "Глеб Калинин: учимся работать с ИИ через осмысленную практику, с портретом"
 home_style: true
 home_scripts: true
 lang: ru

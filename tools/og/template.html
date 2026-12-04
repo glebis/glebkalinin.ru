@@ -1,43 +1,29 @@
 <!doctype html>
 <!-- Open Graph card, 1200×630. Filled in and rendered by render.js.
-     Mirrors the homepage hero: the Monaspace Xenon headline on the left,
-     the grey hero panel on the right (portrait, credential line, the three
-     AI labs), the domain with the orange dot underneath. Flat, no grid.
+     The homepage hero headline in Monaspace Xenon on the left, the domain
+     with the orange dot underneath, the portrait in a circle on the right.
+     Flat, no grid.
      Fonts are the site's own: Monaspace v1.101 from jsDelivr for Latin, the
-     self-hosted v1.400 Cyrillic subsets from the theme, Geist from Google
-     Fonts, so no local install is needed. -->
+     self-hosted v1.400 Cyrillic subsets from the theme, so no local install
+     is needed. -->
 <html lang="{{lang}}">
 <head>
 <meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=block" rel="stylesheet">
 <style>
   @font-face { font-family: 'Xenon'; src: url('https://cdn.jsdelivr.net/gh/githubnext/monaspace@v1.101/fonts/webfonts/MonaspaceXenonVarVF%5Bwght,wdth,slnt%5D.woff2') format('woff2'); font-weight: 200 800; }
   @font-face { font-family: 'Neon'; src: url('https://cdn.jsdelivr.net/gh/githubnext/monaspace@v1.101/fonts/webfonts/MonaspaceNeonVarVF%5Bwght,wdth,slnt%5D.woff2') format('woff2'); font-weight: 200 800; }
   @font-face { font-family: 'Xenon'; src: url('../../themes/gk-nerd/source/fonts/gk-mono-cyrillic/GKMonoCyrillic-Xenon-Var.woff2') format('woff2'); font-weight: 200 800; unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
   @font-face { font-family: 'Neon'; src: url('../../themes/gk-nerd/source/fonts/gk-mono-cyrillic/GKMonoCyrillic-Neon-Var.woff2') format('woff2'); font-weight: 200 800; unicode-range: U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
   html, body { margin: 0; }
-  body { width: 1200px; height: 630px; box-sizing: border-box; padding: 64px 64px 64px 80px;
-         background: #f7f7f7; color: #0a0a0a; display: flex; gap: 48px; }
-  .copy { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+  body { width: 1200px; height: 630px; box-sizing: border-box; padding: 64px 80px;
+         background: #f7f7f7; color: #0a0a0a; display: flex; align-items: center; gap: 56px; }
+  .copy { flex: 1; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
   h1 { margin: 0; font-family: 'Xenon', monospace; font-weight: 800; font-variation-settings: 'wght' 800;
        font-size: {{size}}px; line-height: 0.99; letter-spacing: -0.045em; text-wrap: balance; }
   .foot { display: flex; align-items: center; gap: 14px; font: 28px/1 'Neon', monospace; font-weight: 500;
           font-variation-settings: 'wght' 500; color: #3a3a3a; }
   .dot { width: 16px; height: 16px; border-radius: 50%; background: #e0703a; }
-  .panel { flex: none; width: 452px; box-sizing: border-box; padding: 32px; background: #e9e9e9;
-           display: flex; flex-direction: column; justify-content: center; }
-  .person { display: flex; gap: 20px; align-items: center; margin-bottom: 30px; }
-  .person img { width: 104px; height: 104px; object-fit: cover; flex: none; }
-  .person p { margin: 0; font: 20px/1.35 'Geist', sans-serif; color: #444; white-space: nowrap; }
-  .person strong { display: block; margin-bottom: 4px; font: 500 24px/1.2 'Geist', sans-serif; color: #0a0a0a; }
-  .label { font: 600 16px/1 'Neon', monospace; font-variation-settings: 'wght' 600; letter-spacing: 0.06em;
-           text-transform: uppercase; color: #444; padding-bottom: 14px; border-bottom: 1px solid #c9c9c9; }
-  ul { list-style: none; margin: 0; padding: 0; }
-  li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-       padding: 20px 0; border-bottom: 1px solid #c9c9c9; }
-  li:last-child { border-bottom: 0; padding-bottom: 0; }
-  .lab { white-space: nowrap; font: 24px/1.1 'Neon', monospace; font-weight: 600; font-variation-settings: 'wght' 600; letter-spacing: -0.01em; }
-  .weeks { font: 16px/1 'Neon', monospace; font-weight: 600; font-variation-settings: 'wght' 600; color: #555; white-space: nowrap; }
+  .photo { flex: none; width: 340px; height: 340px; border-radius: 50%; object-fit: cover; object-position: 50% 40%; }
 </style>
 </head>
 <body>
@@ -45,13 +31,6 @@
     <h1>{{headline}}</h1>
     <div class="foot"><span class="dot"></span>glebkalinin.com{{path}}</div>
   </div>
-  <div class="panel">
-    <div class="person">
-      <img src="../../source/images/2026-gleb-kalinin-portrait.jpg" alt="">
-      <p><strong>{{name}}</strong>{{credential}}</p>
-    </div>
-    <div class="label">{{panel_title}}</div>
-    <ul>{{labs}}</ul>
-  </div>
+  <img class="photo" src="../../source/images/2026-gleb-kalinin-portrait.jpg" alt="">
 </body>
 </html>

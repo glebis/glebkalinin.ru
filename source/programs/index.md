@@ -7,7 +7,7 @@ lang: en
 home_style: true
 home_scripts: true
 og_image: /images/og/og-home-en-v2.png
-og_image_alt: "Gleb Kalinin: learning to work with AI through meaningful practice. Portrait, product lead since 2001, teaching AI since 2022, and three AI labs: Goal-Driven AI, Claude Code Lab, Goal-Driven Design"
+og_image_alt: "Gleb Kalinin: learning to work with AI through meaningful practice, with his portrait"
 
 # Section copy (intro and pullquote are HTML). Labs and quotes:
 # source/_data/redesign.yml. Russian page: source/ru/programs/index.md.
