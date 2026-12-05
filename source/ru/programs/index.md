@@ -6,8 +6,8 @@ layout: programs
 lang: ru
 home_style: true
 home_scripts: true
-og_image: /images/og/og-home-ru.png
-og_image_alt: "Глеб Калинин: учимся работать с ИИ через осмысленную практику"
+og_image: /images/og/og-home-ru-v2.png
+og_image_alt: "Глеб Калинин: учимся работать с ИИ через осмысленную практику, с портретом"
 
 # Section copy. Labs and quotes: source/_data/programs_ru.yml.
 # Page header (HTML allowed in intro).

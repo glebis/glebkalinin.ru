@@ -12,13 +12,13 @@
   const homeEn = {
     title: 'Gleb Kalinin — learning to work with AI',
     desc: 'I run AI programs where small groups learn on their own tasks: 500+ people since 2022, most not developers, from first steps to real digital products.',
-    alt: 'Gleb Kalinin: learning to work with AI through meaningful practice'
+    alt: 'Gleb Kalinin: learning to work with AI through meaningful practice, with a portrait'
   };
   const seoTitle = page.seo_title || (isHomeEn ? homeEn.title : (page.title || config.title));
   const seoDesc = page.description || (isHomeEn ? homeEn.desc : theme.description);
   const siteName = lang === 'ru' ? 'Глеб Калинин' : config.title;
   const canonical = url.replace(/index\.html$/, '');
-  const ogImage = config.url + (page.og_image || (isHomeEn ? '/images/og/og-home-en.png' : '/img/og-futures-cone.png'));
+  const ogImage = config.url + (page.og_image || (isHomeEn ? '/images/og/og-home-en-v2.png' : '/img/og-futures-cone.png'));
   const ogImageAlt = page.og_image_alt || (isHomeEn ? homeEn.alt : '');
 %>
 <title><%= isHomeEn ? seoTitle : (page.seo_title || (page.title ? (page.title.includes(siteName) ? page.title : page.title + ' — ' + siteName) : siteName)) %></title>
