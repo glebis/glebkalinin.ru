@@ -1,5 +1,29 @@
 <link rel="stylesheet" href="/css/mentoring.css">
 <link rel="stylesheet" href="/mentoring-app/preparation.css">
+<% const sharedStyle = page.home_style === true;
+   const mentoringNav = home_strings(page.lang);
+   const otherMentoring = page.lang === 'ru' ? '/mentoring/' : '/ru/mentoring/';
+   const s = Object.assign({}, mentoringNav, {
+     other_lang: Object.assign({}, mentoringNav.other_lang, { home: otherMentoring }),
+     contact: Object.assign({}, mentoringNav.contact, {
+       lede: page.lang === 'ru' ? 'Покажите, что вы пробовали или с чего хотите начать.' : 'Tell me what you’ve tried or where you’d like to start.'
+     })
+   });
+%>
+<% if (sharedStyle) { %>
+  <%- partial('_partial/home/nav', { s, here: 'mentoring' }) %>
+  <main id="main" class="mentoring-page">
+    <header class="programs-hero home-container">
+      <h1 class="vf-bloom programs-title"><%= page.title %></h1>
+      <p class="programs-lede"><%= page.mentoring_subtitle %></p>
+      <div class="hero-actions">
+        <a class="cta-primary" href="#contact"><%= s.write %> ↓</a>
+        <a class="cta-ghost" href="<%= s.programs %>"><%= s.see_programs %> →</a>
+      </div>
+    </header>
+    <div class="home-container">
+      <div class="page-content mentoring-copy-body">
+<% } else { %>
 <main id="main" class="section page-section">
   <div class="container">
     <nav aria-label="<%= page.lang === 'ru' ? 'Навигация по странице' : 'Page navigation' %>" class="page-content">
@@ -7,6 +31,7 @@
     </nav>
     <header class="section-header"><h1 class="section-title"><%= page.title %></h1></header>
     <div class="page-content">
+<% } %>
       <%- page.content %>
       <% if (page.preparation_prompt) { const ru = page.lang === 'ru'; %>
         <section class="mentoring-preparation" aria-labelledby="preparation-heading">
@@ -20,9 +45,10 @@
           </div>
         </section>
       <% } %>
-      <p><a class="cta-primary" href="https://t.me/<%= theme.telegram %>"><%= page.lang === 'ru' ? 'Написать мне в Telegram' : 'Write to me on Telegram' %></a></p>
+      <% if (!sharedStyle) { %><p><a class="cta-primary" href="https://t.me/<%= theme.telegram %>"><%= page.lang === 'ru' ? 'Написать мне в Telegram' : 'Write to me on Telegram' %></a></p><% } %>
     </div>
   </div>
 </main>
+<% if (sharedStyle) { %><%- partial('_partial/home/contact', { s }) %><% } %>
 <script src="/js/mentoring.js" defer></script>
 <script type="module" src="/mentoring-app/preparation.js"></script>

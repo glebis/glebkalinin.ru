@@ -40,3 +40,36 @@
 .footer-links {
   flex-wrap: wrap;
 }
+
+/* The long-form mentoring page shares the shell and tokens of Programs. */
+.page-home .mentoring-copy-body {
+  max-width: 70ch;
+  margin: 0;
+  padding: 0 0 clamp(56px, 8vw, 104px);
+  color: var(--fg);
+  font-size: clamp(16px, 1.6vw, 18px);
+  line-height: 1.65;
+}
+
+.page-home .mentoring-copy-body p,
+.page-home .mentoring-copy-body li {
+  color: inherit;
+}
+
+.page-home .mentoring-copy-body h2 {
+  margin: clamp(36px, 5vw, 60px) 0 16px;
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-size: clamp(25px, 4vw, 40px);
+  line-height: 1.14;
+  text-wrap: balance;
+}
+
+.page-home .mentoring-copy-body li + li {
+  margin-top: 12px;
+}
+
+.page-home .mentoring-preparation {
+  margin-top: clamp(36px, 5vw, 60px);
+  border-top: 1px solid var(--border);
+}

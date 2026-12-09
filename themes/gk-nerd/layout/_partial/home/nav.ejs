@@ -5,7 +5,7 @@
     works with keyboard and without JS). On the programs page the button
     is "Join the next cohort" and goes to the list of labs. %>
 <% const base = here === 'home' ? '' : s.home; %>
-<% const links = s.nav.map(function (n) { return { href: n[0] === 'programs' ? s.programs : base + n[0], label: n[1], current: n[0] === 'programs' && here === 'programs' }; }); %>
+<% const links = s.nav.map(function (n) { return { href: n[0] === 'programs' ? s.programs : (n[0] === '#mentoring' && here === 'mentoring' ? '#main' : base + n[0]), label: n[1], current: (n[0] === 'programs' && here === 'programs') || (n[0] === '#mentoring' && here === 'mentoring') }; }); %>
 <% const alt = { href: here === 'programs' ? s.other_lang.programs : s.other_lang.home, lang: s.other_lang.lang, label: s.other_lang.label }; %>
 <nav class="home-nav" aria-label="<%= s.nav_label %>">
   <a href="<%= here === 'home' ? '#top' : s.home %>" class="wordmark"><%= s.wordmark %></a>
